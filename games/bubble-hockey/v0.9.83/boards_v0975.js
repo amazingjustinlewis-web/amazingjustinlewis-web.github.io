@@ -3,7 +3,7 @@
    The inner face stays on the ice edge so playable area and sim walls (x 0..1, y .05..L-.05)
    still meet the visual inner face. Those walls have no height cap, so the puck cannot fly
    over the lower boards. Cabinet / table_top / glass are unchanged.
-   Ads (JOSHUA TREE VENTURES and any future logos) are recentered on the shorter dashers
+   Ads (placeholder "Your business here" and any future logos) are recentered on the shorter dashers
    and sized to the new board height so the text still reads. ?boards=0 disables. */
 (function (root) {
   'use strict';
@@ -119,7 +119,7 @@
     x.fillStyle = '#e8ecf2';
     x.font = '600 32px system-ui,Segoe UI,Helvetica,Arial,sans-serif';
     x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillText('JOSHUA TREE VENTURES', 320, 30);
+    x.fillText('Your business here', 320, 30);
     var tx = new THREE.CanvasTexture(cv); tx.anisotropy = 4; tx.needsUpdate = true;
     if (ads[0] && ads[0].material) {
       if (ads[0].material.map) ads[0].material.map.dispose();

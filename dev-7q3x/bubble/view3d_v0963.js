@@ -10,7 +10,7 @@
    HP_slapWind (shot windup + impact hold), HP_slapFire (shot follow). Lefty-authored; ?hand=R|mix mirror unchanged. Copy of view3d_v0960.js. */
 /* v0.9.60 (view): post-goal settle uses a smooth ~3.5 s continuous arena pan (skaters skate back)
    instead of short random-angle cine shots, then eases back to play view; skippable via existing
-   skipCinema / tap. Temporary DEV rink-board ads: plain text "JOSHUA TREE VENTURES" on two premium
+   skipCinema / tap. Temporary DEV rink-board ads: plain text "Your business here" on two premium
    long-side dasher spots (generic sans font, no logo); ?ad=0 turns them off. Built on v0.9.59. */
 /* v0.9.59 (view): goal / highlight replay records full pose state per frame (goalie move gm +
    blend weights + head look, body facing fa, knockdown dn/kd, lunge ln, reach gr, smother gsm,
@@ -1071,7 +1071,7 @@ this._dt = dt; var pp = this.place(show); if (!this.rep && this.hist.length) thi
   R3.prototype.buildAds = function () { if (this.phone || /[?&]ad=0/.test(location.search)) { this.ads = null; return; }
     var cv = document.createElement('canvas'); cv.width = 640; cv.height = 96; var x = cv.getContext('2d');
     x.fillStyle = '#0c1a2e'; x.fillRect(0, 0, 640, 96); x.fillStyle = '#e8ecf2'; x.font = '600 40px system-ui,Segoe UI,Helvetica,Arial,sans-serif';
-    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('JOSHUA TREE VENTURES', 320, 50);
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Your business here', 320, 50);
     var tx = new THREE.CanvasTexture(cv); tx.anisotropy = 4; var matA = new THREE.MeshBasicMaterial({ map: tx, side: THREE.DoubleSide, depthWrite: true });
     var ads = [], G = this.G; [[.028, L / 2], [.972, L / 2]].forEach(function (q) {
       var m = new THREE.Mesh(new THREE.PlaneGeometry(.85, .07), matA); m.position.copy(L3(q[0], q[1], .042));
