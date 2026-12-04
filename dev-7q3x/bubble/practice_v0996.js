@@ -1,0 +1,180 @@
+/* v0.9.96 Goalie Practice Room: UI + cameras + replay + visuals. Sim side is practice_core_v0996.js. */
+(function (root) {
+  'use strict';
+  var B = root.Bubble, P = root.PRAC, R3c = root.Bubble3D, THREE = root.THREE, Q = location.search || '';
+  if (!B || !P || !R3c || !THREE) return;
+  var $ = function (i) { return document.getElementById(i); }, L = B.L || 2, GY = B.GY, S = P.S, sim = new B.Sim(), V = new root.BubbleView(), cv = $('cv'), R3 = null;
+  P.init(sim);
+  function cl(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function L3(x, y, h) { return new THREE.Vector3(y, h || 0, x); }
+  function Pw(v, x, y, h) { return v.G.localToWorld(L3(x, y, h)); }
+  function size() { V.fit(innerWidth, innerHeight, innerHeight * .1, true, innerHeight * .08); } addEventListener('resize', size); size();
+  var AIR = B.AIR995, CYL = B.CYL995, GK994 = root.BH994, MODES = ['straight', '34L', '34R', 'medium', 'wide', 'top', 'cine'], MN = { straight: 'Straight-on', '34L': '3/4 L', '34R': '3/4 R', medium: 'Medium', wide: 'Wide', top: '3/4 top-down', cine: 'Cinematic' };
+  var RC = ['34L', 'straight', 'cine'], RCN = { '34L': '3/4', straight: 'straight-on', cine: 'cinematic' };   // replay camera cycle
+  var RS = { spd: .5, ci: 0, active: false };
+  var tcam = 0;
+
+  /* ---------------- camera ---------------- */
+  function camTarget(mode, t, st) {
+    var gx = .5, gy = GY, p = st && st.p ? st.p : [.5, GY + .3], az = 0, dist = .75, h = .13, look = [.5 + (p[0] - .5) * .25, GY + .02 + (p[1] - GY) * .12, .04], fov = 42;
+    if (mode === 'straight') { az = 0; dist = .78; h = .13; }
+    else if (mode === '34L') { az = -38; dist = .8; h = .15; }
+    else if (mode === '34R') { az = 38; dist = .8; h = .15; }
+    else if (mode === 'medium') { az = 0; dist = .5; h = .1; fov = 40; look = [.5 + (p[0] - .5) * .2, GY + .05, .035]; }
+    else if (mode === 'wide') { az = 0; dist = 1.55; h = .55; fov = 46; look = [.5, GY + .3, 0]; }
+    else if (mode === 'top') { az = 24; dist = .62; h = .78; fov = 44; look = [.5, GY + .14, .0]; }
+    else if (mode === 'cine') { az = Math.sin(t * .3) * 58; dist = .72 + .14 * Math.sin(t * .17); h = .12 + .07 * Math.sin(t * .23 + 1); fov = 38; }
+    var a = az * Math.PI / 180;
+    return { pos: [gx + Math.sin(a) * dist, gy + Math.cos(a) * dist, h], look: look, fov: fov };
+  }
+  function applyCam(view, mode, st, dt) {
+    var cam = view.persp, c = camTarget(mode, tcam, st), wp = Pw(view, c.pos[0], c.pos[1], c.pos[2]), wl = Pw(view, c.look[0], c.look[1], c.look[2]);
+    if (!view._pc || view._pcm !== mode && false) view._pc = { p: wp.clone(), l: wl.clone(), f: c.fov };
+    var k = 1 - Math.exp(-(dt || .016) * 4), K = view._pc; K.p.lerp(wp, k); K.l.lerp(wl, k * 1.4); K.f += (c.fov - K.f) * k;
+    cam.position.copy(K.p); cam.up.set(0, 1, 0); cam.lookAt(K.l); cam.fov = K.f; cam.aspect = innerWidth / innerHeight; cam.near = .02; cam.far = 40; cam.updateProjectionMatrix(); return cam;
+  }
+
+  /* ---------------- R3 hooks ---------------- */
+  var P3 = R3c.prototype, oTop = P3.setTop, oShot = P3.shot, oPlace = P3.place, oGoal = P3.goal, oRen = P3.render;
+  P3.setTop = function (st, dt) { oTop.apply(this, arguments); tcam += dt || 0; return applyCam(this, S.cam, st, dt); };
+  P3.shot = function (kind, fr, Rp, dt, cut) { if (Rp && Rp.prac) { tcam += 0; return applyCam(this, RC[RS.ci], fr, dt); } return oShot.apply(this, arguments); };
+  P3.goal = function (team) { var nl = this.nets && this.nets[team] && this.nets[team].userData.light; if (nl) { nl.t = 1.2; nl.rep = false; } };
+  var prev = null, pvel = null, imp = null, spawnK = 1;
+  P3.place = function (st) {
+    var r = oPlace.apply(this, arguments), g = P.gi, i;
+    for (i = 0; i < this.pl.length; i++) if (this.pl[i]) this.pl[i].visible = (i === g);
+    var pk = this.puck, dt = this._dt || .016, rate = this.rep && this.rep.cur ? this.rep.cur[2] : 1;
+    if (pk && st && st.p) {
+      var v = prev ? [(st.p[0] - prev[0]) / Math.max(1e-4, dt * rate), (st.p[1] - prev[1]) / Math.max(1e-4, dt * rate)] : null, sp = v ? Math.hypot(v[0], v[1]) : 0;
+      if (v && pvel) { var ps = Math.hypot(pvel[0], pvel[1]), dv = [v[0] - pvel[0], v[1] - pvel[1]], dm = Math.hypot(dv[0], dv[1]);
+        if (ps > .3 && dm > ps * .45 && st.z < .03 && !(imp && imp.t < .06)) imp = { t: 0, n: [dv[0] / dm, dv[1] / dm], a: Math.min(.5, .2 + dm * .06) }; }
+      prev = st.p.slice(); pvel = v;
+      var sx = 1, sy = 1, sz = 1;
+      if (imp) { imp.t += dt * rate; var sq = 5 / 60, jg = 9 / 60, a = imp.a, f;
+        if (imp.t < sq) f = Math.sin(imp.t / sq * Math.PI / 2); else if (imp.t < sq + jg) { var u = (imp.t - sq) / jg; f = Math.cos(u * Math.PI * 4) * (1 - u); } else { imp = null; f = 0; }
+        if (imp) { var nx = imp.n[0], ny = imp.n[1]; sx = 1 - a * f * ny * ny; sz = 1 - a * f * nx * nx; sy = 1 + a * f * .35; } }
+      pk.visible = P.ph !== 'idle' || RS.active;
+      var sp0 = spawnK < 1 ? Math.max(.02, spawnK) : 1; pk.scale.set(sx * sp0, sy * sp0, sz * sp0);
+    }
+    return r;
+  };
+  /* ---------------- net / goalie live settings ---------------- */
+  var netBase = null;
+  function applyNet() {
+    var R = R3; if (!R || !R.nets) return; var md = 1 - cl((.6 - 0) , 0, 1);
+    if (!netBase) { netBase = { h: P.netBase.h, w: P.netBase.w, g: R.nets.map(function (n) { return { sy: n.scale.y, sz: n.scale.z }; }) }; }
+    P.setNet(S.netH, S.netW, .6 - S.mesh * .58, S.coll);
+    R.nets.forEach(function (n, k) { var b = netBase.g[k]; n.scale.y = b.sy * S.netH / netBase.h; n.scale.z = b.sz * S.netW / netBase.w;
+      n.traverse(function (o) { if (o.geometry && o.geometry.parameters && o.geometry.parameters.radiusTop === .005 && o.geometry.type === 'CylinderGeometry') o.scale.set(S.post, 1, S.post); }); });
+  }
+  function applyGoalie() {
+    var C = GK994 && GK994.cfg; if (C) { var fr = 24 / S.blend; C.rateIn = fr * 1.0; C.rateOut = fr * .34; C.fTau = Math.max(.3, S.fatReset / 3); }
+    if (B.GK) { var F = 0, gk = R3 && R3.pl[P.gi] && R3.pl[P.gi].userData.sk && R3.pl[P.gi].userData.sk.gk; if (gk && gk.dbg994) F = cl(gk.dbg994[4] || 0, 0, 1); B.GK.latSpd = P.gkBase * (1 - S.maxSlow / 100 * F); P.fatigue = F; }
+    if (AIR) { AIR.k = S.air; AIR.x = Math.max(0, (S.air - 1) * 2); } if (CYL) CYL.on = !!S.cyl;
+  }
+
+  /* ---------------- UI ---------------- */
+  var css = document.createElement('style'); css.textContent = [
+    'body{margin:0;background:#0c1226;overflow:hidden;font-family:system-ui,Segoe UI,sans-serif;color:#fff}',
+    '#ztpSetup,#bhLiveStats,#bhScore,#fthud,#bhReplayChip,.ztp-end{display:none!important}','.pz{position:fixed;z-index:20;font-size:12px;text-shadow:0 1px 2px #000}', '.pz label{display:block;opacity:.9;margin-bottom:2px;font-weight:600;letter-spacing:.3px}',
+    '.pz input[type=range]{width:100%;height:26px;margin:0}', '.hs{left:36%;right:30%;top:12px}', '.hb{left:20%;right:20%;bottom:12px}',
+    '.vs{width:44vh;height:46px;top:50%;transform-origin:center}', '.vl{left:34px;transform:translate(-50%,-50%) rotate(-90deg)}', '.vr{right:34px;left:auto;transform:translate(50%,-50%) rotate(-90deg)}',
+    '.pb{background:rgba(10,16,34,.72);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:10px;padding:6px 10px;font:600 12px system-ui;cursor:pointer;touch-action:manipulation}', '.pb.on{background:#2f6fe0;border-color:#9cc2ff}',
+    '#cams{left:66px;top:10px;display:flex;flex-wrap:wrap;gap:5px;max-width:330px}', '#gear{right:12px;top:10px;font-size:18px;padding:6px 12px}',
+    '#set{right:64px;top:52px;width:260px;max-height:52vh;overflow-y:auto;background:rgba(8,12,28,.9);border:1px solid #6b86c9;border-radius:12px;padding:10px;display:none}', '#set select,#set input[type=text]{width:100%;box-sizing:border-box;background:#101a3a;color:#fff;border:1px solid #567;border-radius:6px;padding:4px;margin-bottom:6px}',
+    '#set .row{display:flex;gap:5px;margin-bottom:6px}', '#set .row .pb{flex:1}', '#rep{right:64px;top:52px;width:260px;text-align:center}', '#rep .rbig{width:100%;font:800 20px system-ui;padding:12px;border-radius:22px;border:3px solid #fff;background:linear-gradient(180deg,#ff8fb8,#ff4f8b);box-shadow:0 6px 0 #b0285d,0 0 18px #ff4f8b88;cursor:pointer;color:#fff}',
+    '#rep .rbig:active{transform:translateY(3px);box-shadow:0 3px 0 #b0285d}', '#rep .rbig[disabled]{filter:grayscale(.8);opacity:.5}', '#rep .sm{display:flex;gap:6px;margin-top:6px;align-items:center}',
+    '#net{left:66px;bottom:64px;width:220px;background:rgba(8,12,28,.7);border:1px solid #567;border-radius:10px;padding:8px}', '#shoot{left:50%;bottom:78px;transform:translateX(-50%);font:800 22px system-ui;padding:12px 34px;border-radius:30px;border:3px solid #fff;background:linear-gradient(180deg,#5fd18a,#1f9d57);box-shadow:0 5px 0 #0d6b38;color:#fff;cursor:pointer;touch-action:manipulation}',
+    '#ro{left:66px;top:96px;width:236px;background:rgba(8,12,28,.72);border:1px solid #567;border-radius:10px;padding:8px;font:11px/1.45 ui-monospace,Consolas,monospace;white-space:pre}', '#spd{right:64px;bottom:62px;width:200px}', '#out{left:50%;top:60px;transform:translateX(-50%);font:800 28px system-ui;opacity:0;transition:opacity .25s;pointer-events:none}',
+    '@media (max-width:700px){#cams{left:56px;top:6px;max-width:250px}#cams .pb{padding:4px 7px;font-size:11px}#gear{right:8px;top:6px}.hs{left:56px;right:56px;top:84px}#ro{display:none}#set{right:50px;top:46px;width:210px;max-height:60vh}#rep{right:50px;top:auto;bottom:178px;width:150px}#rep .rbig{font-size:14px;padding:8px;border-width:2px}#net{left:50px;bottom:150px;width:128px;padding:5px}#net label{font-size:10px}#shoot{bottom:62px;font-size:18px;padding:8px 24px}#spd{right:50px;bottom:118px;width:150px}.hb{left:56px;right:56px;bottom:8px}.vs{width:40vh}.vl{left:26px}.vr{right:26px}}'
+  ].join('\n'); document.head.appendChild(css);
+  function html(id, cls, inner, style) { var d = document.createElement('div'); d.id = id; d.className = cls || ''; if (style) d.style.cssText = style; d.innerHTML = inner; document.body.appendChild(d); return d; }
+  html('t', 'pz hs', '<label id="lT"></label><input id="sT" type="range" min="-1.3" max="1.3" step=".01" value="0">');
+  html('b', 'pz hb', '<label id="lP"></label><input id="sP" type="range" min="0" max="1.5" step=".01" value="1">');
+  html('l', 'pz vs vl', '<label id="lA"></label><input id="sA" type="range" min="-85" max="85" step="1" value="0">');
+  html('r', 'pz vs vr', '<label id="lS" style="text-align:right"></label><input id="sS" type="range" min="0" max="1" step=".01" value="0">');
+  html('cams', 'pz', MODES.map(function (m) { return '<button class="pb" data-cam="' + m + '">' + MN[m] + '</button>'; }).join(''));
+  html('gear', 'pz pb', '\u2699');
+  html('set', 'pz', '<label>Distance</label><select id="xD"><option value="close">a few feet in front</option><option value="mid">mid</option><option value="half">halfway</option><option value="red">red line</option></select>'
+    + '<label>Goalie awareness</label><div class="row" id="xAw"><button class="pb" data-v="precise">precise</button><button class="pb" data-v="broad">broad</button><button class="pb" data-v="wide">wide</button></div>'
+    + '<label>Pose blend (frames)</label><div class="row" id="xBl"><button class="pb" data-v="3">3</button><button class="pb" data-v="5">5</button><button class="pb" data-v="12">12</button></div>'
+    + '<label>Fatigue full reset (s)</label><input id="xFr" type="text" value="6"><label>Max slowdown %</label><input id="xMs" type="text" value="50"><label>Memory window (s) <i style="opacity:.6">(stub)</i></label><input id="xMm" type="text" value="0.33">'
+    + '<label>Shot height (x net height)</label><input id="xH" type="text" value="0.45"><label>Lift / deflection (puckair)</label><input id="xAir" type="text" value="1.5"><label>Puck collider size x <i style="opacity:.6">(1 = default)</i></label><input id="xCo" type="text" value="1">'
+    + '<div class="row"><button class="pb" id="xCy">true-cylinder: off</button><button class="pb" id="xCh">3 s chain +10%: on</button></div><div class="row"><button class="pb" id="xAu">auto-fire: off</button></div>'
+    + '<div style="opacity:.6;font-size:11px">stubs (UI only): awareness, memory window, per-surface bounce, peg jostle, reach/pad size</div>');
+  html('rep', 'pz', '<button class="rbig" id="bR">Replay last 0</button><div class="sm"><button class="pb" id="bC">Clear</button><span id="rN" style="flex:1;text-align:right;opacity:.8"></span></div>', '');
+  html('net', 'pz', '<label style="color:#8fc2ff">Net width <span id="nW"></span></label><input id="sNW" type="range" min=".06" max=".30" step=".002">'
+    + '<label style="color:#8fc2ff">Net height <span id="nH"></span></label><input id="sNH" type="range" min=".02" max=".15" step=".001">'
+    + '<label style="color:#ffb25a">Post thickness <span id="nP"></span></label><input id="sNP" type="range" min=".5" max="3" step=".05" value="1" style="accent-color:#ff9a2a">'
+    + '<label style="color:#6be3c5">Mesh density <span id="nM"></span></label><input id="sNM" type="range" min="0" max="1" step=".01" value=".6" style="accent-color:#2ad1a8">');
+  html('shoot', 'pz', 'SHOOT', ''); $('shoot').className = ''; $('shoot').style.cssText = ''; var sh = $('shoot'); sh.id = 'shoot'; sh.setAttribute('style', ''); sh.style.zIndex = 21; sh.style.position = 'fixed';
+  html('spd', 'pz', '<label>Replay speed <span id="rS"></span></label><input id="sR" type="range" min=".1" max="1.5" step=".05" value=".5">');
+  html('ro', 'pz', '<div id="roT" style="overflow:hidden"></div><button class="pb" id="bCopy" style="margin-top:6px;white-space:normal">Copy settings</button>');
+  html('out', '', '');
+  var shootBtn = document.querySelector('#shoot'); shootBtn.outerHTML = '<button id="shoot" class="pz">SHOOT</button>';
+  function v(id) { return $(id); }
+  function num(id, d) { var x = parseFloat(v(id).value); return isFinite(x) ? x : d; }
+  function readout() {
+    var g = P.geom(), c = P.stats(), eff = P.speed();
+    var lines = ['Goalie Practice v0.9.96', 'target: ' + (S.target >= 0 ? 'R ' : 'L ') + Math.abs(S.target).toFixed(2) + ' (1.00 = post, x=' + P.aimX().toFixed(3) + ')',
+      'angle: ' + S.angle + ' deg from centre (' + g.lineAng.toFixed(0) + ' deg to goal line)', 'spin: ' + P.spinName(S.spin) + ' (' + S.spin.toFixed(2) + ')',
+      'power: ' + (S.power * 100).toFixed(0) + '% (speed ' + eff.toFixed(2) + (P.chainN && S.chain ? ', chain x' + (1 + .1 * Math.min(6, P.chainN + 1)).toFixed(1) : '') + ')',
+      'distance: ' + S.dist + ' (eff ' + g.D.toFixed(2) + ', spawn ' + g.x.toFixed(2) + ',' + g.y.toFixed(2) + ')', 'shot height: ' + S.height + ' x net',
+      'awareness: ' + S.awareness + ' (stub)', 'blend: ' + S.blend + ' frames', 'fatigue reset: ' + S.fatReset + ' s (now ' + (P.fatigue || 0).toFixed(2) + ')', 'max slowdown: ' + S.maxSlow + '%', 'memory: ' + S.memory + ' s (stub)',
+      'net: w ' + S.netW.toFixed(3) + ' h ' + S.netH.toFixed(3) + ' post x' + S.post.toFixed(2) + ' mesh dens ' + S.mesh.toFixed(2), 'puck collider: x' + S.coll.toFixed(2), 'puckair: ' + S.air, 'true cylinder: ' + (S.cyl ? 'on' : 'off'),
+      'camera: ' + MN[S.cam] + ' | replay cam ' + RCN[RC[RS.ci]] + ' @ ' + RS.spd + 'x', 'shots: ' + c.n + ' goals ' + c.goal + ' saves ' + c.save + ' other ' + c.miss];
+    return lines.join('\n');
+  }
+  function sync() {
+    $('lT').textContent = 'Target on net: ' + (S.target >= 0 ? 'R ' : 'L ') + Math.abs(S.target * 100).toFixed(0) + '%  (\u00b1100 = post)'; $('lP').textContent = 'Power: ' + (S.power * 100).toFixed(0) + '% of a game shot';
+    $('lA').textContent = 'Angle: ' + S.angle + '\u00b0 (centre \u2194 outer)'; $('lS').textContent = 'Spin: ' + P.spinName(S.spin); $('rS').textContent = RS.spd.toFixed(2) + 'x';
+    $('nW').textContent = S.netW.toFixed(3); $('nH').textContent = S.netH.toFixed(3); $('nP').textContent = 'x' + S.post.toFixed(2); $('nM').textContent = S.mesh.toFixed(2);
+    document.querySelectorAll('[data-cam]').forEach(function (b) { b.classList.toggle('on', b.dataset.cam === S.cam); });
+    document.querySelectorAll('#xAw .pb').forEach(function (b) { b.classList.toggle('on', b.dataset.v === S.awareness); }); document.querySelectorAll('#xBl .pb').forEach(function (b) { b.classList.toggle('on', +b.dataset.v === S.blend); });
+    $('xCy').textContent = 'true-cylinder: ' + (S.cyl ? 'on' : 'off'); $('xCh').textContent = '3 s chain +10%: ' + (S.chain ? 'on' : 'off'); $('xAu').textContent = 'auto-fire: ' + (S.auto ? 'on' : 'off');
+    var n = Math.min(10, P.shots.length); $('bR').textContent = RS.active ? 'Camera: ' + RCN[RC[RS.ci]] + ' (tap)' : 'Replay last ' + n; $('bR').disabled = !n && !RS.active; $('rN').textContent = P.shots.length + ' since clear';
+    $('roT').textContent = readout(); var so = $('set'); if (innerWidth > 700) $('rep').style.top = so.style.display === 'block' ? (so.offsetHeight + 62) + 'px' : '52px';
+  }
+  var A = { sT: function (x) { S.target = x; }, sP: function (x) { S.power = x; }, sA: function (x) { S.angle = x; }, sS: function (x) { S.spin = x; }, sNW: function (x) { S.netW = x; }, sNH: function (x) { S.netH = x; }, sNP: function (x) { S.post = x; }, sNM: function (x) { S.mesh = x; }, sR: function (x) { RS.spd = x; if (R3 && R3.rep && R3.rep.prac) R3.rep.segs.forEach(function (s) { s[2] = x; }); } };
+  Object.keys(A).forEach(function (id) { var e = v(id); e.addEventListener('input', function () { A[id](+e.value); sync(); }); });
+  [['sT', 'target'], ['sP', 'power'], ['sA', 'angle'], ['sS', 'spin'], ['sNW', 'netW'], ['sNH', 'netH'], ['sNP', 'post'], ['sNM', 'mesh']].forEach(function (p) { v(p[0]).value = S[p[1]]; });
+  v('sR').value = RS.spd; v('sNW').value = S.netW; v('sNH').value = S.netH;
+  document.querySelectorAll('[data-cam]').forEach(function (b) { b.onclick = function () { S.cam = b.dataset.cam; sync(); }; });
+  $('gear').onclick = function () { var s = $('set'); s.style.display = s.style.display === 'block' ? 'none' : 'block'; if (innerWidth > 700) $('rep').style.top = s.style.display === 'block' ? (s.offsetHeight + 62) + 'px' : '52px'; };
+  document.querySelectorAll('#xAw .pb').forEach(function (b) { b.onclick = function () { S.awareness = b.dataset.v; sync(); }; }); document.querySelectorAll('#xBl .pb').forEach(function (b) { b.onclick = function () { S.blend = +b.dataset.v; sync(); }; });
+  $('xD').onchange = function () { S.dist = $('xD').value; sync(); }; $('xD').value = S.dist;
+  [['xFr', 'fatReset', 6], ['xMs', 'maxSlow', 50], ['xMm', 'memory', .33], ['xH', 'height', .45], ['xAir', 'air', 1.5], ['xCo', 'coll', 1]].forEach(function (p) { v(p[0]).addEventListener('input', function () { S[p[1]] = num(p[0], p[2]); if (p[1] === 'coll') S.coll = cl(S.coll, .5, 1.2); sync(); }); });
+  $('xCy').onclick = function () { S.cyl = !S.cyl; sync(); }; $('xCh').onclick = function () { S.chain = !S.chain; sync(); }; $('xAu').onclick = function () { S.auto = !S.auto; sync(); };
+  $('shoot').onclick = function () { if (!RS.active) P.fire(); }; addEventListener('keydown', function (e) { if (e.code === 'Space' && !/INPUT|SELECT/.test(e.target.tagName)) { e.preventDefault(); if (!RS.active) P.fire(); } });
+  $('bC').onclick = function () { P.shots.length = 0; stopReplay(); sync(); };
+  $('bCopy').onclick = function () { var t = readout(), ok = function () { $('bCopy').textContent = 'Copied \u2713'; setTimeout(function () { $('bCopy').textContent = 'Copy settings'; }, 1400); };
+    window.__lastCopy = t; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb); else fb(); function fb() { var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = 0; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); ok(); } };
+
+  /* ---------------- replay ---------------- */
+  function stopReplay() { RS.active = false; if (R3 && R3.rep && R3.rep.prac) R3.rep = null; }
+  $('bR').onclick = function () {
+    if (RS.active) { RS.ci = (RS.ci + 1) % RC.length; sync(); return; }
+    var sh = P.shots.slice(-Math.min(10, P.shots.length)); if (!sh.length || !R3) return; var F = [], base = 0, gap = .02;
+    sh.forEach(function (c) { var fs = c.F || []; if (fs.length < 3) return; var t0 = fs[0].t; if (F.length) base = F[F.length - 1].t + gap; fs.forEach(function (f) { var o = Object.assign({}, f); o.t = base + (f.t - t0); F.push(o); }); });
+    if (F.length < 4) return; var D = F[F.length - 1].t - F[0].t; R3.resetGkReplay && R3.resetGkReplay(); R3._pc = null;
+    R3.rep = { F: F, team: 0, t: 0, wait: .15, segs: [[0, D, RS.spd, 'prac']], gy: GY, dir: -1, prac: 1 }; RS.active = true; RS.ci = 0; sync();
+  };
+  P.onEnd = function (c) { var f = R3 ? R3.hist.filter(function (q) { return q.t >= c.t0 - .15; }) : []; c.F = f; var o = $('out'); o.textContent = c.out === 'goal' ? 'GOAL' : c.out === 'save' ? 'SAVE' : c.out.toUpperCase(); o.style.color = c.out === 'goal' ? '#ff5a6e' : c.out === 'save' ? '#7dffb0' : '#ffd24a'; o.style.opacity = 1; setTimeout(function () { o.style.opacity = 0; }, 900); sync(); };
+  var oFire = P.fire; P.fire = function () { var ok = oFire(); if (ok && P.cur) { P.cur.t0 = R3 ? R3.clock : 0; spawnK = 0; } return ok; };
+
+  /* ---------------- loop ---------------- */
+  var last = 0, autoT = 0, simAcc = 0;
+  (function loop(t) {
+    var dt = Math.min(.05, (t - last) / 1000 || 0); last = t; P.pre(dt); sim.step(dt); P.post(dt);
+    var st = sim.snap(); st.gc = []; for (var g = 0; g < 12; g++) st.gc.push(null);
+    if (!R3) { R3 = new root.Bubble3D(cv, V); R3.dofOn = false; root.R3 = R3; netBase = null; S.netH = P.netBase.h; S.netW = P.netBase.w; v('sNW').value = S.netW; v('sNH').value = S.netH; }
+    if (spawnK < 1) spawnK = Math.min(1, spawnK + dt / .3); if (P.ph === 'idle' || P.ph === 'spawn') { if (P.ph === 'idle') spawnK = 1; }
+    applyNet(); applyGoalie();
+    if (S.auto && P.ph === 'idle' && !RS.active) { autoT += dt; if (autoT > 1.2) { autoT = 0; P.fire(); } }
+    R3.render(st, dt, { action: true });
+    if (RS.active && !R3.rep) { RS.active = false; sync(); }
+    if (((t / 250) | 0) !== simAcc) { simAcc = (t / 250) | 0; sync(); }
+    requestAnimationFrame(loop);
+  })(0);
+  sync(); root.BHP = { R3: null, sim: sim }; Object.defineProperty(root.BHP, 'R3', { get: function () { return R3; } }); root.PRUI = { S: S, RS: RS, readout: readout, sync: sync };
+})(window);
