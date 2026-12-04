@@ -1,0 +1,89 @@
+/* v0.9.106 adds sliders: pfdark, pfblur, pfsize, pfstr (puck focus experiment). v0.9.105 adds sliders: otr, oth, hiknock, grabr, neth, ctrexag, tapr, stickback; practice net scaled by the same 10%. v0.9.104 adds sliders: popv, popint, cdlen, lockon, lockoff, pegmax. v0.9.103 practice room extras: v0.9.102 tap + fatigue panel, plus sliders for blkmin, blkv, ctrcatch, ctrwide, ctrpoke, lslow, ltime, lcap, lrate. */
+(function (root) {
+  'use strict';
+  var B = root.Bubble, P = root.PRAC; if (!B || !P) return; var F = B.GKF, TAP = B.TAP, TR = B.TR, BLK = B.BLK, CTRC = B.CTRC, CTRW = B.CTRW, LG = B.LG;
+  var css = document.createElement('style'); css.textContent = '#px102b{position:fixed;left:8px;bottom:8px;z-index:60;background:#1d2a44;color:#fff;border:1px solid #4a6aa8;border-radius:10px;padding:8px 12px;font:600 13px system-ui}' +
+    '#px102{position:fixed;left:8px;bottom:48px;z-index:60;width:270px;max-height:70vh;overflow:auto;background:rgba(14,22,38,.94);color:#e8eefc;border:1px solid #4a6aa8;border-radius:12px;padding:10px;font:12px system-ui;display:none}' +
+    '#px102 h4{margin:6px 0 4px;font-size:13px}#px102 label{display:flex;justify-content:space-between;margin-top:5px}#px102 input[type=range]{width:100%}#px102 button{margin:3px 4px 3px 0;background:#2b4a86;color:#fff;border:1px solid #6c8fd0;border-radius:8px;padding:5px 9px;font:600 12px system-ui}' +
+    '#px102 button.on{background:#2f8a4a}#gfBar{height:12px;border-radius:6px;background:#333;overflow:hidden;margin-top:4px}#gfFill{height:100%;width:100%;background:linear-gradient(90deg,#e04848,#e8c040,#4ad06a)}' +
+    '#gfMini{position:fixed;right:8px;bottom:8px;z-index:60;background:rgba(14,22,38,.9);color:#fff;border-radius:8px;padding:5px 8px;font:600 12px system-ui;display:none}';
+  document.head.appendChild(css);
+  var btn = document.createElement('button'); btn.id = 'px102b'; btn.textContent = '\u26a1 Tap + Goalie fatigue'; document.body.appendChild(btn);
+  var pan = document.createElement('div'); pan.id = 'px102'; document.body.appendChild(pan);
+  var mini = document.createElement('div'); mini.id = 'gfMini'; document.body.appendChild(mini);
+  btn.onclick = function () { pan.style.display = pan.style.display === 'block' ? 'none' : 'block'; };
+  try { if (P.S && P.netBase && !P._net105) { P._net105 = 1; var nm = /[?&]neth=([\d.]+)/.exec(String(location.search || '')), sc = (nm ? parseFloat(nm[1]) : .101) / .112; P.S.netH = Math.round(P.S.netH * sc * 10000) / 10000; P.netBase.h = P.S.netH; if (P.setNet) P.setNet(P.S.netH, P.S.netW, .6 - P.S.mesh * .58, P.S.coll); var sn = document.getElementById('sNH'); if (sn) { sn.value = P.S.netH; sn.dispatchEvent(new Event('input', { bubbles: true })); } } } catch (e) { }
+  var SL = [ ['tapspread', 'Tap spread (x half-puck margin)', 0, 3, .1, function () { return TAP ? TAP.spread : 1; }, function (v) { if (TAP) TAP.spread = v; }],
+    ['blkmin', 'Block width at top speed', 0.05, 1, .05, function () { return BLK ? BLK.min : .25; }, function (v) { if (BLK) BLK.min = v; }],
+    ['blkv', 'Block thinning ends at speed', 1, 5, .1, function () { return BLK ? BLK.v : 3; }, function (v) { if (BLK) BLK.v = v; }],
+    ['ctrcatch', 'Winger-to-centre catch reach', 1, 1.4, .02, function () { return CTRC ? CTRC.k : 1.1; }, function (v) { if (CTRC) CTRC.k = v; }],
+    ['ctrwide', 'Centre wide-puck reach (skater widths)', 0, 2, .1, function () { return CTRW ? CTRW.k : 1; }, function (v) { if (CTRW) CTRW.k = v; }],
+    ['ctrpoke', 'Auto-poke into that extra', 0, 1, .05, function () { return CTRW ? CTRW.poke : .5; }, function (v) { if (CTRW) CTRW.poke = v; }],
+    ['lslow', 'Loose-puck grab at slow speed', 1, 3, .1, function () { return LG ? LG.slow : 1.8; }, function (v) { if (LG) LG.slow = v; }],
+    ['ltime', 'Grab growth per second loose', 0, 1.5, .05, function () { return LG ? LG.time : .45; }, function (v) { if (LG) LG.time = v; }],
+    ['lcap', 'Max grab-sphere multiplier', 1, 4, .1, function () { return LG ? LG.cap : 2.5; }, function (v) { if (LG) LG.cap = v; }],
+    ['lrate', 'Grab-growth ramp speed', .5, 6, .1, function () { return LG ? LG.rate : 2.8; }, function (v) { if (LG) LG.rate = v; }],
+    ['popv', 'Pop variation (0 = old pop)', 0, 2, .1, function () { return B.PV ? B.PV.popv : 1; }, function (v) { if (B.PV) B.PV.popv = v; }],
+    ['popint', 'Pop strength vs game intensity', 0, 2, .1, function () { return B.PV ? B.PV.popint : 1; }, function (v) { if (B.PV) B.PV.popint = v; }],
+    ['cdlen', 'Puck-drop countdown (s, 0 = off)', 0, 4, .1, function () { return B.PV ? B.PV.cdlen : 1.5; }, function (v) { if (B.PV) B.PV.cdlen = v; }],
+    ['lockon', 'Net pegs locked (s per cycle, 0 = never)', 0, 6, .1, function () { return B.NLK ? B.NLK.on : 2; }, function (v) { if (B.NLK) B.NLK.on = v; }],
+    ['lockoff', 'Net pegs unlocked (s per cycle, 0 = always locked)', 0, 6, .1, function () { return B.NLK ? B.NLK.off : 1; }, function (v) { if (B.NLK) B.NLK.off = v; }],
+    ['pegmax', 'Max peg lift while locked', .002, .03, .001, function () { return B.NLK ? B.NLK.max : .01; }, function (v) { if (B.NLK) B.NLK.max = v; }],
+    ['otr', 'One-timer radius (x, 0 = off)', 0, 3, .1, function () { return B.OT2 ? B.OT2.otr : 1; }, function (v) { if (B.OT2) B.OT2.otr = v; }],
+    ['oth', 'One-timer max puck height', .02, .2, .005, function () { return B.OT2 ? B.OT2.oth : .085; }, function (v) { if (B.OT2) B.OT2.oth = v; }],
+    ['hiknock', 'High-puck knockdown max reach', .05, .3, .005, function () { return B.OT2 ? B.OT2.hik : .17; }, function (v) { if (B.OT2) B.OT2.hik = v; }],
+    ['grabr', 'Grab sphere scale (radius + height)', .6, 2.5, .05, function () { return B.GR ? B.GR.k : 1.2; }, function (v) { if (B.GR) B.GR.k = v; }],
+    ['neth', 'Net height', .04, .16, .002, function () { return B.NETS ? B.NETS.h : .101; }, function (v) { if (B.setNet) B.setNet(v, 0, null, 0); }],
+    ['ctrexag', 'Centre puck slide exaggeration (x)', 1, 3, .05, function () { return B.CTRW ? B.CTRW.ex : 1.6; }, function (v) { if (B.CTRW) B.CTRW.ex = v; }],
+    ['tapr', 'Tap radius (puck circle around skater)', .02, .3, .005, function () { return TAP ? TAP.pr : .12; }, function (v) { if (TAP) TAP.pr = v; }],
+    ['stickback', 'Dropped-stick return delay (s)', .3, 6, .1, function () { return root.BH105 && root.BH105.gear ? root.BH105.gear.stickback : 1.5; }, function (v) { if (root.BH105 && root.BH105.gear) root.BH105.gear.stickback = v; }],
+    ['pfdark', 'Puck focus: darken edges (0/1)', 0, 1, 1, function () { return root.BH106 ? root.BH106.pf.dark : 0; }, function (v) { if (root.BH106) { root.BH106.pf.dark = v ? 1 : 0; root.BH106.save(); root.BH106.sync(); } }],
+    ['pfblur', 'Puck focus: blur edges (0/1)', 0, 1, 1, function () { return root.BH106 ? root.BH106.pf.blur : 0; }, function (v) { if (root.BH106) { root.BH106.pf.blur = v ? 1 : 0; root.BH106.pf.blurOff = 0; root.BH106.save(); root.BH106.sync(); } }],
+    ['pfsize', 'Puck focus feather (0 wide, 1 med, 2 close)', 0, 2, 1, function () { return root.BH106 ? ({ wide: 0, med: 1, close: 2 })[root.BH106.pf.size] : 1; }, function (v) { if (root.BH106) { root.BH106.pf.size = ['wide', 'med', 'close'][Math.round(v)] || 'med'; root.BH106.save(); root.BH106.sync(); } }],
+    ['pfstr', 'Puck focus strength', .1, 1, .05, function () { return root.BH106 ? root.BH106.pf.str : .5; }, function (v) { if (root.BH106) { root.BH106.pf.str = v; root.BH106.save(); root.BH106.sync(); } }],
+    ['gfdrain', 'Fatigue drain rate', 0, 4, .1, function () { return F.drain; }, function (v) { F.drain = v; }],
+    ['gfrec', 'Recovery rate', 0, 4, .1, function () { return F.recover; }, function (v) { F.recover = v; }],
+    ['gfeff', 'Fatigue effect strength', 0, 3, .1, function () { return F.effect; }, function (v) { F.effect = v; }],
+    ['gfrt', 'Rattled duration (s)', 0, 8, .5, function () { return F.rattleT; }, function (v) { F.rattleT = v; }],
+    ['gfrs', 'Rattled strength', 0, 3, .1, function () { return F.rattle; }, function (v) { F.rattle = v; }],
+    ['gfflurry', 'Flurry threshold (shots in 3 s)', 2, 8, 1, function () { return F.flurryN; }, function (v) { F.flurryN = v; }],
+    ['gfscr', 'Scrambled strength', 0, 3, .1, function () { return F.scr; }, function (v) { F.scr = v; }] ];
+  var GK = root.BH994 && root.BH994.cfg, GKMq = B.GKM; if (GKMq && GKMq._padBase == null) GKMq._padBase = (GKMq.padMul != null ? GKMq.padMul : .55) * (B.GSLIDE ? B.GSLIDE.k : 1);
+  var SL2 = [ ['gsnap', 'Goalie pose snap (x faster attack, 0 = old ease)', 0, 2.5, .1, function () { return GK ? GK.snap : 1.4; }, function (v) { if (GK) GK.snap = v; }],
+    ['ghold', 'Goalie pose-to-pose hold (frames)', 0, 4, .5, function () { return GK ? GK.hold : 1.5; }, function (v) { if (GK) GK.hold = v; }],
+    ['gslide', 'Goalie slide on pads (x, 1 = v0.9.106 minus 20%)', .6, 2, .05, function () { return B.GSLIDE ? B.GSLIDE.k : 1.2; }, function (v) { if (B.GSLIDE) B.GSLIDE.k = v; if (GKMq) GKMq.padMul = GKMq._padBase / v; }],
+    ['gcover', 'Cover preference (0 = block, 1 = old cover)', 0, 1, .05, function () { return B.GCOVER ? B.GCOVER.pref : .25; }, function (v) { if (B.GCOVER) B.GCOVER.pref = v; }],
+    ['tapscr', 'Scramble tap circle near the net (x)', 1, 3, .1, function () { return B.TAPSCR ? B.TAPSCR.k : 1.8; }, function (v) { if (B.TAPSCR) B.TAPSCR.k = v; }],
+    ['flicklift', 'Flick lift (0 = off)', 0, 1.5, .05, function () { return B.FLICK ? B.FLICK.k : .5; }, function (v) { if (B.FLICK) B.FLICK.k = v; }],
+    ['dotjit', 'Faceoff dot landing spread', 0, .1, .005, function () { return B.DOTARC ? B.DOTARC.jit : .035; }, function (v) { if (B.DOTARC) B.DOTARC.jit = v; }],
+    ['sogr', 'Shots-on-goal radius', .2, 1.2, .02, function () { return B.SOG ? B.SOG.r : .62; }, function (v) { if (B.SOG) B.SOG.r = v; }],
+    ['spinjit', 'Spin variation per shot (+-)', 0, .5, .02, function () { return P.spinJit; }, function (v) { P.spinJit = v; }] ];
+  if (P.spinJit == null) P.spinJit = .1;
+  var oFire = P.fire; P.fire = function () { var ok = oFire.apply(this, arguments); if (ok && P.sim && P.sim.pw && P.spinJit > 0) { var j = P.spinJit; P.sim.pw = P.sim.pw.map(function (x) { return x * (1 + (Math.random() - .5) * 2 * j); }); } return ok; };   // mild spin variation (there was none)
+  P.randomize = function (inclPower) { var r = Math.random, set = function (id, v) { var e = document.getElementById(id); if (e) { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); } else return false; return true; };
+    var S = P.S, ang = Math.round(-80 + r() * 160), tg = Math.round((r() * 2.4 - 1.2) * 100) / 100, sp = Math.round(r() * 100) / 100, pw = Math.round((.5 + r() * .5) * 100) / 100;
+    if (!set('sA', ang)) S.angle = ang; if (!set('sT', tg)) S.target = tg; if (!set('sS', sp)) S.spin = sp; if (inclPower && !set('sP', pw)) S.power = pw; return { angle: ang, target: tg, spin: sp, power: inclPower ? pw : S.power }; };
+  var h = '<h4>Tap shot</h4><button id="bTap">TAP SHOT (random aim)</button><span id="tapRd"></span>';
+  h += row(SL[0]) + '<h4>Passing / blocking / loose puck</h4>';
+  for (var k = 1; k <= 9; k++) h += row(SL[k]);
+  h += '<h4>Goalie fatigue</h4><button id="gfOn"></button><button id="gfRst">Refresh goalie</button><div id="gfBar"><div id="gfFill"></div></div><div id="gfTxt"></div>';
+  for (var k = 10; k < SL.length; k++) h += row(SL[k]);
+  h += '<h4>v0.9.107: goalie snap / cover / game feel</h4>'; SL2.forEach(function (d) { h += row(d); });
+  h += '<h4>Randomize shot</h4><button id="bRnd">\ud83c\udfb2 Randomize shot</button><label style="justify-content:flex-start;gap:6px"><input type="checkbox" id="cRndP"> include power</label><span id="rndRd"></span>';
+  pan.innerHTML = h + '<div style="opacity:.7;margin-top:6px">Drains on shots, saves and lateral pushes; recovers on whistles and calm play. Not in the main game yet.</div>';
+  function row(d) { return '<label><span>' + d[1] + '</span><b id="v_' + d[0] + '"></b></label><input type="range" id="r_' + d[0] + '" min="' + d[2] + '" max="' + d[3] + '" step="' + d[4] + '">'; }
+  SL.concat(SL2).forEach(function (d) { var e = document.getElementById('r_' + d[0]); if (!e) return; e.value = d[5](); document.getElementById('v_' + d[0]).textContent = (+e.value).toFixed(d[4] <= .02 ? 2 : d[4] < 1 ? 1 : 0);
+    e.addEventListener('input', function () { d[6](+e.value); document.getElementById('v_' + d[0]).textContent = (+e.value).toFixed(d[4] < 1 ? 1 : 0); }); });
+  var lastTap = '';
+  document.getElementById('bRnd').onclick = function () { var o = P.randomize(document.getElementById('cRndP').checked); document.getElementById('rndRd').textContent = ' angle ' + o.angle + '\u00b0, target ' + o.target + ', spin ' + o.spin + (document.getElementById('cRndP').checked ? ', power ' + o.power : ''); };
+  document.getElementById('bTap').onclick = function () { var s = P.sim; if (!s || !s.tapAim) return; var t = TR[P.gi].t === 0 ? 1 : 0, A = s.tapAim(t), nh = (B.BOX && B.BOX.NH) || .045;
+    P.fire(true, { target: (A.x - .5) / (B.GW || .077), height: A.z / nh }); lastTap = ' x ' + ((A.x - .5) / (B.GW || .077)).toFixed(2) + ' GW, h ' + (A.z / nh).toFixed(2) + ' NH'; document.getElementById('tapRd').textContent = lastTap; };
+  function gT() { return P.gi >= 0 ? TR[P.gi].t : 1; }
+  document.getElementById('gfOn').onclick = function () { F.on = !F.on; };
+  document.getElementById('gfRst').onclick = function () { F.reset(); };
+  setInterval(function () { if (!F) return; var o = document.getElementById('gfOn'); o.textContent = 'Fatigue: ' + (F.on ? 'ON' : 'OFF'); o.classList.toggle('on', F.on);
+    var st = F.state(gT()), pct = Math.round(st.E * 100), tag = (st.rattled > 0 ? ' RATTLED ' + st.rattled.toFixed(1) + 's' : '') + (st.scrambled > 0 ? ' SCRAMBLED ' + st.scrambled.toFixed(1) + 's' : '');
+    document.getElementById('gfFill').style.width = pct + '%'; document.getElementById('gfTxt').textContent = 'Endurance ' + pct + '%' + tag;
+    mini.style.display = F.on ? 'block' : 'none'; mini.textContent = '\ud83e\udd45 Goalie ' + pct + '%' + tag; }, 150);
+  root.PX102 = { tapLast: function () { return lastTap; } };
+})(window);
