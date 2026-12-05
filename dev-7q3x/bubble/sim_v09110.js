@@ -1702,7 +1702,7 @@
   };
 })();
 
-/* v0.9.110 grip-centre drift, modestly bigger taps, faster loose-puck grab growth,
+/* v0.9.110 grab-offset decay (not the game centre), noticeably bigger taps, faster loose-puck grab growth,
    extra friction after a slow loose puck (~1 s), grabRange() for the faint ring. */
 (function () {
   var root = typeof window !== 'undefined' ? window : globalThis, B = root.Bubble; if (!B || !B.Sim) return;
@@ -1712,7 +1712,7 @@
   function has(k) { return new RegExp('[?&]' + k + '=').test(Q); }
   function cl(x, a, b) { return x < a ? a : x > b ? b : x; }
 
-  if (B.TAP && !has('tapr')) B.TAP.pr = .14;
+  if (B.TAP && !has('tapr')) B.TAP.pr = .20;
   if (B.TAPSCR && !has('tapscr')) B.TAPSCR.k = 2.05;
   if (B.LG && !has('lrate')) B.LG.rate = 4.6;
 
@@ -1743,16 +1743,19 @@
     dt = dt || 0;
     this.gcd = this.gcd || TR.map(function () { return [0, 0]; });
     this._gcdH = this._gcdH || TR.map(function () { return 0; });
-    var cap = capD(), nearR = R * .85;
+    var cap = capD();
     for (var i = 0; i < 12; i++) {
       if (!TR[i] || TR[i].k === 'G') continue;
       var g = this.gcd[i] || (this.gcd[i] = [0, 0]), F = this.fg(i);
       if (F && this.pause <= 0 && !this.pg) {
-        var P = this.pp(i), want = capVec(F[0] - P[0], F[1] - P[1], cap), d0 = Math.hypot(want[0], want[1]);
-        if (!this._gcdH[i] && d0 < nearR) { g[0] = want[0]; g[1] = want[1]; }
-        else if (dt > 0) {
-          var k = 1 - Math.exp(-dt * (GCD.rate || 6));
-          g[0] += (want[0] - g[0]) * k; g[1] += (want[1] - g[1]) * k;
+        var P = this.pp(i);
+        if (!this._gcdH[i]) {
+          var off = capVec(F[0] - P[0], F[1] - P[1], cap);
+          g[0] = off[0]; g[1] = off[1];
+        } else if (dt > 0) {
+          var k = Math.exp(-dt * (GCD.rate || 6));
+          g[0] *= k; g[1] *= k;
+          if (Math.hypot(g[0], g[1]) < 1e-4) { g[0] = 0; g[1] = 0; }
         }
         this._gcdH[i] = 1;
       } else {
@@ -1764,11 +1767,27 @@
         }
       }
     }
+    var r3 = B._r3;
+    if (this.pg && r3 && r3.rep && r3.rep.goalSeq && this.pause > 0 && this.pause <= 2.2) this.pause = 2.2;
     var r = oStep.apply(this, arguments);
     if (this.c < 0 && !this.pg && !this.air && !(this.pause > 0) && (this.z || 0) < .016 && !(this.inBox >= 0) && (this.lt || 0) >= (LD.t || 1) && LD.k > 0) {
       var sp = Math.hypot(this.v[0], this.v[1]);
       if (sp < 1) { var f = Math.exp(-LD.k * (dt || 0)); this.v[0] *= f; this.v[1] *= f; }
     }
     return r;
+  };
+
+  if (B.PV) {
+    if (!has('popv')) B.PV.popv = 1.18;
+    if (!has('popint')) B.PV.popint = 1.18;
+  }
+  var oIn = S.input0;
+  S.input0 = function (team, m, hand, allow) {
+    var r3 = B._r3;
+    if (m && (m.t === 'tap' || m.t === 'skip') && r3 && r3.rep && r3.rep.goalSeq && r3.rep.phase !== 'back') {
+      if (r3.beginGoalFlyback) r3.beginGoalFlyback();
+      return;
+    }
+    return oIn.apply(this, arguments);
   };
 })();
