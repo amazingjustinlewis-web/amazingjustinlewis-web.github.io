@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><script>/* v0.9.50 on-screen load error */(function(){function show(m){var d=document.getElementById('bhErr');if(!d){d=document.createElement('div');d.id='bhErr';d.style.cssText='position:fixed;left:5%;right:5%;top:30%;z-index:99999;background:#3a0d0d;color:#fff;border:2px solid #ff7a7a;border-radius:12px;padding:16px;font:16px sans-serif;text-align:center';(document.body||document.documentElement).appendChild(d);}d.innerHTML='Bubble Hockey could not start.<br><small>'+String(m).replace(/</g,'&lt;')+'</small><br><small>Try reloading. If it keeps happening, send this via Feedback.</small>';}
+window.addEventListener('error',function(e){if(e.target&&e.target.src&&e.target.tagName==='SCRIPT'){show('Script failed to load: '+e.target.src.split('/').pop());return;}if(e.message)show(e.message+(e.lineno?' (line '+e.lineno+')':''));},true);
+window.addEventListener('load',function(){setTimeout(function(){try{var c=document.createElement('canvas');if(!(c.getContext('webgl')||c.getContext('experimental-webgl')))show('WebGL is not available on this browser/graphics driver.');}catch(x){}},500);});})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta name="robots" content="noindex, nofollow"><title>Bubble Hockey - Goalie Practice (dev v0.9.114)</title><link rel="stylesheet" href="../minikit/kit.css"><style>#cv{position:fixed;left:0;top:0;width:100%;height:100%}</style></head><body>
+<script>window.MINI="bubble";</script>
+<canvas id="cv" class="full"></canvas>
+<script src="../minikit/kit.js"></script>
+<script src="../minikit/perf.js"></script>
+<script src="../minikit/net.js"></script>
+<script src="tracks_v03.js?b=972"></script>
+<script src="sim_v09114.js?b=9114"></script>
+<script src="view_v0946.js?b=959"></script>
+<script src="three.min.js"></script>
+<script src="GLTFLoader.js"></script>
+<script src="view3d_v09114.js?b=9114"></script>
+<script src="boards_v0975.js?b=993"></script>
+<script src="poses_rig014_v05.js?b=980"></script>
+<script src="goalie_v0994.js?b=994"></script>
+<script src="v0978.js?b=978"></script>
+<script src="v0999_net.js?b=999"></script>
+<script src="v0980.js?b=980"></script>
+<script src="v0981.js?b=981"></script>
+<script src="v0982.js?b=982"></script>
+<script src="v0983.js?b=983"></script>
+<script src="gk_unstick_v01.js?b=984"></script>
+<script src="v0984.js?b=9842"></script>
+<script src="v0985_v09109.js?b=9109"></script>
+<script src="v0986.js?b=986"></script>
+<script src="v0987.js?b=987"></script>
+<script src="v0989.js?b=989"></script>
+<script src="v0990.js?b=990"></script>
+<script src="v0991.js?b=991"></script>
+<script src="v0992.js?b=993"></script>
+<script src="v0993.js?b=993"></script>
+<script src="v0999_gk_v09114.js?b=9114"></script>
+<script src="simfx_v09109.js?b=9109"></script>
+<script src="v0995.js?b=995"></script><script src="v0999.js?b=999"></script>
+<script src="gkfat_v09102.js?b=9102"></script>
+<script src="practice_core_v09100.js?b=9100"></script>
+<script src="practice_v09114.js?b=9114"></script>
+<script src="v09102.js?b=9102"></script><script src="v09107.js?b=9107"></script><script src="v09108.js?b=9108"></script><script src="v09109.js?b=9109"></script><script src="v09114.js?b=9114"></script>
+<script src="practice_extra_v09114.js?b=9114"></script><script src="practice_poses_v09114.js?b=9114"></script>
+</body></html>
