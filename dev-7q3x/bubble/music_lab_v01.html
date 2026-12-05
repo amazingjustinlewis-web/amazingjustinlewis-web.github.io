@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bubble Hockey - Music Lab v01 (dev)</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0b1020;color:#e6ecff;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:12px max(12px,env(safe-area-inset-right)) 60px max(12px,env(safe-area-inset-left))}
+h1{font-size:19px;margin:4px 0 2px}h2{font-size:15px;margin:0 0 8px;color:#9fd0ff;letter-spacing:.04em;text-transform:uppercase}
+.sub{color:#8c9acb;font-size:12.5px;margin-bottom:10px}
+.card{background:#141b34;border:1px solid #243060;border-radius:12px;padding:12px;margin:10px 0}
+button{font:inherit;color:#e6ecff;background:#22305f;border:1px solid #3a4c8f;border-radius:9px;padding:9px 12px;margin:3px 3px 3px 0;min-height:40px;touch-action:manipulation}
+button:active{background:#3a56b5}button.on{background:#2f7d4f;border-color:#58d08a}button.big{background:#1f8a4c;border-color:#5fe09a;font-size:18px;padding:14px 22px;font-weight:700}
+button.stop{background:#8a2a2a;border-color:#e05f5f}
+button.goal{background:#7a5d10;border-color:#ffd24d}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.row label{min-width:104px;color:#b9c6f5}.row input[type=range]{flex:1;min-width:140px}
+.val{min-width:54px;text-align:right;font-variant-numeric:tabular-nums;color:#ffd98a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.stat{background:#0d1328;border:1px solid #243060;border-radius:9px;padding:8px}
+.stat b{display:block;font-size:11px;color:#8c9acb;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.stat span{font-size:19px;font-variant-numeric:tabular-nums}
+.bars{display:flex;gap:3px;margin:8px 0}.bars i{flex:1;height:10px;background:#1b2550;border-radius:3px}.bars i.on{background:#58a6ff}.bars i.cur{background:#ffd24d}
+.tiers{display:flex;gap:4px}.tiers i{flex:1;height:14px;border-radius:3px;background:#1b2550}.tiers i.on{background:linear-gradient(#ff9d4d,#ff5d5d)}
+#next{font-size:16px;color:#ffd98a}
+.seg button{margin:0 4px 0 0}
+.tree{font-size:14px;color:#cfd8ff}.tree h3{font-size:14px;color:#ffd98a;margin:12px 0 4px}.tree ul{margin:4px 0 4px 18px;padding:0}.tree li{margin:3px 0}
+code{background:#0d1328;padding:1px 5px;border-radius:5px;color:#9fe7ff}
+.warn{color:#ffb86b;font-size:12.5px}
+#log{font:12px/1.35 ui-monospace,Menlo,monospace;color:#9fb0e8;max-height:150px;overflow:auto;white-space:pre-wrap}
+</style></head><body>
+<h1>Music Lab v01 <span style="font-size:12px;color:#8c9acb">Bubble Hockey / Zero to Phi - dev</span></h1>
+<div class="sub">Adaptive score test bench. All sound is generated live (no audio files), original compositions. 128 BPM, A minor family, same mood as the in-game track.</div>
+
+<div class="card">
+  <button id="start" class="big">Start music</button>
+  <button id="stop" class="stop">Stop</button>
+  <button id="demo">Auto demo: off</button>
+  <button id="lite">Lite (no reverb): off</button>
+  <div class="row"><label>Master volume</label><input id="vol" type="range" min="0" max="1" step="0.01" value="0.5"><span class="val" id="volv">0.50</span></div>
+  <div class="warn">Phones: tap Start (browsers need a tap to unlock audio), keep the screen on and this tab in front, and turn the ringer / silent switch to loud on iPhone.</div>
+</div>
+
+<div class="card"><h2>Now playing</h2>
+  <div class="grid">
+    <div class="stat"><b>Block</b><span id="rBlock">-</span></div>
+    <div class="stat"><b>Section</b><span id="rSec">-</span></div>
+    <div class="stat"><b>Tier</b><span id="rTier">-</span></div>
+    <div class="stat"><b>Bar</b><span id="rBar">-</span></div>
+    <div class="stat"><b>Chord</b><span id="rChord">-</span></div>
+    <div class="stat"><b>Next bar line in</b><span id="rIn">-</span></div>
+  </div>
+  <div class="bars" id="bars"></div>
+  <div class="tiers" id="tiers"><i></i><i></i><i></i><i></i><i></i></div>
+  <div style="margin-top:8px"><b style="color:#8c9acb;font-size:11px">NEXT QUEUED CHANGE (applies on the next bar line)</b><div id="next">-</div></div>
+  <div class="sub" id="why" style="margin-top:6px"></div>
+</div>
+
+<div class="card"><h2>Game inputs (logic tree)</h2>
+  <div class="row"><label>Puck zone</label><span class="seg" id="zone"><button data-v="def">Defence</button><button data-v="neu" class="on">Neutral</button><button data-v="att">Attack</button></span></div>
+  <div class="row"><label>Shot pressure</label><input id="shot" type="range" min="0" max="1" step="0.01" value="0"><span class="val" id="shotv">0</span></div>
+  <div class="row"><label>Score diff</label><input id="diff" type="range" min="-5" max="5" step="1" value="0"><span class="val" id="diffv">0</span></div>
+  <div class="row"><label>Time left (s)</label><input id="time" type="range" min="0" max="180" step="1" value="180"><span class="val" id="timev">180</span><button id="clock">Run clock: off</button></div>
+  <div class="row"><label>Goals so far</label><input id="goals" type="range" min="0" max="8" step="1" value="0"><span class="val" id="goalsv">0</span></div>
+  <div class="row"><label>Phrases / section</label><input id="phr" type="range" min="1" max="4" step="1" value="2"><span class="val" id="phrv">2</span></div>
+  <div class="row"><label>Toggles</label>
+    <button class="tg" data-k="breakaway">Breakaway</button><button class="tg" data-k="replay">Replay</button><button class="tg" data-k="faceoff">Faceoff countdown</button><button class="tg on" data-k="menu">Menu</button></div>
+</div>
+
+<div class="card"><h2>Events (one-shots)</h2>
+  <button class="goal" data-e="goal">GOAL</button><button data-e="hit">Big hit</button><button data-e="breakaway">Breakaway</button><button data-e="shot">Shot</button><button data-e="faceoff">Faceoff</button>
+  <div class="sub">Tip: GOAL then switch Replay on for ~20 s, then off then Faceoff - that is the real flow. Raise "Goals so far" before a goal to hear bigger fireworks.</div>
+</div>
+
+<div class="card"><h2>Force things (debug)</h2>
+  <div class="row"><label>Section</label><span class="seg" id="fsec"><button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button><button data-v="">Auto rotate</button></span></div>
+  <div class="row"><label>Tier</label><span class="seg" id="ftier"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5 peak</button><button data-v="">Auto</button></span></div>
+  <div class="row"><label>Fill (next beat)</label><span id="fills"></span></div>
+  <div class="sub">Forced section locks that section (it plays a 2-bar bridge in on the next bar, then stays). Forced tier overrides the logic tree until "Auto".</div>
+</div>
+
+<div class="card"><h2>Performance (live)</h2>
+  <div class="grid">
+    <div class="stat"><b>Voices alive</b><span id="pV">-</span></div>
+    <div class="stat"><b>Nodes / sec</b><span id="pN">-</span></div>
+    <div class="stat"><b>Scheduler avg / max ms</b><span id="pS">-</span></div>
+    <div class="stat"><b>Dropped voices</b><span id="pD">-</span></div>
+    <div class="stat"><b>Audio latency</b><span id="pL">-</span></div>
+  </div>
+  <div class="sub">Scheduler time is the JS cost of writing the notes (runs 40x/sec). Audio rendering itself runs on the browser's audio thread. Soft voice cap: 40 (+8 for drums/bass only).</div>
+</div>
+
+<div class="card tree"><h2>The logic tree in plain words</h2>
+ <h3>1. Pick the track state (checked top to bottom, applied on the next bar line)</h3>
+ <ul>
+  <li><b>Menu on</b> &rarr; <b>Intro</b>: soft, floaty pads, bell arp and a sub note; 8 bars, loops until the menu closes. Closing the menu plays a 2-bar build into section A.</li>
+  <li><b>Goal</b> &rarr; <b>Goal cue</b>: bright C-major chords, half-time drums, a short triumphant motif, a cymbal swell, fireworks pops that grow with "Goals so far". It holds (loops its last 4 bars) while Replay is on, and ends 4 bars after a skipped replay. Then a 2-bar build runs into the next section for the faceoff countdown.</li>
+  <li><b>Anything else</b> &rarr; <b>Play</b>: a section (A, B or C) at an intensity tier 1-5.</li>
+ </ul>
+ <h3>2. Intensity target (1 to 5) while playing</h3>
+ <ul>
+  <li>Start at <b>1</b>. Puck zone: defence +0, neutral +0.45, attack +1.0.</li>
+  <li>Shot pressure adds up to +1.5. A shot event adds a short +0.45 pulse that fades in ~1.5 s.</li>
+  <li>Score: a close game adds up to +0.4; down by 2+ adds +0.3 urgency; up by 3+ takes off 0.5 so a blowout relaxes.</li>
+  <li>Time: ramps up to +0.9 over the last 90 s; tied or one-goal game in the last 30 s adds another +0.5.</li>
+  <li>Breakaway: +1.2 while true (plus a +1 pulse that fades over ~5 s). Big hit: +0.8 pulse fading over ~3 s. A faceoff <i>drop</i> gives a +1 pulse fading over ~6 s.</li>
+  <li>Replay caps the target at 1.6 (calm, watching). Faceoff countdown caps the tier at 2 until the puck drops.</li>
+ </ul>
+ <h3>3. Smoothing and hysteresis</h3>
+ <ul>
+  <li>The target is smoothed: it rises with a 1.2 s time constant and falls with a 5 s one, so it climbs fast and relaxes slowly.</li>
+  <li>The tier only changes on a bar line, and only after the smoothed value passes the halfway point by 0.2 (so it does not flicker). It can jump up by 2 tiers at a time but only down by 1 per bar.</li>
+ </ul>
+ <h3>4. Sections and bridges</h3>
+ <ul>
+  <li>Each section is an 8-bar phrase with its own chords, bass line, arp, drum feel and lead melody. After N phrases (slider, default 2) it rotates A &rarr; B &rarr; C &rarr; A.</li>
+  <li>Every section change plays a <b>2-bar bridge</b> (a pre-chord, then the dominant chord of the next section: drums thin out, a snare roll and riser build, the last 16th breathes), then a crash on the new section.</li>
+  <li>In the last 60 seconds it only alternates B and C, one phrase each, for a more urgent feel.</li>
+ </ul>
+ <h3>5. Fills (they land on the next beat)</h3>
+ <ul>
+  <li><b>Breakaway</b> &rarr; riser (1 bar). <b>Big hit</b> &rarr; tom run. <b>Faceoff</b> &rarr; riser. <b>Shot</b> (tier 3+) &rarr; soft snare flick. <b>Goal</b> &rarr; crash on the next beat with everything ducked, then the goal cue starts on the bar line.</li>
+  <li>Phrase-end snare roll at tier 3+ (plus a tom run at tier 4+), and a small hat flourish mid-phrase. Fills are rate-limited to one per 1.5 beats (goal and manual ones always go through).</li>
+  <li>The 6 fills: snare roll, tom run, cymbal swell, bass slide, riser, stutter/glitch.</li>
+ </ul>
+ <h3>6. What each tier adds</h3>
+ <ul>
+  <li><b>1</b> light groove: pad, soft kick, offbeat hat, sparse bass and arp. <b>2</b> + snare, 8th hats, moving bass. <b>3</b> + 16th hats, percussion, busier arp, the lead in sparse call-and-rest form. <b>4</b> full drums, driving bass, full lead and arp, brighter pad. <b>5 peak</b> + octave-doubled lead, sub bass, open hats, extra snare and kick pushes, kick-sidechain pump.</li>
+  <li>Layers cross-fade (kick fast, pad and lead slow) instead of switching.</li>
+ </ul>
+</div>
+
+<div class="card"><h2>Log</h2><div id="log"></div></div>
+
+<script src="music_engine_v01.js"></script>
+<script>
+(function(){
+  var M=window.MusicEngine, $=function(i){return document.getElementById(i)}, started=false, lite=false, demo=false, clockOn=false;
+  var logEl=$('log'); function log(s){var d=new Date(),t=('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2);logEl.textContent=t+'  '+s+'\n'+logEl.textContent.slice(0,2500)}
+  // bars strip
+  var bars=$('bars'); for(var i=0;i<8;i++)bars.appendChild(document.createElement('i'));
+  // fills
+  M.FILLS.forEach(function(n){var b=document.createElement('button');b.textContent={snare:'Snare roll',tom:'Tom run',swell:'Cymbal swell',bass:'Bass slide',riser:'Riser',stutter:'Stutter'}[n];b.onclick=function(){M.fill(n);log('fill: '+n)};$('fills').appendChild(b)});
+  // start / stop
+  function startIt(){M.start({volume:+$('vol').value,lite:lite});started=true;$('start').textContent='Restart';log('started'+(lite?' (lite)':''));pushAll()}
+  $('start').onclick=function(){if(started)M.stop();setTimeout(startIt,started?750:0)};
+  $('stop').onclick=function(){M.stop();started=false;$('start').textContent='Start music';log('stopped')};
+  $('lite').onclick=function(){lite=!lite;this.textContent='Lite (no reverb): '+(lite?'on':'off');this.classList.toggle('on',lite);if(started){log('restart to apply lite');}};
+  $('vol').oninput=function(){$('volv').textContent=(+this.value).toFixed(2);M.setVolume(+this.value)};
+  // sliders
+  function sl(id,key,fmt){var e=$(id);e.oninput=function(){var v=+e.value;$(id+'v').textContent=fmt?fmt(v):v;var o={};o[key]=v;M.setState(o)}}
+  sl('shot','shot',function(v){return v.toFixed(2)});sl('diff','diff',function(v){return v>0?'+'+v:v});sl('time','time');sl('goals','goals');sl('phr','phrases');
+  function seg(id,fn){var el=$(id);el.onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(el.children,function(c){c.classList.remove('on')});b.classList.add('on');fn(b.dataset.v)}}
+  seg('zone',function(v){M.setState({zone:v})});
+  seg('fsec',function(v){M.forceSection(v||null);log('force section '+(v||'auto'))});
+  seg('ftier',function(v){M.forceTier(v?+v:null);log('force tier '+(v||'auto'))});
+  [].forEach.call(document.querySelectorAll('.tg'),function(b){b.onclick=function(){var on=!b.classList.contains('on');b.classList.toggle('on',on);var o={};o[b.dataset.k]=on;M.setState(o);log(b.dataset.k+' '+(on?'on':'off'))}});
+  [].forEach.call(document.querySelectorAll('[data-e]'),function(b){b.onclick=function(){if(!started)return;M.event(b.dataset.e);log('event: '+b.dataset.e);if(b.dataset.e==='goal')$('goalsv').textContent=M.info().state.goals,$('goals').value=M.info().state.goals;if(b.dataset.e==='faceoff')tgl('faceoff',true)}});
+  function tgl(k,on){var b=document.querySelector('.tg[data-k='+k+']');if(b)b.classList.toggle('on',on)}
+  function pushAll(){M.setState({zone:document.querySelector('#zone .on').dataset.v,shot:+$('shot').value,diff:+$('diff').value,time:+$('time').value,goals:+$('goals').value,phrases:+$('phr').value});
+    [].forEach.call(document.querySelectorAll('.tg'),function(b){var o={};o[b.dataset.k]=b.classList.contains('on');M.setState(o)})}
+  $('clock').onclick=function(){clockOn=!clockOn;this.textContent='Run clock: '+(clockOn?'on':'off');this.classList.toggle('on',clockOn)};
+  setInterval(function(){if(clockOn&&started){var v=Math.max(0,+$('time').value-1);$('time').value=v;$('timev').textContent=v;M.setState({time:v})}},1000);
+  // demo: scripted pretend game
+  var dT=0;$('demo').onclick=function(){demo=!demo;this.textContent='Auto demo: '+(demo?'on':'off');this.classList.toggle('on',demo);dT=0;if(demo&&!started){startIt()}};
+  var rz=['def','neu','att'];
+  setInterval(function(){if(!demo||!started)return;dT++;
+    function setZ(z){M.setState({zone:z});[].forEach.call($('zone').children,function(c){c.classList.toggle('on',c.dataset.v===z)})}
+    function setR(id,v){$(id).value=v;$(id).oninput()}
+    if(dT===2){M.setState({menu:false});tgl('menu',false);setR('time',170)}
+    if(dT>3&&dT%5===0){setZ(rz[Math.floor(Math.random()*3)]);setR('shot',Math.random()<.5?Math.random().toFixed(2):0)}
+    if(dT%17===0){M.event('hit')}if(dT%23===0){M.event('shot')}
+    if(dT===40){M.event('breakaway');setZ('att');setR('shot',.9)}
+    if(dT===70){M.event('goal');M.setState({replay:true});tgl('replay',true);setR('goals',M.info().state.goals)}
+    if(dT===92){M.setState({replay:false});tgl('replay',false);M.event('faceoff');tgl('faceoff',true)}
+    if(dT===100){setZ('neu');setR('shot',.2)}
+    if(dT>=130){dT=2}
+  },1000);
+  // readouts
+  var tiers=$('tiers').children,bs=bars.children;
+  function render(){
+    var i=M.info(), s=M.stats();
+    $('rBlock').textContent=i.kind==='-'?'-':i.kind;
+    $('rSec').textContent=i.section;
+    $('rTier').textContent=i.tier?i.tier+(i.tier===5?' PEAK':''):'-';
+    $('rBar').textContent=i.barLen?(i.bar+1)+' / '+i.barLen+'  (#'+i.bars+')':'-';
+    $('rChord').textContent=i.chord;
+    $('rIn').textContent=i.running?i.nextIn.toFixed(1)+' s':'-';
+    var lim=i.kind==='bridge'?2:8;for(var k=0;k<8;k++)bs[k].className=k>=lim?'':k===i.idx?'cur':k<i.idx?'on':'';
+    tgl('faceoff',!!i.state.faceoff);tgl('menu',!!i.state.menu);
+    for(k=0;k<5;k++)tiers[k].className=k<i.tier?'on':'';
+    $('next').textContent=(i.running?(i.nextIn.toFixed(1)+' s: '):'')+i.next;
+    var p=i.parts||{};$('why').textContent=i.running?'intensity target '+i.target.toFixed(2)+'  smoothed '+i.smooth.toFixed(2)+'   [zone '+(p.zone||0).toFixed(2)+'  shot '+(p.shot||0).toFixed(2)+'  score '+(p.score||0).toFixed(2)+'  time '+(p.time||0).toFixed(2)+'  breakaway '+(p.brk||0).toFixed(2)+'  hit '+(p.hit||0).toFixed(2)+'  drop '+(p.drop||0).toFixed(2)+']  phrase '+(i.phrases+1)+'/'+i.phrasesNeeded:'';
+    $('pV').textContent=s.voices;$('pN').textContent=s.nodesPerSec;$('pS').textContent=s.schedAvgMs.toFixed(3)+' / '+s.schedMaxMs.toFixed(1);$('pD').textContent=s.dropped;
+    var c=M._ctx&&M._ctx();$('pL').textContent=c&&c.baseLatency!=null?((c.baseLatency+(c.outputLatency||0))*1000).toFixed(0)+' ms':'-';
+    requestAnimationFrame(function(){setTimeout(render,100)});
+  }
+  M.on('block',function(i){log('block -> '+i.section+(i.tier?' tier '+i.tier:''))});
+  render();
+})();
+</script></body></html>
