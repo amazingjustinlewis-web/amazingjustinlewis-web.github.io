@@ -4,17 +4,17 @@
   "games": [
     {
       "name": "Bubble Hockey",
-      "build": "v0.9.109",
-      "tv": "builds/bubble-v0.9.109/?tv=1",
-      "phone": "builds/bubble-v0.9.109/pad.html",
+      "build": "v0.9.119",
+      "tv": "../dev-7q3x/bubble/index_v09119.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09119.html",
       "players": "1-10 phones, TV optional",
       "new": [
+        "Fix: a slow loose puck no longer slides through a skater you're holding (a leftover 'in the air' flag after a short flick or soft landing is cleared once the puck is on the ice). Tapping still works.",
+        "Replay is a window over the live game (skip, loop, view cycle, speed slider), with free-skate between whistle and faceoff, jump catches, and gear pickup.",
         "After a whistle, a replay plays, then a countdown faceoff",
         "Breakaway centre shots with charged passes from defence",
         "Goalies block with pads first, and cover only to smother a loose puck",
-        "The game auto-pauses if you leave the page (single player), with tap to resume",
-        "Watch AI vs AI from the top of the menu",
-        "Aim point sits above your thumb so you can see the player, with smoother play over the internet and a version check so everyone lands on the same build"
+        "Aim point sits above your thumb so you can see the player"
       ]
     },
     {
