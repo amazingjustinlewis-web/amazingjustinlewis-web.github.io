@@ -1,0 +1,26 @@
+{
+  "early": [
+    {
+      "name": "Bubble Hockey (dev lane)",
+      "note": "The studio's working copy. May be rough or broken.",
+      "tv": "../dev-7q3x/bubble/index.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad.html"
+    },
+    {
+      "name": "Red Deer Rich (dev lane)",
+      "note": "Newest Red Deer Rich table and phone controller, before they are frozen publicly.",
+      "tv": "../dev-7q3x/rdr-phone/index.html",
+      "phone": "../dev-7q3x/rdr-phone/controller.html"
+    },
+    {
+      "name": "Orbit Brawl (dev lane)",
+      "note": "The studio's working copy of Orbit Brawl.",
+      "tv": "../dev-7q3x/orbit/index.html",
+      "phone": "../dev-7q3x/orbit/index.html"
+    }
+  ],
+  "notes": [
+    "Early builds can change or break between visits. That is normal; tell us what you see.",
+    "Tip: tap the star in the corner of a game, or on this page, to rate fun, controls and clarity, mark a moment, record a voice memo, or send a bug with a screenshot."
+  ]
+}
