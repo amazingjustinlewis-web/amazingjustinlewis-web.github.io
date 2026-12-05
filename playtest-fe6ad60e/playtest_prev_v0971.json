@@ -1,0 +1,36 @@
+{
+  "feedback_email": "zerotophi+playtest@mail.grokbot.com",
+  "sms_number": "",
+  "games": [
+    {
+      "name": "Bubble Hockey",
+      "build": "v0.9.71",
+      "tv": "builds/bubble-v0.9.71/?tv=1",
+      "phone": "builds/bubble-v0.9.71/pad.html",
+      "players": "1-10 phones, TV optional",
+      "new": [
+        "After a goal, a 5-second replay plays with a countdown and a Skip button so scoring is clear",
+        "Puck magnetism eases in after your last touch, so loose pucks feel more natural",
+        "Invite links and a pre-game lobby with teams (up to 4 phones in a phone-hosted match)",
+        "Softer, more natural track curves down the middle of the ice",
+        "Skaters use Justin's pose library with sticks in hand, upright skating, and cleaner fights",
+        "Everything from the earlier v0.9.57 playtest build is still here"
+      ]
+    },
+    {
+      "name": "Orbit Brawl",
+      "build": "v0.17",
+      "tv": "builds/orbit-v0.17/?tv=1",
+      "phone": "builds/orbit-v0.17/pad.html",
+      "players": "1-20 phones, TV optional (live cinematic cam)",
+      "new": [
+        "Xbox controller support: fly, aim, throttle, gun, bomb, and maneuvers from a gamepad",
+        "Kill cam plays out fully, then a short countdown before you relaunch",
+        "Hangar loadouts, long-escape maneuvers, invite links, and a rearview mirror",
+        "Strafe, heat-seeker bombs, aim assist, and a wide orbit replay camera",
+        "Proxy ship with a pilot in the cockpit, break-up debris, and synth SFX (with mute)",
+        "Fixes for freezes, stuck zoom, and hard-to-read text from earlier builds"
+      ]
+    }
+  ]
+}

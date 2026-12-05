@@ -4,17 +4,17 @@
   "games": [
     {
       "name": "Bubble Hockey",
-      "build": "v0.9.71",
-      "tv": "builds/bubble-v0.9.71/?tv=1",
-      "phone": "builds/bubble-v0.9.71/pad.html",
+      "build": "v0.9.109",
+      "tv": "builds/bubble-v0.9.109/?tv=1",
+      "phone": "builds/bubble-v0.9.109/pad.html",
       "players": "1-10 phones, TV optional",
       "new": [
-        "After a goal, a 5-second replay plays with a countdown and a Skip button so scoring is clear",
-        "Puck magnetism eases in after your last touch, so loose pucks feel more natural",
-        "Invite links and a pre-game lobby with teams (up to 4 phones in a phone-hosted match)",
-        "Softer, more natural track curves down the middle of the ice",
-        "Skaters use Justin's pose library with sticks in hand, upright skating, and cleaner fights",
-        "Everything from the earlier v0.9.57 playtest build is still here"
+        "After a whistle, a replay plays, then a countdown faceoff",
+        "Breakaway centre shots with charged passes from defence",
+        "Goalies block with pads first, and cover only to smother a loose puck",
+        "The game auto-pauses if you leave the page (single player), with tap to resume",
+        "Watch AI vs AI from the top of the menu",
+        "Aim point sits above your thumb so you can see the player, with smoother play over the internet and a version check so everyone lands on the same build"
       ]
     },
     {
