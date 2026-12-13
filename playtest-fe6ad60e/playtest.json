@@ -4,17 +4,17 @@
   "games": [
     {
       "name": "Bubble Hockey",
-      "build": "v0.9.120",
-      "tv": "../dev-7q3x/bubble/index_v09120.html?tv=1",
-      "phone": "../dev-7q3x/bubble/pad_v09120.html",
+      "build": "v0.9.121",
+      "tv": "../dev-7q3x/bubble/index_v09121.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09121.html",
       "players": "1-10 phones, TV optional",
       "new": [
-        "Replay window stays full brightness (only the live rink around it is dimmed) until you tap out. The Skip button is gone - tap outside the window to close.",
-        "Replays start a half-second earlier. A trim bar by the speed slider lets you extend the start or the end a little.",
-        "Fix: a slow loose puck no longer slides through a skater you're holding (a leftover 'in the air' flag after a short flick or soft landing is cleared once the puck is on the ice). Tapping still works.",
-        "After a whistle, a replay plays, then a countdown faceoff",
-        "Breakaway centre shots with charged passes from defence",
-        "Goalies block with pads first, and cover only to smother a loose puck"
+        "Haptics on Android: a soft lock tick when your skater gets the puck, a hit buzz when you check, a small buzz when a teammate goes down, and a big jolt when you get checked (iPhone Safari has no vibration)",
+        "Your held skater reaches a little further for a loose puck",
+        "AI pokes a pinned puck loose off the boards and from behind the net, and centres sometimes drift off their lane",
+        "Goalie drops to cover instantly and pops straight back up if he misses",
+        "Replays start further back by default (trim bar can go back further), with a bit more tail. Up/down drag in the replay is fixed",
+        "The yellow aim line is gone; the aim circle above your thumb stays"
       ]
     },
     {
