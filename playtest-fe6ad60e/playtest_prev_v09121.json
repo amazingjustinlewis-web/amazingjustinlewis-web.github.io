@@ -1,0 +1,36 @@
+{
+  "feedback_email": "zerotophi+playtest@mail.grokbot.com",
+  "sms_number": "",
+  "games": [
+    {
+      "name": "Bubble Hockey",
+      "build": "v0.9.121",
+      "tv": "../dev-7q3x/bubble/index_v09121.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09121.html",
+      "players": "1-10 phones, TV optional",
+      "new": [
+        "Haptics on Android: a soft lock tick when your skater gets the puck, a hit buzz when you check, a small buzz when a teammate goes down, and a big jolt when you get checked (iPhone Safari has no vibration)",
+        "Your held skater reaches a little further for a loose puck",
+        "AI pokes a pinned puck loose off the boards and from behind the net, and centres sometimes drift off their lane",
+        "Goalie drops to cover instantly and pops straight back up if he misses",
+        "Replays start further back by default (trim bar can go back further), with a bit more tail. Up/down drag in the replay is fixed",
+        "The yellow aim line is gone; the aim circle above your thumb stays"
+      ]
+    },
+    {
+      "name": "Orbit Brawl",
+      "build": "v0.17",
+      "tv": "builds/orbit-v0.17/?tv=1",
+      "phone": "builds/orbit-v0.17/pad.html",
+      "players": "1-20 phones, TV optional (live cinematic cam)",
+      "new": [
+        "Xbox controller support: fly, aim, throttle, gun, bomb, and maneuvers from a gamepad",
+        "Kill cam plays out fully, then a short countdown before you relaunch",
+        "Hangar loadouts, long-escape maneuvers, invite links, and a rearview mirror",
+        "Strafe, heat-seeker bombs, aim assist, and a wide orbit replay camera",
+        "Proxy ship with a pilot in the cockpit, break-up debris, and synth SFX (with mute)",
+        "Fixes for freezes, stuck zoom, and hard-to-read text from earlier builds"
+      ]
+    }
+  ]
+}

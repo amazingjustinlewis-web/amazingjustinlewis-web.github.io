@@ -4,17 +4,15 @@
   "games": [
     {
       "name": "Bubble Hockey",
-      "build": "v0.9.121",
-      "tv": "../dev-7q3x/bubble/index_v09121.html?tv=1",
-      "phone": "../dev-7q3x/bubble/pad_v09121.html",
+      "build": "v0.9.122",
+      "tv": "../dev-7q3x/bubble/index_v09122.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09122.html",
       "players": "1-10 phones, TV optional",
       "new": [
-        "Haptics on Android: a soft lock tick when your skater gets the puck, a hit buzz when you check, a small buzz when a teammate goes down, and a big jolt when you get checked (iPhone Safari has no vibration)",
-        "Your held skater reaches a little further for a loose puck",
-        "AI pokes a pinned puck loose off the boards and from behind the net, and centres sometimes drift off their lane",
-        "Goalie drops to cover instantly and pops straight back up if he misses",
-        "Replays start further back by default (trim bar can go back further), with a bit more tail. Up/down drag in the replay is fixed",
-        "The yellow aim line is gone; the aim circle above your thumb stays"
+        "New goalie ready stance: he breathes and stays tense between plays",
+        "New snap glove save: a quick glove snap on high shots to his glove side, then he catches, settles, looks at the glove and tosses the puck away",
+        "The glove kicks back a little on the catch, on top of whatever he's doing",
+        "Still in from 0.9.121: Android haptics, longer held-skater reach, AI poke on pinned pucks, faster goalie cover/pop, replay trim and drag fixes"
       ]
     },
     {
