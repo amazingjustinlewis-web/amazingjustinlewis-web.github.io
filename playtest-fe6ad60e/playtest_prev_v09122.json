@@ -1,0 +1,34 @@
+{
+  "feedback_email": "zerotophi+playtest@mail.grokbot.com",
+  "sms_number": "",
+  "games": [
+    {
+      "name": "Bubble Hockey",
+      "build": "v0.9.122",
+      "tv": "../dev-7q3x/bubble/index_v09122.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09122.html",
+      "players": "1-10 phones, TV optional",
+      "new": [
+        "New goalie ready stance: he breathes and stays tense between plays",
+        "New snap glove save: a quick glove snap on high shots to his glove side, then he catches, settles, looks at the glove and tosses the puck away",
+        "The glove kicks back a little on the catch, on top of whatever he's doing",
+        "Still in from 0.9.121: Android haptics, longer held-skater reach, AI poke on pinned pucks, faster goalie cover/pop, replay trim and drag fixes"
+      ]
+    },
+    {
+      "name": "Orbit Brawl",
+      "build": "v0.17",
+      "tv": "builds/orbit-v0.17/?tv=1",
+      "phone": "builds/orbit-v0.17/pad.html",
+      "players": "1-20 phones, TV optional (live cinematic cam)",
+      "new": [
+        "Xbox controller support: fly, aim, throttle, gun, bomb, and maneuvers from a gamepad",
+        "Kill cam plays out fully, then a short countdown before you relaunch",
+        "Hangar loadouts, long-escape maneuvers, invite links, and a rearview mirror",
+        "Strafe, heat-seeker bombs, aim assist, and a wide orbit replay camera",
+        "Proxy ship with a pilot in the cockpit, break-up debris, and synth SFX (with mute)",
+        "Fixes for freezes, stuck zoom, and hard-to-read text from earlier builds"
+      ]
+    }
+  ]
+}
