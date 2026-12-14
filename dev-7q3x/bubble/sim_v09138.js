@@ -581,8 +581,8 @@
         var kb = CHK.kb * (TR[j].k === 'G' ? .5 : 1) * into; this.ko[j][0] += nx * kb + vx * .15; this.ko[j][1] += ny * kb + vy * .15;
         var kos = cl((into - CHK.min) / (CHK.hard - CHK.min), 0, 1); if (KO.on && TR[j].k !== 'G' && this.dn[j] <= 0 && Math.random() < KO.p0 + (KO.p1 - KO.p0) * kos) { this.koff = this.koff || TR.map(function () { return 0; }); this.koff[j] = 1; this.dn[j] = CHK.down; this.ko[j][0] += nx * KO.push * into; this.ko[j][1] += ny * KO.push * into; if (this.c === j) { this.c = -1; this.cool = j; this.coolT = .4; this.v = [nx * 1.2 + vx * .3, ny * 1.2 + vy * .3]; } this.kdn = [((this.kdn || [0])[0] + 1) % 1000, j, i]; var ko2 = this.stat = this.stat || {}; ko2.koff = (ko2.koff || 0) + 1; this.ev = 'bigcheck'; }
         else if (KD.on && into <= CHK.hard && TR[j].k !== 'G' && this.dn[j] <= 0 && Math.random() < KD.p * cl((into - KD.min) / (CHK.hard - KD.min), 0, 1)) { var kt = KD.t0 + Math.random() * (KD.t1 - KD.t0); this.dn[j] = kt; this.kdT = this.kdT || TR.map(function () { return 0; }); this.kdT[j] = kt; this.ko[j][0] += nx * KD.push * into; this.ko[j][1] += ny * KD.push * into; if (this.c === j) { this.c = -1; this.cool = j; this.coolT = .4; this.v = [nx * 1.0 + vx * .3, ny * 1.0 + vy * .3]; } this.kdn = [((this.kdn || [0])[0] + 1) % 1000, j, i]; var ks = this.stat = this.stat || {}; ks.kd = (ks.kd || 0) + 1; this.ev = 'knockdown'; }
-        else if (into > CHK.hard && TR[j].k !== 'G') { this.dn[j] = CHK.down; this.ev = 'bigcheck'; if (this.c === j) { this.c = -1; this.cool = j; this.coolT = .4; this.v = [nx * 1.2 + vx * .3, ny * 1.2 + vy * .3]; } } else this.ev = 'check';
-        this.knock(j, vx, vy);
+        else if (into > CHK.hard && TR[j].k !== 'G') { this.dn[j] = CHK.down; this.ev = 'bigcheck'; this.kdn = [((this.kdn || [0])[0] + 1) % 1000, j, i]; if (this.c === j) { this.c = -1; this.cool = j; this.coolT = .4; this.v = [nx * 1.2 + vx * .3, ny * 1.2 + vy * .3]; } } else this.ev = 'check';   // v0.9.138 follow-up: record hitter on hard checks too
+        this.knock(j, vx, vy); this.chkHV138 = [i, j];
         this.fx = [((this.fx || [0])[0] + 1) % 1000, this.ev === 'bigcheck' ? 'B' : this.ev === 'knockdown' ? 'K' : 'C', i, Math.round(nx * 100) / 100, Math.round(ny * 100) / 100];
         this.hit = { j: j, s: Math.min(1, into / 3) }; this.ln[i] = .35; this.ko[i][0] += nx * kb * .3; this.ko[i][1] += ny * kb * .3; } } };
   // armed one-timer: next own player to touch the puck fires it at the net, error cone grows with pressure / bouncing puck
@@ -3103,9 +3103,10 @@
       if (!(F.chkspec > 0) || !dn0 || this.pg) return r;
       // find a landed check this step
       var hits = [];
-      for (var j = 0; j < 12; j++) if (this.dn[j] > 0 && !(dn0[j] > 0)) { var h = -1; if (this.kdn && this.kdn[0] !== kdn0 && this.kdn[1] === j) h = this.kdn[2]; hits.push([j, h]); }
+      if (this.fx && this.fx.length > 2 && 'CBK'.indexOf(this.fx[1]) >= 0 && this.fx[0] !== this._fx138) { if (this.chkHV138 && this.chkHV138[0] === this.fx[2]) hits.push([this.chkHV138[1], this.fx[2]]); }
+      if (this.fx) this._fx138 = this.fx[0];
       for (var n = 0; n < hits.length; n++) { var v = hits[n][0], hi = hits[n][1]; if (hi == null || hi < 0) continue;
-        if (this._ckDone === now) continue;
+        var pk2 = Math.min(hi, v) * 12 + Math.max(hi, v); this._ckPair = this._ckPair || {}; if (this._ckPair[pk2] != null && now - this._ckPair[pk2] < .35) continue; this._ckPair[pk2] = now;   // one spectrum result per clash
         if (!checking(this, hi, now) || !checking(this, v, now)) continue;
         var gap = Math.abs(CS[hi] - CS[v]); LG.spec = (LG.spec || 0) + 1;
         if (gap <= F.chkeven) {
