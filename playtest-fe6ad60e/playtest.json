@@ -4,9 +4,9 @@
   "games": [
     {
       "name": "Bubble Hockey",
-      "build": "v0.9.123",
-      "tv": "../dev-7q3x/bubble/index_v09123.html?tv=1",
-      "phone": "../dev-7q3x/bubble/pad_v09123.html",
+      "build": "v0.9.124",
+      "tv": "../dev-7q3x/bubble/index_v09124.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09124.html",
       "players": "1-10 phones, TV optional",
       "new": [
         "New goalie ready stance: he breathes and stays tense between plays",
