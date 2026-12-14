@@ -4,11 +4,13 @@
   "games": [
     {
       "name": "Bubble Hockey",
-      "build": "v0.9.132",
-      "tv": "../dev-7q3x/bubble/index_v09132.html?tv=1",
-      "phone": "../dev-7q3x/bubble/pad_v09132.html",
+      "build": "v0.9.133",
+      "tv": "../dev-7q3x/bubble/index_v09133.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09133.html",
       "players": "1-10 phones, TV optional",
       "new": [
+        "Goalie jump catch (starfish jump) plays in about 70% of the time and hangs 2 frames at the top",
+        "Skater jump catch is back to its v0.9.131 timing",
         "Goalie only takes a save pose once a shot is on, and gets back to ready faster",
         "Covered puck lies flat with no spin; glove catch locks the puck in the glove",
         "In a real game a glove catch or cover blows the whistle almost right away",
