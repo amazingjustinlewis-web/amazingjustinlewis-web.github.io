@@ -4,15 +4,17 @@
   "games": [
     {
       "name": "Bubble Hockey",
-      "build": "v0.9.131",
-      "tv": "../dev-7q3x/bubble/index_v09131.html?tv=1",
-      "phone": "../dev-7q3x/bubble/pad_v09131.html",
+      "build": "v0.9.132",
+      "tv": "../dev-7q3x/bubble/index_v09132.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09132.html",
       "players": "1-10 phones, TV optional",
       "new": [
-        "Goalie glove catch fixed: high shots heading at him can now be caught in the glove",
-        "Starfish, pad-down and snap glove clips are in the goalie clip list, with practice buttons",
-        "Skip replay votes are set up to pass between phones (not yet tested with two phones)",
-        "Profile name fills in your game name, and guests get Post score / Save clip at game end (not yet tested)"
+        "Goalie only takes a save pose once a shot is on, and gets back to ready faster",
+        "Covered puck lies flat with no spin; glove catch locks the puck in the glove",
+        "In a real game a glove catch or cover blows the whistle almost right away",
+        "Jump catch is quicker, with a shorter hang",
+        "Goalies shuffle their feet with their movement; players turn their heads toward the puck",
+        "Thinner net pegs hidden inside the posts; hard post hits leave small paint chips"
       ]
     },
     {
