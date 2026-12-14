@@ -73,6 +73,9 @@
     var local = pq.clone().invert().multiply(qTip).multiply(pq);
     p.quaternion.copy(local).multiply(s.root0);
     p.position.y = s.h * w + .004 * Math.sin(Math.min(Math.PI, s.tip)) * w;
+    // v0.9.135 visual fix: tipping around the feet swung the body under the ice (bbox min y ~ -.088). Lift the root so the lowest point rests on the ice.
+    p.updateMatrixWorld(true); var bb = new THREE.Box3().setFromObject(p);
+    if (isFinite(bb.min.y) && bb.min.y < .001) p.position.y += (.001 - bb.min.y);
   }
   function classify(v, p, s) {
     if (nearBoards(v, p) && s.tip < 1.25) return 'boards';
