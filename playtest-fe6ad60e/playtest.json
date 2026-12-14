@@ -4,16 +4,17 @@
   "games": [
     {
       "name": "Bubble Hockey",
-      "build": "v0.9.128",
-      "tv": "../dev-7q3x/bubble/index_v09129.html?tv=1",
-      "phone": "../dev-7q3x/bubble/pad_v09129.html",
+      "build": "v0.9.130",
+      "tv": "../dev-7q3x/bubble/index_v09130.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09130.html",
       "players": "1-10 phones, TV optional",
       "new": [
-        "Single player: after you leave and come back, the paused screen slowly drops into a gentle camera move around the frozen players; tap to zip back and resume",
-        "At a whistle, up to 3 cards pop up showing the best moments since the last stoppage in slow motion",
-        "New impact sounds: faceoff launch whoosh, rubber puck knocks, metal ring off the posts, body thud, stick crack on shots, pass rip, ice landings",
-        "A ripped shot that hits a player loses most of its speed and picks up spin",
-        "Plus everything from 0.9.125"
+        "Goalie: drops on the puck only for loose, slow pucks near him; shots get positional saves; wrong-side saves corrected",
+        "Glove catch on catchable high shots, with the snap glove clip",
+        "Goal replay now fills the whole screen: pan and pinch to look around, Skip replay is a vote",
+        "No saving or queuing replays during the game",
+        "Smaller puck with a soft gold glow on the phone; hard shots catch fire",
+        "TV: stats strip along the top, join QR top-right"
       ]
     },
     {
