@@ -4,9 +4,9 @@
   "games": [
     {
       "name": "Bubble Hockey",
-      "build": "v0.9.127",
-      "tv": "../dev-7q3x/bubble/index_v09127.html?tv=1",
-      "phone": "../dev-7q3x/bubble/pad_v09127.html",
+      "build": "v0.9.128",
+      "tv": "../dev-7q3x/bubble/index_v09128.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09128.html",
       "players": "1-10 phones, TV optional",
       "new": [
         "Single player: after you leave and come back, the paused screen slowly drops into a gentle camera move around the frozen players; tap to zip back and resume",
