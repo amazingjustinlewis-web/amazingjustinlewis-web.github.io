@@ -4,17 +4,15 @@
   "games": [
     {
       "name": "Bubble Hockey",
-      "build": "v0.9.130",
-      "tv": "../dev-7q3x/bubble/index_v09130.html?tv=1",
-      "phone": "../dev-7q3x/bubble/pad_v09130.html",
+      "build": "v0.9.131",
+      "tv": "../dev-7q3x/bubble/index_v09131.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09131.html",
       "players": "1-10 phones, TV optional",
       "new": [
-        "Goalie: drops on the puck only for loose, slow pucks near him; shots get positional saves; wrong-side saves corrected",
-        "Glove catch on catchable high shots, with the snap glove clip",
-        "Goal replay now fills the whole screen: pan and pinch to look around, Skip replay is a vote",
-        "No saving or queuing replays during the game",
-        "Smaller puck with a soft gold glow on the phone; hard shots catch fire",
-        "TV: stats strip along the top, join QR top-right"
+        "Goalie glove catch fixed: high shots heading at him can now be caught in the glove",
+        "Starfish, pad-down and snap glove clips are in the goalie clip list, with practice buttons",
+        "Skip replay votes are set up to pass between phones (not yet tested with two phones)",
+        "Profile name fills in your game name, and guests get Post score / Save clip at game end (not yet tested)"
       ]
     },
     {
