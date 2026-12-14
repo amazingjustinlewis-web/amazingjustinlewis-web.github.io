@@ -1,0 +1,36 @@
+{
+  "feedback_email": "zerotophi+playtest@mail.grokbot.com",
+  "sms_number": "",
+  "games": [
+    {
+      "name": "Bubble Hockey",
+      "build": "v0.9.125",
+      "tv": "../dev-7q3x/bubble/index_v09125.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09125.html",
+      "players": "1-10 phones, TV optional",
+      "new": [
+        "Goalie only drops to cover a slow, loose puck right in front of him; on shots he makes a save and stays up",
+        "Goal replays are anchored on the shot release and the puck dropping into the hole, with about half a second either side",
+        "Puck-contact buzz: thumb down on your player with the puck buzzes instantly; without it, the buzz comes when the puck reaches him (Android)",
+        "Announcements pop up in the bottom score space: ON THE LINE!, IN AND OUT!, GOAL!!!",
+        "Phone: the rink fills the screen width, stats and score meter are a bit bigger and fade when the puck comes near",
+        "Goalie Practice: new Goalie moves panel with a button for every goalie move, plus the new tuning sliders"
+      ]
+    },
+    {
+      "name": "Orbit Brawl",
+      "build": "v0.17",
+      "tv": "builds/orbit-v0.17/?tv=1",
+      "phone": "builds/orbit-v0.17/pad.html",
+      "players": "1-20 phones, TV optional (live cinematic cam)",
+      "new": [
+        "Xbox controller support: fly, aim, throttle, gun, bomb, and maneuvers from a gamepad",
+        "Kill cam plays out fully, then a short countdown before you relaunch",
+        "Hangar loadouts, long-escape maneuvers, invite links, and a rearview mirror",
+        "Strafe, heat-seeker bombs, aim assist, and a wide orbit replay camera",
+        "Proxy ship with a pilot in the cockpit, break-up debris, and synth SFX (with mute)",
+        "Fixes for freezes, stuck zoom, and hard-to-read text from earlier builds"
+      ]
+    }
+  ]
+}
