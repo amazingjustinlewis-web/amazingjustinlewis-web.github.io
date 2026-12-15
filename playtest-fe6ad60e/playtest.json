@@ -4,9 +4,9 @@
   "games": [
     {
       "name": "Bubble Hockey",
-      "build": "v0.9.139 b2",
-      "tv": "../dev-7q3x/bubble/index_v09139_b2.html?tv=1",
-      "phone": "../dev-7q3x/bubble/pad_v09139_b2.html",
+      "build": "v0.9.139 b3",
+      "tv": "../dev-7q3x/bubble/index_v09139_b3.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09139_b3.html",
       "players": "1-10 phones, TV optional",
       "new": [
         "New: strong body checks can send the hit skater into a lightweight ragdoll that falls to the ice, then blends back up (practice button + sliders)",
