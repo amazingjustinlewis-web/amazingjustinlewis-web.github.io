@@ -1,0 +1,46 @@
+{
+  "feedback_email": "zerotophi+playtest@mail.grokbot.com",
+  "sms_number": "",
+  "games": [
+    {
+      "name": "Bubble Hockey",
+      "build": "v0.9.141 b2",
+      "tv": "../dev-7q3x/bubble/index_v09141_b2.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09141_b2.html",
+      "players": "1-10 phones, TV optional",
+      "new": [
+        "Fix: grabbing a skater no longer crashes (\"pos is not defined\")",
+        "New: pre-game team menu (Wolves vs Foxes) over the 3D bar with an orbiting camera; Play blips the menu away and the camera dives onto the ice during the player entrance intro",
+        "New: strong body checks can send the hit skater into a lightweight ragdoll that falls to the ice, then blends back up (practice button + sliders)",
+        "Goalie only drops to cover a loose, slow, low puck, never off a live shot; a covered puck takes several hard pokes to free and the whistle comes after about 1.5 s",
+        "Net pegs are now really thinner (about half of 131) and sit inside the posts",
+        "Solo: tap the replay to skip it; SKIP REPLAY only shows with 2+ phones",
+        "Camera returns to the normal view after a replay",
+        "End of game: the result shrinks to a bar at the bottom so the highlight deck is visible",
+        "Goalie jump catch (starfish jump) plays in about 70% of the time and hangs 2 frames at the top",
+        "Skater jump catch is back to its v0.9.131 timing",
+        "Goalie only takes a save pose once a shot is on, and gets back to ready faster",
+        "Covered puck lies flat with no spin; glove catch locks the puck in the glove",
+        "In a real game a glove catch or cover blows the whistle almost right away",
+        "Jump catch is quicker, with a shorter hang",
+        "Goalies shuffle their feet with their movement; players turn their heads toward the puck",
+        "Thinner net pegs hidden inside the posts; hard post hits leave small paint chips"
+      ]
+    },
+    {
+      "name": "Orbit Brawl",
+      "build": "v0.17",
+      "tv": "builds/orbit-v0.17/?tv=1",
+      "phone": "builds/orbit-v0.17/pad.html",
+      "players": "1-20 phones, TV optional (live cinematic cam)",
+      "new": [
+        "Xbox controller support: fly, aim, throttle, gun, bomb, and maneuvers from a gamepad",
+        "Kill cam plays out fully, then a short countdown before you relaunch",
+        "Hangar loadouts, long-escape maneuvers, invite links, and a rearview mirror",
+        "Strafe, heat-seeker bombs, aim assist, and a wide orbit replay camera",
+        "Proxy ship with a pilot in the cockpit, break-up debris, and synth SFX (with mute)",
+        "Fixes for freezes, stuck zoom, and hard-to-read text from earlier builds"
+      ]
+    }
+  ]
+}

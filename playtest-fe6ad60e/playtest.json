@@ -4,11 +4,12 @@
   "games": [
     {
       "name": "Bubble Hockey",
-      "build": "v0.9.141 b2",
-      "tv": "../dev-7q3x/bubble/index_v09141_b2.html?tv=1",
-      "phone": "../dev-7q3x/bubble/pad_v09141_b2.html",
+      "build": "v0.9.141 b3",
+      "tv": "../dev-7q3x/bubble/index_v09141_b3.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09141_b3.html",
       "players": "1-10 phones, TV optional",
       "new": [
+        "Team menu update: Play below the rink, phone dive ends in the phone play view, picking Foxes on the phone makes you Blue, rotate fix, corner QR tap to enlarge, Join a TV opens the join screen, clock held until the intro ends",
         "Fix: grabbing a skater no longer crashes (\"pos is not defined\")",
         "New: pre-game team menu (Wolves vs Foxes) over the 3D bar with an orbiting camera; Play blips the menu away and the camera dives onto the ice during the player entrance intro",
         "New: strong body checks can send the hit skater into a lightweight ragdoll that falls to the ice, then blends back up (practice button + sliders)",
