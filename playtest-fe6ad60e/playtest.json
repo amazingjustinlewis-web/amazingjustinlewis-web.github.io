@@ -4,11 +4,12 @@
   "games": [
     {
       "name": "Bubble Hockey",
-      "build": "v0.9.141",
-      "tv": "../dev-7q3x/bubble/index_v09141.html?tv=1",
-      "phone": "../dev-7q3x/bubble/pad_v09141.html",
+      "build": "v0.9.141 b2",
+      "tv": "../dev-7q3x/bubble/index_v09141_b2.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09141_b2.html",
       "players": "1-10 phones, TV optional",
       "new": [
+        "Fix: grabbing a skater no longer crashes (\"pos is not defined\")",
         "New: pre-game team menu (Wolves vs Foxes) over the 3D bar with an orbiting camera; Play blips the menu away and the camera dives onto the ice during the player entrance intro",
         "New: strong body checks can send the hit skater into a lightweight ragdoll that falls to the ice, then blends back up (practice button + sliders)",
         "Goalie only drops to cover a loose, slow, low puck, never off a live shot; a covered puck takes several hard pokes to free and the whistle comes after about 1.5 s",
