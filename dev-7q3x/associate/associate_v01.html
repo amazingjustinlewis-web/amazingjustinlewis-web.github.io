@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Zero to Phi Associate simulator v0.1</title>
+<link rel="stylesheet" href="associate_v01.css?b=1">
+</head>
+<body>
+<div id="app">
+  <!-- start -->
+  <section id="start" class="screen">
+    <div class="logo">ZERO TO <b>PHI</b></div>
+    <h1 class="title"><span>ASSOCIATE SIMULATOR</span>Spread the games,<br>street by street</h1>
+    <p class="lead">Drive your truck down the street, walk into shops, and get Bubble Hockey onto their screens. Watch the city light up.</p>
+    <button id="become" class="btn gold">Become an Associate</button>
+    <button id="resume" class="btn ghost hidden">Continue where you left off</button>
+  </section>
+
+  <!-- card -->
+  <section id="cardScreen" class="screen hidden">
+    <div class="logo">WELCOME ABOARD</div>
+    <div class="card" id="card">
+      <div class="top"><div class="brand">ZERO TO <b>PHI</b></div><div class="chip">ASSOCIATE</div></div>
+      <div class="mid">
+        <div class="who">
+          <input class="nm" id="cardName" maxlength="18" value="Joe" aria-label="Your name" autocomplete="off" spellcheck="false">
+          <div class="ttl">Zero to Phi Associate</div>
+          <div class="code">REF CODE <b id="cardCode">------</b></div>
+        </div>
+        <div class="qr" id="cardQr" aria-label="Your personal QR code"></div>
+      </div>
+    </div>
+    <div class="cardhint">Tap your name to edit it. Your QR carries your referral code.</div>
+    <button id="toStreet" class="btn teal">Hit the street</button>
+  </section>
+
+  <!-- street world -->
+  <div id="world">
+    <canvas id="cv"></canvas>
+    <div id="hud">
+      <div class="tile t"><b id="hUsers">0</b><span>Users signed up</span></div>
+      <div class="tile"><b id="hShops">0 / 6</b><span>Shops signed up</span></div>
+      <div class="tile"><b id="hAds">0</b><span>Ads activated</span></div>
+      <div class="tile"><b id="hEng">0</b><span>Engagement</span></div>
+      <div class="tile"><b id="hSales">$0</b><span>Shop sales</span></div>
+      <div class="tile g"><b id="hComm">$0.00</b><span>Your commission</span></div>
+    </div>
+    <div id="radarWrap"><canvas id="radar" width="240" height="240"></canvas><div id="radarLbl">Street</div></div>
+    <div id="clock">Day 1 · 9:00 AM</div>
+    <button id="cardBtn" title="Your Associate card">CARD</button>
+    <div id="feed"></div>
+    <div id="bottom">
+      <div id="hint">Tap a shop to drive over and walk in.</div>
+      <div id="actions">
+        <button id="enterBtn" class="btn gold hidden">Go in</button>
+        <div id="speed" class="hidden" title="Speed up time"><button data-s="1" class="on">1x</button><button data-s="4">4x</button><button data-s="16">16x</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- shop interior -->
+  <section id="shop" class="hidden">
+    <div id="shopTop">
+      <button id="leaveBtn" class="btn ghost">‹ Street</button>
+      <div id="shopName">Shop</div>
+      <div id="shopState">Not signed</div>
+    </div>
+    <div id="tvWrap">
+      <div id="tvOff"><b>TV</b><span>waiting for Bubble Hockey</span></div>
+      <div id="tvTag" class="hidden">BUBBLE HOCKEY · LIVE</div>
+    </div>
+    <canvas id="shopCv"></canvas>
+    <div id="shopStats" class="hidden">
+      <div class="tile"><b id="pIn">0</b><span>Inside</span></div>
+      <div class="tile t"><b id="pPlay">0</b><span>Playing now</span></div>
+      <div class="tile"><b id="pUsers">0</b><span>Signed up here</span></div>
+      <div class="tile g"><b id="pTier">Free</b><span>Plan</span></div>
+    </div>
+    <div id="dialog"></div>
+  </section>
+
+  <div id="cardModal" class="hidden"></div>
+</div>
+<script src="associate_qr_v01.js?b=1"></script>
+<script src="associate_v01.js?b=1"></script>
+</body>
+</html>
