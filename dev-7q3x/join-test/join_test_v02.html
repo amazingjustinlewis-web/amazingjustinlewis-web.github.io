@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Zero to Phi — Join & Connection Test (v02)</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a27;
+      --card2: #1a2335;
+      --border: #26324a;
+      --text: #eef3fb;
+      --muted: #8ea0bd;
+      --accent: #3aa8ff;
+      --ok: #3cd070;
+      --warn: #ffb838;
+      --err: #ff5a6e;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.4;
+      padding: 14px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .title { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.01em; }
+    .subtitle { font-size: 0.85rem; color: var(--muted); }
+    .role-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--card); border: 1px solid var(--border); padding: 6px; border-radius: var(--radius);
+    }
+    .role-btn {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-size: 0.98rem; font-weight: 700; padding: 12px 14px; border-radius: 10px; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .role-btn.active {
+      background: var(--accent); color: #05111f; border-color: var(--accent);
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .card h2 { margin: 0; font-size: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .col { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 220px; }
+    label { font-size: 0.8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    input, select, textarea {
+      background: var(--card2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.95rem; width: 100%;
+    }
+    input.code-input { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; text-align: center; }
+    button {
+      background: var(--card2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 15px; font-size: 0.92rem; font-weight: 700; cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #04111f; border-color: var(--accent); }
+    button.ok-btn { background: var(--ok); color: #041a0c; border-color: var(--ok); }
+    button.danger { background: rgba(255,90,110,0.16); color: #ff8e9b; border-color: rgba(255,90,110,0.4); }
+    button.big-tap {
+      width: 100%; padding: 26px 16px; font-size: 1.4rem; border-radius: 16px;
+      background: linear-gradient(135deg, #3aa8ff, #3cd070); color: #03131f; border: none;
+    }
+    button.big-tap:active { transform: scale(0.98); }
+    .pill {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      background: var(--card2); color: var(--muted); border: 1px solid var(--border);
+    }
+    .pill.ok { background: rgba(60,208,112,0.16); color: #6ef09c; border-color: rgba(60,208,112,0.4); }
+    .pill.warn { background: rgba(255,184,56,0.16); color: #ffd07a; border-color: rgba(255,184,56,0.4); }
+    .pill.err { background: rgba(255,90,110,0.16); color: #ff8e9b; border-color: rgba(255,90,110,0.4); }
+    .pill.info { background: rgba(58,168,255,0.16); color: #86ccff; border-color: rgba(58,168,255,0.4); }
+    .space-banner {
+      padding: 12px 16px; border-radius: 12px; font-weight: 800; font-size: 1rem; text-align: center;
+      letter-spacing: 0.06em;
+    }
+    .space-banner.in-lobby { background: rgba(58,168,255,0.15); border: 1px solid rgba(58,168,255,0.45); color: #8ed0ff; }
+    .space-banner.in-game { background: rgba(60,208,112,0.18); border: 1px solid rgba(60,208,112,0.5); color: #7af5a5; }
+    .space-banner.idle { background: var(--card2); border: 1px solid var(--border); color: var(--muted); }
+    .qr-grid { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .qr-box {
+      width: 180px; height: 180px; background: #fff; padding: 10px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .qr-box svg { width: 100%; height: 100%; }
+    .room-code { font-size: 2.4rem; font-weight: 900; letter-spacing: 0.22em; color: #fff; }
+    .join-link { font-size: 0.82rem; color: var(--accent); word-break: break-all; }
+    .players-list { display: flex; flex-direction: column; gap: 8px; }
+    .player-row {
+      background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .player-meta { font-size: 0.8rem; color: var(--muted); }
+    .player-meta code { color: #c7ddff; }
+    .empty { color: var(--muted); font-size: 0.9rem; padding: 8px 0; }
+    .game-box {
+      background: rgba(60,208,112,0.08); border: 1px solid rgba(60,208,112,0.35);
+      border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; align-items: center;
+    }
+    .tap-total { font-size: 2.2rem; font-weight: 900; color: #7af5a5; }
+    .metrics-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px;
+    }
+    .metric-card {
+      background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px;
+    }
+    .m-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .m-val { font-size: 0.9rem; font-weight: 700; margin-top: 2px; word-break: break-word; }
+    .err-item { font-size: 0.82rem; color: #ff9aa6; padding: 4px 0; border-bottom: 1px solid rgba(255,90,110,0.15); }
+    pre.log-box {
+      margin: 0; background: #080c12; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; font-size: 0.76rem; color: #b9cae3; max-height: 220px; overflow: auto;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .grace-banner {
+      background: rgba(255,184,56,0.16); border: 1px solid rgba(255,184,56,0.45);
+      color: #ffd07a; padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+    }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <div class="title">Zero to Phi — Join &amp; Connection Test (v02)</div>
+        <div class="subtitle">Minimal screen + phone join lab for testing routes, lobby/game sync, and stability metrics</div>
+      </div>
+    </div>
+
+    <div class="role-switch" role="tablist">
+      <button id="btnRoleScreen" class="role-btn" type="button">This is a screen</button>
+      <button id="btnRolePhone" class="role-btn" type="button">This is a phone to join</button>
+    </div>
+
+    <!-- SCREEN PANEL -->
+    <section id="screenPanel" class="card hidden">
+      <h2>
+        <span>Screen (Host)</span>
+        <span id="screenStatusBadge" class="pill">INIT</span>
+      </h2>
+
+      <div id="screenSpaceBanner" class="space-banner in-lobby">SPACE: IN LOBBY</div>
+
+      <div class="row">
+        <div class="col">
+          <label for="screenRouteSelect">Connection Route</label>
+          <select id="screenRouteSelect"></select>
+        </div>
+        <div class="row" style="align-self:flex-end;">
+          <button id="btnNewRoom" type="button">New Room</button>
+          <button id="btnCopyLink" type="button">Copy Join Link</button>
+        </div>
+      </div>
+
+      <div class="qr-grid">
+        <div id="screenQrBox" class="qr-box"></div>
+        <div class="col">
+          <label>Room Code</label>
+          <div id="screenRoomCode" class="room-code">----</div>
+          <a id="screenJoinUrl" class="join-link" href="#" target="_blank" rel="noopener"></a>
+          <div class="row" style="margin-top:8px;">
+            <button id="btnStartGame" class="primary" type="button">Start Game</button>
+            <button id="btnBackLobby" class="hidden" type="button">Back to Lobby</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="screenGameBox" class="game-box hidden">
+        <div class="muted">Shared Game State (proving live messages flow)</div>
+        <div class="tap-total"><span id="screenTotalTaps">0</span> taps</div>
+        <button id="btnResetTaps" type="button">Reset Taps</button>
+      </div>
+
+      <div>
+        <h2>
+          <span>Participants</span>
+          <span id="screenPlayerCount" class="pill">0 online</span>
+        </h2>
+        <div id="screenPlayersList" class="players-list" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <!-- PHONE PANEL -->
+    <section id="phonePanel" class="card hidden">
+      <h2>
+        <span>Phone (Controller)</span>
+        <span id="phoneStatusBadge" class="pill">IDLE</span>
+      </h2>
+
+      <div id="phoneSpaceBanner" class="space-banner idle">SPACE: NOT CONNECTED</div>
+      <div id="phoneGraceBanner" class="grace-banner hidden"></div>
+
+      <div class="row">
+        <div class="col" style="max-width:170px;">
+          <label for="phoneRoomInput">Room Code</label>
+          <input id="phoneRoomInput" class="code-input" maxlength="6" placeholder="ABCD" autocomplete="off">
+        </div>
+        <div class="col">
+          <label for="phoneNameInput">Player Name</label>
+          <input id="phoneNameInput" maxlength="24" placeholder="Phone-1">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label for="phoneRouteSelect">Connection Route</label>
+          <select id="phoneRouteSelect"></select>
+        </div>
+        <div class="col" style="max-width:180px;">
+          <label for="phoneGraceSelect">Drop Grace Window</label>
+          <select id="phoneGraceSelect">
+            <option value="0">0s (immediate)</option>
+            <option value="3000">3s grace</option>
+            <option value="6000" selected>6s grace</option>
+            <option value="10000">10s grace</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="btnPhoneJoin" class="primary" type="button">Join Room</button>
+        <button id="btnPhoneReconnect" class="hidden" type="button">Reconnect</button>
+        <button id="btnPhoneLeave" class="danger hidden" type="button">Leave</button>
+      </div>
+
+      <div id="phoneLobbyBox" class="card hidden" style="background:var(--card2);">
+        <div class="muted">You are in the Lobby. Waiting for the screen to press <strong>Start Game</strong>.</div>
+        <button id="btnPhoneReady" type="button">Mark Ready</button>
+      </div>
+
+      <div id="phoneGameBox" class="game-box hidden">
+        <div class="muted">Shared Game State</div>
+        <div class="tap-total"><span id="phoneTotalTaps">0</span> taps</div>
+        <button id="btnPhoneTap" class="big-tap" type="button">TAP (+1)</button>
+      </div>
+
+      <div>
+        <h2><span>Who Is In The Room</span></h2>
+        <div id="phonePlayersList" class="players-list" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <!-- METRICS PANEL -->
+    <section class="card">
+      <h2>
+        <span>Connection Metrics &amp; Diagnostics</span>
+        <div class="row">
+          <button id="btnPingBurst" class="hidden" type="button">Ping Burst (10x)</button>
+          <button id="btnRefreshPhones" class="hidden" type="button">Refresh Phone Metrics</button>
+          <button id="btnCopyMetrics" type="button">Copy Metrics JSON</button>
+        </div>
+      </h2>
+
+      <div id="metricsGrid" class="metrics-grid"></div>
+
+      <div>
+        <label>Errors</label>
+        <div id="metricsErrors" style="margin-top:4px;"></div>
+      </div>
+
+      <div>
+        <label>Connection Timeline (newest first)</label>
+        <pre id="metricsLog" class="log-box" style="margin-top:4px;"></pre>
+      </div>
+
+      <div id="screenPhoneMetricsWrap">
+        <label>Phone Metrics (reported by each phone)</label>
+        <div id="screenPhoneMetrics" class="players-list" style="margin-top:4px;"></div>
+      </div>
+
+      <textarea id="copyFallbackBox" class="hidden" rows="6" readonly></textarea>
+    </section>
+  </div>
+
+  <script src="../minikit/peerjs.min.js"></script>
+  <script src="../minikit/qrcode.js"></script>
+  <script src="join_net_v02.js"></script>
+  <script src="join_ui_v02.js"></script>
+</body>
+</html>
