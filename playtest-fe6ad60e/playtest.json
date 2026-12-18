@@ -4,11 +4,17 @@
   "games": [
     {
       "name": "Bubble Hockey",
-      "build": "v0.9.141 b6",
-      "tv": "../dev-7q3x/bubble/index_v09141_b6.html?tv=1",
-      "phone": "../dev-7q3x/bubble/pad_v09141_b6.html",
+      "build": "v0.9.141 b7",
+      "tv": "../dev-7q3x/bubble/index_v09141_b7.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09141_b7.html",
       "players": "1-10 phones, TV optional",
       "new": [
+        "Replays cut directly to the replay view (no zoom-down into the ice); game-start dive unchanged",
+        "Hard cuts between cinematic views, with new big wide dome views and reusable ice-level tracking views",
+        "Bar patrons physically walk in and crowd around the dome as the game gets more interesting",
+        "Joined phone 'Play the computer' keeps the TV connection and starts the shared TV game vs computer",
+        "Load-error box no longer claims Bubble Hockey could not start while the game is running",
+        "Parallel transport upgraded with direct WebRTC DataChannel signaled over the Firebase relay (with PeerJS & relay fallback)",
         "Goalie spinning roundhouse kick (right foot): practice 'Roundhouse kick' preview button; in play he kicks at a lobbed puck or one heading roughly in front of him, and drills it up ice if the skate meets it around frame 9",
         "Optional puck chop is OFF by default; practice 'Chop puck: off/on' button turns it on (15% chance on skate contact), then play stops for a face-off",
         "Unified team-menu lobby on TV & phones with side player list, character overlays, founder identity, Invite a friend, Play the computer (always local on phone), and Display/Controller morph switch",
