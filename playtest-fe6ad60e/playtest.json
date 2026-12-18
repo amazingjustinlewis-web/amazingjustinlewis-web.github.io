@@ -4,11 +4,15 @@
   "games": [
     {
       "name": "Bubble Hockey",
-      "build": "v0.9.141 b7",
-      "tv": "../dev-7q3x/bubble/index_v09141_b7.html?tv=1",
-      "phone": "../dev-7q3x/bubble/pad_v09141_b7.html",
+      "build": "v0.9.141 b8",
+      "tv": "../dev-7q3x/bubble/index_v09141_b8.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09141_b8.html",
       "players": "1-10 phones, TV optional",
       "new": [
+        "Goalie shoulder toss + paired player tossed upside-down over the back of the net on fast rushes into the goalie's face (bounces off glass/boards, lands on ice, scrambles back to peg; goalie gloves or knocks puck away if carried; Practice preview buttons & sliders)",
+        "Modest AI activity polish keeping Wolves/Foxes personalities & moods: quicker loose-puck pursuit, slightly more hitting, one-timer & centre angle hunting, tighter defender lane blocking, and practice sliders",
+        "Fix: opposing wingmen (Blue Foxes) stay tethered to their pegs/rod lanes during live play instead of decoupling and free-skating around the ice, while knocked-down/tossed players return promptly once upright",
+        "Floating referee removed across TV, phone, practice, live play, and replays",
         "Replays cut directly to the replay view (no zoom-down into the ice); game-start dive unchanged",
         "Hard cuts between cinematic views, with new big wide dome views and reusable ice-level tracking views",
         "Bar patrons physically walk in and crowd around the dome as the game gets more interesting",
