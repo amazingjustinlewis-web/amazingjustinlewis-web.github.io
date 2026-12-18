@@ -4,11 +4,13 @@
   "games": [
     {
       "name": "Bubble Hockey",
-      "build": "v0.9.141 b5",
-      "tv": "../dev-7q3x/bubble/index_v09141_b5.html?tv=1",
-      "phone": "../dev-7q3x/bubble/pad_v09141_b5.html",
+      "build": "v0.9.141 b6",
+      "tv": "../dev-7q3x/bubble/index_v09141_b6.html?tv=1",
+      "phone": "../dev-7q3x/bubble/pad_v09141_b6.html",
       "players": "1-10 phones, TV optional",
       "new": [
+        "Goalie spinning roundhouse kick (right foot): practice 'Roundhouse kick' preview button; in play he kicks at a lobbed puck or one heading roughly in front of him, and drills it up ice if the skate meets it around frame 9",
+        "Optional puck chop is OFF by default; practice 'Chop puck: off/on' button turns it on (15% chance on skate contact), then play stops for a face-off",
         "Unified team-menu lobby on TV & phones with side player list, character overlays, founder identity, Invite a friend, Play the computer (always local on phone), and Display/Controller morph switch",
         "Parallel Firebase Firestore relay + PeerJS background upgrade: phones join immediately over relay without stuck Connecting screen, and reconnecting phones reuse their earlier slot without duplicates",
         "New Dec 17 fight animations (Grabbed, grabscramble, HeadlockHold, HeadlockHoldPunch, HitLHead, HitRHead, PunchHighL, PunchHighR) + SlapShotWindUp imported from Blender; slight initial shot speed reduction (~12%) and centre range slider in Practice",
