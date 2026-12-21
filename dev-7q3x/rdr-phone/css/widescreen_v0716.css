@@ -1,0 +1,35 @@
+/* Red Deer Rich v0.7.16 TV: widescreen side panel (board is flush left, js/polish_tv_v0716.js sets --side to all the remaining width),
+   bigger couch typography, Red Deer fact cards fade at half speed. Loaded after tv.css / tv075 / tv077. */
+
+/* fact / notification fade: 2.8 s (v0.7.6) -> 5.6 s. A quick dismiss (hideCard) keeps its 0.35 s inline duration. */
+.nfade { transition: opacity 5.6s ease-in !important; }
+.nfade[style*="0.35s"], .nfade[style*=".35s"] { transition-duration: .35s !important; }
+
+#side { box-sizing: border-box; }
+
+/* wide screens: two columns, player cards on the left, action feed + QR on the right */
+html.rdr-wide #side {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: 2.4vh; row-gap: 1.2vh; padding: 2vh 2.2vh;
+}
+html.rdr-wide #cards { grid-column: 1; grid-row: 1 / span 2; min-height: 0; justify-content: flex-start; overflow: hidden; }
+html.rdr-wide #log { grid-column: 2; grid-row: 1; margin-top: 0 !important; min-height: 0; overflow: hidden; font-size: 2.7vh; line-height: 1.32; }
+html.rdr-wide #log div { padding: .5vh 0; }
+html.rdr-wide #watchQr { grid-column: 2; grid-row: 2; align-self: end; justify-content: flex-end; margin-top: 0; font-size: 2.2vh; }
+html.rdr-wide #watchQr canvas, html.rdr-wide #side.crowd #watchQr canvas { width: 27vh; height: 27vh; }
+
+html.rdr-wide .pcard { padding: 1.1vh 1.6vh; margin-bottom: 1vh; border-radius: 1.8vh; border-width: .35vh; }
+html.rdr-wide .chip { width: 5vh; height: 5vh; font-size: 2vh; margin-right: 1.4vh; }
+html.rdr-wide .pname { font-size: 3.2vh; }
+html.rdr-wide .pcash { font-size: 3.4vh; margin-left: 1.4vh; }
+html.rdr-wide .psub { font-size: 2.1vh; margin-top: .5vh; }
+html.rdr-wide .psub > span { margin-right: 1.4vh; }
+html.rdr-wide .badge { font-size: 1.8vh; padding: .2vh 1vh; border-radius: .8vh; }
+html.rdr-wide .tag { font-size: 1.8vh; }
+html.rdr-wide #side.crowd .pcard { padding: .6vh 1.4vh; margin-bottom: .6vh; }
+html.rdr-wide #side.crowd .chip { width: 4.2vh; height: 4.2vh; font-size: 1.7vh; margin-right: 1.1vh; }
+html.rdr-wide #side.crowd .pname { font-size: 2.6vh; }
+html.rdr-wide #side.crowd .pcash { font-size: 2.8vh; }
+html.rdr-wide #side.crowd .psub { font-size: 1.75vh; margin-top: .2vh; }
+html.rdr-wide #side.crowd .badge, html.rdr-wide #side.crowd .tag { font-size: 1.5vh; }
+html.rdr-wide .pcard.cur { transform: none; box-shadow: 0 0 0 .4vh rgba(255,255,255,.35); }

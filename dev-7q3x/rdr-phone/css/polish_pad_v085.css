@@ -1,0 +1,12 @@
+/* Red Deer Rich phone controller v0.8.5 (v0.7.16) polish */
+
+/* 1. one disconnect prompt at a time: the bottom reconnect bar wins over the old "Still connecting..." panel */
+body.rdr-lost #netHelp, body.rdr-lost #netHelp.show { display: none !important; }
+
+/* 2. the faint ZTPNet debug pill hugs the very bottom-left corner and never sits on top of the lobby's last rows */
+#ztpNetPill {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1px) !important; left: 2px !important;
+  max-width: 58vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  transform: scale(.86); transform-origin: left bottom; pointer-events: none;
+}
+body.rdr-lobby-pad #lobby.screen { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 34px); box-sizing: border-box; }
