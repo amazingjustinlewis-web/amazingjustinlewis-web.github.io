@@ -1,0 +1,23 @@
+/* RED DEER RICH v0.7.18 (TV): no top banner. The board runs to the top of the screen; the Zero to Phi logo, the title, and Round / Time left / Dirt Lot pot / Join code
+   sit together at the top of the right-hand side panel (the big watch QR stays at the bottom of the panel). Nothing from v0.7.17 or older is edited. */
+:root { --top: 0px; }
+#side { top: 0; }
+#sideHead { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: .5vh 1.6vh; padding: .5vh .6vh 1.2vh; margin-bottom: 1vh; border-bottom: 2px solid rgba(242,194,48,.35); }
+#sideHead .brand { flex: 1 0 100%; margin: 0; font-size: 1.35vh; }
+#sideHead .brand img { height: 4.4vh; }
+#sideHead .title { flex: 1 0 100%; font-size: 5.1vh; line-height: 1.05; letter-spacing: .25vh; flex-wrap: wrap; row-gap: .5vh; text-shadow: 0 .3vh 0 rgba(0,0,0,.45); }
+#sideHead .title .rich { margin-left: 1vh; }
+#sideHead .title .proto { font-size: 1.35vh; margin-left: auto; align-self: flex-start; margin-top: .4vh; }
+#sideHead .top-right { flex: 1 0 100%; margin: .4vh 0 0; flex-wrap: wrap; justify-content: flex-start; row-gap: .4vh; font-size: 2.5vh; }
+#sideHead .top-right > span { margin-left: 0; margin-right: 2.6vh; }
+#sideHead .top-right > span:empty { display: none; }
+#sideHead #joinInfo b { font-size: 2.2vh; }
+#sideHead #fxInfo, #sideHead #lightInfo { font-size: 1.3vh; flex: 1 0 100%; margin-right: 0; }
+/* wide screens: head spans both columns, then cards | feed, QR bottom right */
+html.rdr-wide #side { grid-template-rows: auto minmax(0, 1fr) auto; }
+html.rdr-wide #sideHead { grid-column: 1 / -1; grid-row: 1; margin-bottom: 0; }
+html.rdr-wide #cards { grid-column: 1; grid-row: 2 / span 2; }
+html.rdr-wide #log { grid-column: 2; grid-row: 2; }
+html.rdr-wide #watchQr { grid-column: 2; grid-row: 3; }
+html.rdr-wide #sideHead .title { font-size: 5.6vh; }
+
