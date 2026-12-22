@@ -1,0 +1,15 @@
+/* Orbit Brawl v0.24 HUD (loads after hud_v19.css + hud_v22.css): bigger, clearly separated thumb buttons (portrait; landscape is positioned in pad_v24.html landLayout), wider throttle, feedback bubble kept clear of the button column. */
+:root{--dB:min(26vmin,112px);--dE:min(21vmin,90px);--gap:14px;--edge:max(14px,env(safe-area-inset-right));--edgeL:max(14px,env(safe-area-inset-left))}
+.fb{border-width:3px;font-size:17px}
+#bomb,#gun{width:var(--dB);height:var(--dB);max-width:none;max-height:none}
+#bomb{right:var(--edge);bottom:6vh}
+#gun{right:var(--edge);bottom:calc(6vh + var(--dB) + var(--gap))}
+#eva{width:var(--dE);height:var(--dE);max-width:none;max-height:none;margin-right:0;right:calc(var(--edge) + (var(--dB) - var(--dE)) / 2);bottom:calc(6vh + 2 * var(--dB) + 2 * var(--gap))}
+body.sw #bomb,body.sw #gun{right:auto;left:var(--edgeL)}
+body.sw #eva{right:auto;left:calc(var(--edgeL) + (var(--dB) - var(--dE)) / 2)}
+#eva{font-size:10px}#eva b{font-size:28px}#eva span{font-size:10px}
+#bomb span,#gun{font-size:18px}
+#bomb span{font-size:16px}
+/* feedback bubble: opposite side to the button column (portrait); landscape is handled by hud_v19.css */
+body:not(.ls) #ztpFbB{right:auto!important;left:12px!important}
+body.sw:not(.ls) #ztpFbB{left:auto!important;right:12px!important}
