@@ -61,13 +61,25 @@
     </div>
   </section>
 
-  <section class="section" aria-labelledby="family-games" style="padding-top:1.5rem">
+  <section class="section" aria-labelledby="featured-games" style="padding-top:1.5rem">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="pixel" id="family-games">Games</h2>
-        <span class="count" data-count-section="family">4 games</span>
+        <h2 class="pixel" id="featured-games">Featured &middot; In development</h2>
+        <span class="count">3 games</span>
       </div>
-      <div class="games-grid" data-games-grid data-section="family"></div>
+      <p style="margin:-.4rem 0 1rem;color:var(--muted)">Play the latest builds right now. Bubble Hockey is still getting polish and animations, and all three are stable and fun to play.</p>
+      <div class="games-grid" data-featured-grid></div>
+      <p style="margin:1.5rem 0 0;color:var(--muted)">Looking for gentle one-button games? <a href="soft-play.html">Soft Play</a> has <strong>Charge Hop</strong> (the one-button jumper) and <strong>Walker</strong>.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="family-games" style="padding-top:.5rem">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="pixel" id="family-games">In development</h2>
+        <span class="count" data-count-section="family"></span>
+      </div>
+      <div class="games-grid" data-games-grid data-section="family" data-exclude-featured></div>
       <noscript><p>Turn on JavaScript to see the list. Meanwhile: <a href="games/charge-hop.html">Charge Hop</a>, <a href="games/zombie-tiles.html">Zombie Tiles</a>, <a href="games/red-deer-rich.html">Red Deer Rich</a>, <a href="games/laser-range.html">Laser Range</a>, <a href="games/mech.html">Iron Stride</a>, <a href="games/space.html">Drift Signal</a>, <a href="games/walker.html">Walker</a>.</p></noscript>
       <p style="margin-top:2rem;color:var(--muted)">Red Deer Rich, Bubble Hockey and Orbit Brawl are here, marked <em>In development</em>. Early playable build: still being tuned, things will change and may break. Feedback welcome.</p>
       <p style="margin-top:1rem;color:var(--muted)">Looking for carnival-style games? See <a href="arcade.html">In-progress arcade games</a>. For the gentlest games, try <a href="soft-play.html">Soft Play</a>.</p>
@@ -92,8 +104,8 @@
 </footer>
 
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/games.js?b=7"></script>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/games.js?b=20261225"></script>
+<script src="assets/js/site.js?b=20261225"></script>
 <script src="assets/js/repair.js"></script>
 
 <script src="games/minikit/feedback_v01.js?b=2"></script>

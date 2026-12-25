@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-page-title="For Businesses">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SITE NAME: visible copies come from assets/js/site-config.js; the plain-text copies in this <head> are for link previews (see README). -->
+<title>For Businesses | Zero to Phi</title>
+<meta name="description" content="Turn your café TV into a game your customers join with a QR code. Always-on TV + phone party games for coffee shops and restaurants, made in Red Deer, Alberta by Justin Lewis.">
+<meta name="theme-color" content="#0b0913">
+<!-- TODO(domain): share URLs are absolute for the current GitHub Pages address. When the .com is live,
+     replace "https://amazingjustinlewis-web.github.io/" with the new domain in og:url / og:image / twitter:image. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zero to Phi">
+<meta property="og:title" content="Zero to Phi for cafés and restaurants">
+<meta property="og:description" content="Turn your café TV into a game your customers join with a QR code. No app, nothing to install.">
+<meta property="og:image" content="https://amazingjustinlewis-web.github.io/assets/img/og-site.jpg">
+<meta property="og:url" content="https://amazingjustinlewis-web.github.io/business.html">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zero to Phi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zero to Phi for cafés and restaurants">
+<meta name="twitter:description" content="Turn your café TV into a game your customers join with a QR code. No app, nothing to install.">
+<meta name="twitter:image" content="https://amazingjustinlewis-web.github.io/assets/img/og-site.jpg">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  /* For Businesses page only */
+  .biz-hero { padding: clamp(2rem, 5vw, 4rem) 0 1rem; }
+  .biz-hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .biz-hero h1 { font-family: var(--pixel); font-weight: 400; font-size: clamp(1.5rem, 4vw, 2.6rem); line-height: 1.25; color: var(--yellow); text-shadow: 4px 4px 0 var(--pink), 8px 8px 0 #000; margin: 0 0 1.2rem; }
+  .biz-hook { font-size: clamp(1.2rem, 2.4vw, 1.55rem); font-weight: 700; line-height: 1.35; margin: 0 0 1rem; max-width: 30ch; }
+  .biz-hook mark { background: none; color: var(--gold-hi); }
+  .packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.4rem; list-style: none; padding: 0; margin: 0; }
+  .package { position: relative; display: flex; flex-direction: column; gap: .7rem; background: var(--panel); border: 3px solid #000; border-radius: 8px; padding: 1.4rem 1.3rem 1.4rem; box-shadow: 0 0 0 2px var(--line), 8px 8px 0 #000; }
+  .package--pick { box-shadow: 0 0 0 3px var(--gold), 8px 8px 0 #000; }
+  .package h3 { font-family: var(--pixel); font-weight: 400; font-size: 1rem; line-height: 1.4; color: var(--cyan); margin: 0; }
+  .package:nth-child(2) h3 { color: var(--yellow); }
+  .package:nth-child(3) h3 { color: var(--orange); }
+  .package .lead { margin: 0; font-weight: 700; }
+  .package ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; color: var(--ink); }
+  .package .price { margin-top: auto; align-self: flex-start; }
+  .package .badge { position: absolute; top: -14px; right: 14px; }
+  .reward { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
+  .coupon { font-family: var(--pixel); text-align: center; color: #000; background: var(--yellow); border: 3px dashed #000; border-radius: 6px; padding: 1.2rem 1.4rem; transform: rotate(-2deg); box-shadow: 6px 6px 0 var(--pink); line-height: 1.6; }
+  .coupon small { display: block; font-size: .55rem; }
+  .coupon strong { display: block; font-size: clamp(.95rem, 2vw, 1.2rem); font-weight: 400; margin: .4rem 0; }
+  .mail-line { font-size: 1.1rem; margin: 1.2rem 0 0; color: var(--muted); }
+  .noapp-stripe { position: relative; z-index: 2; background: var(--yellow); color: #000; border-block: 4px solid #000; transform: rotate(-1.2deg); margin: 2rem -10px .5rem; box-shadow: 0 7px 0 var(--pink); }
+  .noapp-stripe .wrap { display: flex; align-items: center; justify-content: center; gap: 1rem 2rem; flex-wrap: wrap; padding: 1.3rem 0; text-align: left; }
+  .noapp-stripe .big { font-family: var(--pixel); font-size: clamp(1rem, 2.6vw, 1.6rem); line-height: 1.5; margin: 0; }
+  .noapp-stripe .big span { color: #c4006a; }
+  .noapp-stripe .nod { margin: 0; max-width: 34ch; font-weight: 700; font-size: 1rem; line-height: 1.4; border-left: 3px solid #000; padding-left: 1rem; }
+  .noapp-icon { flex: none; width: 58px; height: 58px; border-radius: 50%; background: #000; display: grid; place-items: center; box-shadow: 4px 4px 0 var(--pink); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: .9rem; list-style: none; padding: 0; margin: 0; }
+  .menu-grid li { display: flex; align-items: center; justify-content: space-between; gap: .8rem; background: var(--panel); border: 3px solid #000; border-radius: 6px; padding: .85rem 1rem; box-shadow: 4px 4px 0 #000; font-weight: 700; }
+  .menu-grid li.now { box-shadow: 0 0 0 2px var(--yellow), 4px 4px 0 #000; }
+  .menu-grid .d { display: block; font-weight: 400; font-size: .88rem; color: var(--muted); }
+  .menu-grid .v-badge { flex: none; }
+  .owner-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .8rem; }
+  .owner-list li { display: flex; gap: .9rem; align-items: flex-start; }
+  .owner-list .icon { flex: none; font-family: var(--pixel); font-size: .75rem; color: #000; background: var(--cyan); border: 2px solid #000; width: 2.1rem; height: 2.1rem; display: grid; place-items: center; }
+  .owner-list li:nth-child(2) .icon { background: var(--yellow); }
+  .owner-list li:nth-child(3) .icon { background: var(--pink); }
+  .owner-list strong { color: var(--ink); }
+  .founder { display: grid; grid-template-columns: auto 1.3fr 1fr; gap: 2rem; align-items: center; }
+  .founder__photo { position: relative; width: clamp(150px, 18vw, 210px); }
+  .founder__photo::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--gold); transform: translate(10px, 10px); }
+  .founder__photo img { position: relative; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 4px solid #000; }
+  .cred-fan { display: flex; align-items: flex-end; margin: .4rem 0 1.4rem; padding-left: 4px; }
+  .cred-tile { position: relative; flex: none; width: 74px; aspect-ratio: 7 / 10; margin-left: -16px; border: 2px solid #000; border-radius: 3px; overflow: hidden; background: #000; box-shadow: 3px 4px 0 rgba(0,0,0,.6); transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)); transition: transform .2s ease; }
+  .cred-tile:first-child { margin-left: 0; }
+  .cred-tile:hover { transform: translateY(-12px) rotate(0deg); z-index: 2; }
+  .cred-tile img { width: 100%; height: 100%; object-fit: cover; }
+  .cred-tile::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; z-index: 1; background: linear-gradient(90deg, rgba(0,0,0,.6), rgba(255,255,255,.15)); }
+  .cred-tile::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(125deg, rgba(255,255,255,.25), rgba(255,255,255,0) 40%); }
+  .cred-tile--game { border-color: #107C10; border-top-width: 6px; }
+  @media (max-width: 900px) { .biz-hero .wrap, .reward, .founder { grid-template-columns: 1fr; } .coupon { justify-self: start; } }
+  .qs { padding: 1.4rem 1rem 1rem; text-align:center; border-bottom:1px solid rgba(212,175,55,.25); }
+  .qs__btns { display:flex; flex-direction:column; gap:.8rem; max-width:26rem; margin:0 auto; }
+  .qs__btn { display:block; padding:1.1rem 1rem; border-radius:14px; font-size:1.15rem; font-weight:700; text-decoration:none; border:2px solid var(--gold); }
+  .qs__btn--main { background:var(--gold); color:#000; }
+  .qs__btn--alt { background:transparent; color:var(--gold-hi, var(--gold)); }
+  .qs__note { max-width:26rem; margin:.9rem auto 0; color:rgba(255,255,255,.7); font-size:.92rem; line-height:1.5; }
+  .qs__logo { display:block; margin:1.1rem auto .2rem; width:56px; opacity:.9; }
+  .qs__visit { font-size:.85rem; color:rgba(255,255,255,.55); text-decoration:none; letter-spacing:.04em; }
+  .qs__visit:hover { color:var(--gold); }
+  @media (min-width:700px){ .qs__btns{flex-direction:row;max-width:40rem} .qs__btn{flex:1} }
+</style>
+</head>
+<body data-root="">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/img/logo.svg" alt="" width="49" height="40"><span data-site-name>Zero to Phi</span><span class="sr-only"> home</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="soft-play.html">Soft Play</a>
+      <a href="family.html">Family</a>
+      <a href="deep-end.html">Deep End</a>
+      <a href="about.html">About</a>
+      <a href="business.html" aria-current="page">Businesses</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="qs" aria-label="Quick start">
+    <div class="qs__btns">
+      <a class="qs__btn qs__btn--main" href="go/">&#9654; Try it now</a>
+      <a class="qs__btn qs__btn--alt" href="go/#biz">&#9749; Set up your caf&eacute; screen</a>
+    </div>
+    <p class="qs__note">Some games play right on your phone. Others need a TV or big screen, and your phone becomes the controller.</p>
+    <img class="qs__logo" src="assets/img/logo.svg" alt="Zero to Phi" width="49" height="40">
+  </section>
+  <section class="biz-hero" aria-labelledby="biz-title">
+    <div class="wrap">
+      <div>
+        <div class="kicker">&#9654; FOR CAFÉS &amp; RESTAURANTS</div>
+        <h1 id="biz-title">For Businesses</h1>
+        <p class="biz-hook">Turn your café TV into a game your customers join with a <mark>QR code</mark>.</p>
+        <p class="lede">Always-on party games for the screen you already have. <strong>No app, nothing to install.</strong> Customers scan the code, their phone becomes the controller, and they play solo or with whoever else is in.</p>
+        <div class="cta-row">
+          <a class="btn btn--play" href="#try">&#9654; Try it free</a>
+          <a class="btn btn--ghost" href="cafe/">&#9749; Try the caf&eacute; system</a>
+          <a class="btn btn--ghost" href="mailto:amazingjustinlewis@gmail.com?subject=Zero%20to%20Phi%20games%20for%20my%20caf%C3%A9">Email Justin</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <a class="crt" href="games/red-deer-rich.html">
+          <img src="assets/img/red-deer-rich/board.webp" alt="Red Deer Rich on a TV: a board of Red Deer streets around the river, with player tokens" width="1280" height="720">
+          <span class="crt-label">RED DEER RICH &middot; ON YOUR TV</span>
+        </a>
+        <span class="sticker">NO APP<br>NEEDED</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="noapp-stripe" aria-label="No app needed">
+    <div class="wrap">
+      <span class="noapp-icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="#FFD700" stroke-width="2"/><path d="M3 3 21 21" stroke="#FFD700" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <p class="big">No app. No download.<br><span>Just scan and play.</span></p>
+      <p class="nod">Downtown parking wants an app. Your café game doesn't. Point the camera, tap the link, and you're in.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head"><h2 class="pixel" id="how-title">How it <span class="accent">works</span></h2></div>
+      <ol class="next-list">
+        <li><span class="icon">1</span><div><strong>It lives on your screen</strong><span class="d">The game runs in a browser on your café TV, or on tablets on your guest Wi-Fi. When nobody's playing, the screen shows a gentle idle animation instead of going blank.</span></div></li>
+        <li><span class="icon">2</span><div><strong>Customers scan in</strong><span class="d">They scan the QR code on the TV and their phone becomes the controller. No app, no download, no sign-up. Play solo, or join the people at the next table.</span></div></li>
+        <li><span class="icon">3</span><div><strong>The TV keeps score</strong><span class="d">Leaderboards run on the TV and your promos pop up inside the games. It's a quick game with a latte, and a reason to come back to beat the top score.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="screen-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><h2 class="pixel" id="screen-title">What's on the <span class="accent">screen</span></h2></div>
+      <ul class="features">
+        <li><h3>Always on</h3><p>A gentle idle animation fills the screen between games. It's never blank and never loud.</p></li>
+        <li><h3>Solo or together</h3><p>One customer can play alone, or a whole table can join the same game from their phones.</p></li>
+        <li><h3>Leaderboards</h3><p>Top scores of the day and week go up on the TV, where everyone can see them.</p></li>
+        <li><h3>Your menu stays the star</h3><p>Board games can wrap around the border of your menu screen, so the menu is still front and centre.</p></li>
+        <li><h3>Feedback built in</h3><p>Every phone controller has a small strip about Zero to Phi and a <b>?</b> button, so customers can send ideas and bug reports straight to Justin.</p></li>
+        <li><h3>Table games</h3><p>Private, phone-only games for friends sharing a table. No TV needed. (Coming soon.)</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="menu-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><h2 class="pixel" id="menu-title">The game <span class="accent">menu</span></h2><span class="count">More on the way</span></div>
+      <ul class="menu-grid">
+        <li class="now"><span>Red Deer Rich<span class="d">Our Red Deer board game</span></span><span class="v-badge">Play now</span></li>
+        <li><span>Battleship<span class="d">Hide your fleet on your phone</span></span><span class="v-badge v-badge--old">Coming</span></li>
+        <li><span>Connect Four<span class="d">Quick head-to-head drops</span></span><span class="v-badge v-badge--old">Coming</span></li>
+        <li><span>Chess<span class="d">Challenge the next table</span></span><span class="v-badge v-badge--old">Coming</span></li>
+        <li><span>Checkers<span class="d">The classic, on the big screen</span></span><span class="v-badge v-badge--old">Coming</span></li>
+        <li><span>Triangle peg puzzle<span class="d">The diner classic, solo</span></span><span class="v-badge v-badge--old">Coming</span></li>
+        <li><span>Hangman / word wheel<span class="d">Guess along with the room</span></span><span class="v-badge v-badge--old">Coming</span></li>
+        <li><span>Quick arcade games<span class="d">Top-down, a minute or two</span></span><span class="v-badge v-badge--old">Coming</span></li>
+        <li><span>Table games<span class="d">Phone-only, no TV needed</span></span><span class="v-badge v-badge--old">Coming</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="owner-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="panel reward">
+        <div>
+          <h2 class="pixel" id="owner-title">Your <span style="color:var(--cyan)">owner account</span></h2>
+          <p>Your café scans in as the business, right from your own phone, and you run the screen.</p>
+          <ul class="owner-list">
+            <li><span class="icon">&#9654;</span><div><strong>Pick the games.</strong> Choose which games run on your screen, and when.</div></li>
+            <li><span class="icon">%</span><div><strong>Add your own promos.</strong> Like <strong style="color:var(--yellow)">10% off a coffee</strong>. They drop into the games automatically: land on the special space and win the deal, right on your phone.</div></li>
+            <li><span class="icon">&#9733;</span><div><strong>Keep your leaderboards.</strong> Daily and weekly top scores stay under your café's account.</div></li>
+          </ul>
+        </div>
+        <div class="coupon" aria-hidden="true"><small>YOU LANDED ON</small><strong>10% OFF</strong><small>A COFFEE</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pack-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><h2 class="pixel" id="pack-title">Pick a <span class="accent">package</span></h2><span class="count">Prices: just ask</span></div>
+      <ul class="packages">
+        <li class="package">
+          <h3>1 &middot; Free</h3>
+          <p class="lead">Always-on games with your logo.</p>
+          <ul><li>Games from the menu above</li><li>Your logo on the screen</li><li>Idle animation and TV leaderboards</li></ul>
+          <span class="chip price">Free</span>
+        </li>
+        <li class="package package--pick">
+          <span class="badge">Most cafés start here</span>
+          <h3>2 &middot; Custom</h3>
+          <p class="lead">An inexpensive game themed to your shop.</p>
+          <ul><li>Your name, colours and look</li><li>Rewards, like 10% off a coffee</li><li>Local businesses as properties on the board</li></ul>
+          <span class="chip price">Price: ask</span>
+        </li>
+        <li class="package">
+          <h3>3 &middot; Bespoke</h3>
+          <p class="lead">A game built around your menu and your regulars.</p>
+          <ul><li>Your menu and your regulars, in the game</li><li>A board that wraps around your menu screen</li><li>Arcade unlock packs</li></ul>
+          <span class="chip price">Price: ask</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="try" aria-labelledby="try-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><h2 class="pixel" id="try-title">Try it <span class="accent">free</span></h2><span class="count">Open on a TV, scan with your phone</span></div>
+      <p style="margin:-1rem 0 2rem;color:var(--muted);max-width:62ch">These are playable right now and work great in a café. Open one in the browser on any big screen, then scan the QR code on the TV with your phone to join.</p>
+      <div class="games-grid">
+        <article class="game-card" style="--accent:#f2c230">
+          <a class="game-card__cover" href="games/red-deer-rich.html" tabindex="-1" aria-hidden="true"><img src="assets/img/red-deer-rich/cover-card.webp" alt="" width="640" height="360"></a>
+          <div class="game-card__body">
+            <span class="badge">Made for Red Deer</span>
+            <h3 class="game-card__title"><a href="games/red-deer-rich.html">Red Deer Rich</a></h3>
+            <p class="game-card__pitch">A Red Deer board game: buy local streets, build Shops and make deals on your phone. The kind of board that can wrap around your menu.</p>
+            <ul class="tags"><li>2&ndash;8 players</li><li>TV + phones</li><li>Board game</li></ul>
+            <div class="game-card__actions"><a class="btn btn--play" href="games/red-deer-rich/index.html" data-play-current="red-deer-rich">&#9654; Play</a><a class="btn btn--ghost" href="games/red-deer-rich.html">Details</a></div>
+          </div>
+        </article>
+        <article class="game-card" style="--accent:#b6ff7a">
+          <a class="game-card__cover" href="games/zombie-tiles.html" tabindex="-1" aria-hidden="true"><img src="assets/img/zombie-tiles/cover-card.webp" alt="" width="640" height="360"></a>
+          <div class="game-card__body">
+            <span class="badge">Table favourite</span>
+            <h3 class="game-card__title"><a href="games/zombie-tiles.html">Zombie Tiles</a></h3>
+            <p class="game-card__pitch">Explore a cartoon zombie city tile by tile, roll dice to fight and race for the helipad. Computer players fill empty seats, so it works solo too.</p>
+            <ul class="tags"><li>1&ndash;4 players</li><li>TV + phones</li><li>Cartoon, no gore</li></ul>
+            <div class="game-card__actions"><a class="btn btn--play" href="games/zombie-tiles/index.html" data-play-current="zombie-tiles">&#9654; Play</a><a class="btn btn--ghost" href="games/zombie-tiles.html">Details</a></div>
+          </div>
+        </article>
+        <article class="game-card" style="--accent:#FF6B00">
+          <a class="game-card__cover" href="games/laser-range.html" tabindex="-1" aria-hidden="true"><img src="assets/img/laser-range/cover-card.webp" alt="" width="640" height="360"></a>
+          <div class="game-card__body">
+            <span class="badge">90-second rounds</span>
+            <h3 class="game-card__title"><a href="games/laser-range.html">Laser Range</a></h3>
+            <p class="game-card__pitch">Point your phone at the TV like a light gun and pop cartoon targets. Quick rounds are perfect while you wait for an order.</p>
+            <ul class="tags"><li>1&ndash;4 players</li><li>TV + phones</li><li>Quick play</li></ul>
+            <div class="game-card__actions"><a class="btn btn--play" href="games/laser-range/index.html" data-play-current="laser-range">&#9654; Play</a><a class="btn btn--ghost" href="games/laser-range.html">Details</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="who-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="panel founder">
+        <div class="founder__photo"><img src="assets/img/justin-lewis.jpg" alt="Justin Lewis, smiling, in a blue t-shirt" width="720" height="720" loading="lazy"></div>
+        <div>
+          <h2 class="pixel" id="who-title">Made in Red Deer by <span style="color:var(--gold)">Justin Lewis</span></h2>
+          <p>Justin is an animator on the films <em>9</em> and <em>Hoodwinked Too!</em>, the Xbox 360 game <em>Too Human</em> and the TV series <em>Hot Wheels Battle Force 5</em>, and an actor in <em>Remember</em> and <em>Don't Say Its Name</em>. He also appeared in AMC's <em>Hell on Wheels</em>. Now he builds TV-plus-phone party games in Red Deer under the name Zero to Phi, made to be easy to join and fun to watch from across the room.</p>
+          <div class="cred-fan" role="list" aria-label="Credits">
+            <span class="cred-tile" role="listitem" style="--r:-7deg;--y:3px"><img src="assets/img/credits/nine.jpg" alt="9 (2009), animator" width="210" height="300" loading="lazy"></span>
+            <span class="cred-tile" role="listitem" style="--r:-4deg;--y:-3px"><img src="assets/img/credits/hoodwinked-too.jpg" alt="Hoodwinked Too! Hood vs. Evil (2011), animator" width="210" height="300" loading="lazy"></span>
+            <span class="cred-tile cred-tile--game" role="listitem" style="--r:-1deg;--y:-7px"><img src="assets/img/credits/too-human.jpg" alt="Too Human (Xbox 360, 2008), animator" width="210" height="300" loading="lazy"></span>
+            <span class="cred-tile" role="listitem" style="--r:2deg;--y:-7px"><img src="assets/img/credits/battle-force-5.jpg" alt="Hot Wheels Battle Force 5 (TV series), animator" width="210" height="300" loading="lazy"></span>
+            <span class="cred-tile" role="listitem" style="--r:5deg;--y:-3px"><img src="assets/img/credits/remember.jpg" alt="Remember (2012), actor" width="210" height="300" loading="lazy"></span>
+            <span class="cred-tile" role="listitem" style="--r:8deg;--y:3px"><img src="assets/img/credits/dont-say-its-name.jpg" alt="Don't Say Its Name (2021), actor" width="210" height="300" loading="lazy"></span>
+            <span class="cred-tile" role="listitem" style="--r:11deg;--y:7px"><img src="assets/img/credits/hell-on-wheels.jpg" alt="Justin in AMC's Hell on Wheels" width="210" height="300" loading="lazy"></span>
+          </div>
+          <a class="btn btn--orange" href="about.html">Read the bio</a>
+        </div>
+        <ul class="credits">
+          <li><span class="k">ANIMATOR</span><span>9 &middot; Hoodwinked Too! Hood vs. Evil &middot; Too Human (Xbox 360) &middot; Hot Wheels Battle Force 5</span></li>
+          <li><span class="k">ACTOR</span><span>Remember &middot; Don't Say Its Name &middot; Also appeared in AMC's Hell on Wheels</span></li>
+          <li><span class="k">STUDIOS</span><span>Starz Animation &middot; Silicon Knights &middot; Nerd Corps</span></li>
+          <li><span class="k">BASE</span><span>Red Deer, Alberta</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 class="pixel" id="contact-title">Let's put a game on your screen</h2>
+      <a class="btn btn--play btn--huge" href="mailto:amazingjustinlewis@gmail.com?subject=Zero%20to%20Phi%20games%20for%20my%20caf%C3%A9">&#9993; Email Justin</a>
+      <p class="mail-line"><a href="mailto:amazingjustinlewis@gmail.com">amazingjustinlewis@gmail.com</a> &middot; <a href="tel:+14036604612">(403) 660-4612</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><span class="footer-brand" data-site-name>Zero to Phi</span><br>&copy; <span data-year>2026</span> Justin Lewis &middot; Made in Red Deer, Alberta</div>
+    <nav aria-label="Footer">
+      <a href="soft-play.html">Soft Play</a>
+      <a href="family.html">Family</a>
+      <a href="deep-end.html">Deep End</a>
+      <a href="about.html">About</a>
+      <a href="business.html">For Businesses</a>
+      <a href="https://www.linkedin.com/company/zerotophi/" target="_blank" rel="noopener" aria-label="Zero to Phi on LinkedIn" style="color:var(--muted)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-3px"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a href="#main">Back to top &uarr;</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/js/site-config.js"></script>
+<script src="assets/js/games.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

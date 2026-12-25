@@ -1,0 +1,22 @@
+/* Orbit Brawl v0.19 - landscape-only phone HUD. Everything is scoped to body.ls (JS sets it when innerWidth > innerHeight),
+   so the portrait cockpit is untouched. Button positions on the right-thumb arc are set by landLayout() in pad_v19.html. */
+body.ls .fb{margin:0!important;right:auto!important;bottom:auto!important}
+/* top-right: playbar stays on row 1 (y 8-34); the small icon buttons move to their own row 2 so nothing sits under the playbar */
+body.ls #hgb,body.ls #mute,body.ls #fs,body.ls .ztpg{top:42px!important;bottom:auto!important;width:34px!important;height:34px!important}
+body.ls #hgb{right:max(12px,env(safe-area-inset-right))!important;left:auto!important}
+body.ls #fs{right:calc(max(12px,env(safe-area-inset-right)) + 40px)!important}
+body.ls #mute{right:calc(max(12px,env(safe-area-inset-right)) + 80px)!important}
+body.ls .ztpg{right:calc(max(12px,env(safe-area-inset-right)) + 120px)!important;left:auto!important}
+body.ls .ztpp{top:82px!important;right:12px!important;left:auto!important;bottom:auto!important;max-height:calc(100vh - 92px);overflow:auto}
+/* floating feedback chat button: bottom corner, clear of the fire arc, throttle and the shield/hull bars */
+body.ls #ztpFbB{top:auto!important;bottom:10px!important;left:104px!important;right:auto!important}
+body.ls.sw #ztpFbB{left:auto!important;right:104px!important}
+/* TAP vs HOLD: the maneuver button (tap) and the hangar escape button (hold) can both show "Corkscrew" - tag the tap one */
+body.ls #eva::before{content:'TAP';position:absolute;top:5px;left:50%;transform:translateX(-50%);font:700 9px/1 Fredoka,system-ui;letter-spacing:.08em;color:#4ef0e0;opacity:.95}
+body.ls #eva{padding-top:8px;box-sizing:border-box}
+body.ls .fb{font-size:13px}
+body.ls #bomb span,body.ls #gun{font-size:13px;line-height:1.1}
+body.ls #lng{font-size:9px}
+body.ls #lng b,body.ls #eva b{font-size:20px}
+body.ls #evm div{width:58px;height:58px}
+body.ls #vw{bottom:44px!important}

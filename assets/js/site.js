@@ -73,9 +73,22 @@
   var comingSoon = '<article class="game-card game-card--soon" aria-label="More games coming soon">' +
     '<div class="soon-inner"><span class="soon-blink">LOADING</span><span class="soon-sub">More games<br>coming soon</span></div></article>';
 
+  var FEAT_ORDER = ['bubble-hockey', 'red-deer-rich', 'orbit-brawl'];
+  document.querySelectorAll('[data-featured-grid]').forEach(function (grid) {
+    var list = FEAT_ORDER.map(byId).filter(Boolean);
+    grid.innerHTML = list.map(card).join('');
+  });
+
   document.querySelectorAll('[data-games-grid]').forEach(function (grid) {
     var sec = grid.getAttribute('data-section');
-    var list = GAMES.filter(function (g) { return !sec || inSection(g, sec); });
+    var exFeat = grid.hasAttribute('data-exclude-featured');
+    var exSer = grid.getAttribute('data-exclude-series');
+    var list = GAMES.filter(function (g) {
+      if (sec && !inSection(g, sec)) return false;
+      if (exFeat && (g.featured || FEAT_ORDER.indexOf(g.id) !== -1)) return false;
+      if (exSer && g.series === exSer) return false;
+      return true;
+    });
     list.sort(function (a, b) { return (a.intensity || 0) - (b.intensity || 0); });   // soft first, intense last
     grid.innerHTML = list.map(card).join('') + (grid.hasAttribute('data-no-soon') ? '' : comingSoon);
   });

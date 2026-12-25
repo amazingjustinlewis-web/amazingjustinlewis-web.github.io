@@ -1,0 +1,10 @@
+{
+  "game": "red-deer-rich",
+  "version": "v0.14",
+  "tvFrom": "dev-7q3x/rdr-phone/index_v0718.html",
+  "controllerFrom": "dev-7q3x/rdr-phone/controller_v087.html",
+  "soloFrom": "games/red-deer-rich/v0.13/solo.html",
+  "frozenAt": "2026-12-25",
+  "status": "In development",
+  "unpublished": true
+}

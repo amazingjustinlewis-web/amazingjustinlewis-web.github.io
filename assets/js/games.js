@@ -139,6 +139,7 @@ window.GAMES = [
   },
   {
     id: 'red-deer-rich',
+    featured: true,
     title: 'Red Deer Rich',
     pitch: 'Buy Red Deer, build Shops, make deals on your phone and hit PAY UP before they pass the dice. Play on your TV with phones as controllers, or solo on one phone.',
     cover: 'assets/img/red-deer-rich/cover-card.webp',
@@ -164,9 +165,17 @@ window.GAMES = [
     ],
     versions: [
       {
+        id: 'v0.14',
+        name: 'TV v0.7.18 + pad v0.8.7 + solo v0.13',
+        current: true,
+        play: 'games/red-deer-rich/v0.14/index.html',
+        solo: 'games/red-deer-rich/v0.14/solo.html',
+        notes: 'In development. Decently stable and fun. Frozen from dev TV v0.7.18 and controller v0.8.7, paired with solo phone v0.13. Older v0.13 and earlier copies remain playable.'
+      },
+      {
         id: 'v0.13',
         name: 'Solo phone + TV',
-        current: true,
+        current: false,
         play: 'games/red-deer-rich/v0.13/index.html',
         notes: 'Early playable build: still being tuned, things will change and may break. Feedback welcome. Labelled In development. Frozen from dev solo v0.13 and TV v0.7.13. Optional end-of-game sign-up: initials with prefill, Post or Skip, Make a profile, Auto-post (off by default), and ocean-band bust scores. The picture-in-picture fills the board middle on turns, with a soft turn chime, and deeds stay grouped by colour set. Previous public copy (v0.11) is kept.'
       },
@@ -272,7 +281,7 @@ window.GAMES = [
     status: 'First prototype',
     tags: ['1 player', 'TV + phone or iPad', 'Calm'],
     accent: '#ff8fc7',
-    sections: ['family'],
+    sections: ['soft-play', 'family'],
     intensity: 1,
     goodToKnow: [
       'Made for kids who love calm and predictable: big buttons, no failing, no text to read, quiet sounds.',
@@ -422,6 +431,7 @@ window.GAMES = [
 
   ,{
     id: "bubble-hockey",
+    featured: true,
     title: "Bubble Hockey",
     pitch: "Table-top rod hockey on your TV. Drag, dangle and flick to pass, with phones as the rods.",
     cover: 'assets/img/bubble-hockey/cover-card.webp',
@@ -439,10 +449,17 @@ window.GAMES = [
     ],
     versions: [
       {
-        id: "v0.9.90",
+        id: "v0.9.168",
         name: "Latest playable",
         current: true,
-        play: 'games/bubble-hockey/index.html',
+        play: 'games/bubble-hockey/v0.9.168/index.html',
+        notes: "In development: still adding polish and animations, stable and fun. Joined-phone Play Again follows into the new game, center launch light lies along the slot and red line, phone stats stay up under initials, Play Again stops the end reel. Previous v0.9.90 stays playable."
+      },
+      {
+        id: "v0.9.90",
+        name: "Public freeze",
+        current: false,
+        play: 'games/bubble-hockey/v0.9.90/index.html',
         notes: "Public freeze of the v0.9.90 build (phone thumb-control fix, team-colour board tops, board ads off by default; pass ?sponsors=1 to show them). Early playable build: still being tuned, things will change and may break. Feedback welcome. Labelled In development."
       },
       {
@@ -461,6 +478,7 @@ window.GAMES = [
   }
   ,{
     id: "orbit-brawl",
+    featured: true,
     title: "Orbit Brawl",
     pitch: "Phone-cockpit space dogfight. Two to twenty pilots, and the TV is the live cinematic camera.",
     cover: 'assets/img/orbit-brawl/cover-card.webp',
@@ -478,9 +496,16 @@ window.GAMES = [
     ],
     versions: [
       {
-        id: "v0.17",
+        id: "v0.24",
         name: "Latest playable",
         current: true,
+        play: 'games/orbit-brawl/v0.24/index.html',
+        notes: "In development. Decently stable and fun. Frozen from dev v0.24 (TV + phone cockpit with updated HUD, lock-on, FX and sim). Previous v0.17 stays playable."
+      },
+      {
+        id: "v0.17",
+        name: "Public freeze",
+        current: false,
         play: 'games/orbit-brawl/index.html',
         notes: "Early playable build: still being tuned, things will change and may break. Feedback welcome."
       }

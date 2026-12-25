@@ -1,14 +1,21 @@
 {
   "game": "red-deer-rich",
-  "latest": "v0.13",
-  "latestUrl": "v0.13/index.html",
+  "latest": "v0.14",
+  "latestUrl": "v0.14/index.html",
   "versions": [
+    {
+      "v": "v0.14",
+      "name": "TV v0.7.18 + pad v0.8.7 + solo v0.13",
+      "url": "v0.14/index.html",
+      "solo": "v0.14/solo.html",
+      "stable": true
+    },
     {
       "v": "v0.13",
       "name": "Solo phone + TV",
       "url": "v0.13/index.html",
       "solo": "v0.13/solo.html",
-      "stable": true
+      "stable": false
     },
     {
       "v": "v0.11",
