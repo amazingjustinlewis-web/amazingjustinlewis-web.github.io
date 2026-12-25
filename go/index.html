@@ -64,6 +64,10 @@ input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px soli
 <!-- HUB -->
 <section class="view" id="v-hub">
  <div class="brand" id="brand" hidden></div>
+ <div class="card" id="pairbar" hidden style="margin:0 0 16px">
+  <span id="pairstat">Connecting to the TV…</span>
+  <span style="display:inline-block;margin-left:8px"><button class="link" type="button" id="pairremote">TV remote</button> · <button class="link" type="button" id="pairdisc">Disconnect</button></span>
+ </div>
  <p class="feat-kicker">Featured &middot; Play Now &middot; In development</p>
  <div class="feat-grid" id="feat-hub">
   <article class="feat-card">
@@ -195,7 +199,7 @@ input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px soli
  <div class="list" id="rlist"></div>
  <div id="rplay" class="card" hidden><b id="rpname"></b><p class="muted" id="rpmsg"></p><p id="rpjoin" hidden><a class="btn" id="rpjoina" href="#">Join the current game</a></p></div>
  <div class="pad" id="rpad"><button class="pb" data-n="up" aria-label="Up">&#9650;</button><div><button class="pb" data-n="back" aria-label="Back">&#8617;</button><button class="pb ok" data-n="select">OK</button></div><button class="pb" data-n="down" aria-label="Down">&#9660;</button></div>
- <p style="margin-top:18px"><button class="link" id="rleave">Disconnect</button> · <a class="link" href="./">Phone hub</a></p>
+ <p style="margin-top:18px"><button class="link" id="rleave">Disconnect</button> · <button class="link" type="button" id="rhub" hidden>Featured games</button><a class="link" href="./" id="rhubplain">Phone hub</a></p>
 </section>
 <div id="dbg" style="position:fixed;left:0;right:0;bottom:max(6px,env(safe-area-inset-bottom));z-index:70;text-align:center;font:11px/1.3 system-ui,sans-serif;color:rgba(233,220,192,.8);pointer-events:none;opacity:0;padding:0 10px"></div>
 <div id="p1" hidden style="position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column">
@@ -213,6 +217,8 @@ input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px soli
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},qs=new URLSearchParams(location.search),PK='ztp-profile';
+// A TV-logo QR scan (?pair=, not a cafe screen, not a mid-game rejoin) lands on the featured hub and stays paired.
+var pairHub=!!qs.get('pair')&&!qs.get('biz')&&qs.get('rejoin')!=='1',pairOnline=false,pendingLaunch=null,remoteChosen=false;
 var LIB=[
  ['games/bubble-hockey/v0.9.168/index.html','Bubble Hockey','Featured · v0.9.168 · In development'],
  ['games/red-deer-rich/v0.14/index.html','Red Deer Rich','Featured · v0.14 (TV v0.7.18) · In development'],
@@ -238,7 +244,7 @@ var LIB=[
 ];
 function prof(){try{return JSON.parse(localStorage.getItem(PK))}catch(e){return null}}
 function save(p){localStorage.setItem(PK,JSON.stringify(p))}
-function show(v){if(v==='hub'&&typeof R!=='undefined'&&R)v='remote';[].forEach.call(document.querySelectorAll('.view'),function(s){s.classList.toggle('on',s.id==='v-'+v)});if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);scrollTo(0,0);render()}
+function show(v){if(v==='hub'&&typeof R!=='undefined'&&R&&!pairHub)v='remote';[].forEach.call(document.querySelectorAll('.view'),function(s){s.classList.toggle('on',s.id==='v-'+v)});if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);scrollTo(0,0);render()}
 
 var HUBG=[
  ['Bubble Hockey','tv','Table-top rod hockey. Still adding polish & animations; stable and fun. · v0.9.168 · In development','../games/bubble-hockey/v0.9.168/index.html','featured','../games/bubble-hockey.html'],
@@ -354,8 +360,8 @@ function moveOffer(){var ph=null;try{ph=JSON.parse(localStorage.getItem('rdr_pho
  var path='';try{path=new URL(ph.base).pathname.replace(/^\//,'')+'index.html'}catch(e){return}
  b.innerHTML='<b>&#128250; Move your game to this TV?</b><p class="muted">This phone is hosting Red Deer Rich (room '+ph.room+'). Everyone keeps their seat, cash and deeds. The players vote first.</p><p><a class="btn" id="rmoveGo" href="#">Move it to this TV</a></p>';b.hidden=false;
  $('rmoveGo').onclick=function(e){e.preventDefault();rsend({t:'adopt',url:path,from:ph.room,by:localStorage.getItem('rdr_client')||''});b.innerHTML='<b>Asking your game\u2026</b><p class="muted"><b>Switch back to your game tab</b> to vote. When it passes, the game moves to the TV and every phone follows.</p>'}}
-var code='';function startRemote(c){code=c;show('remote');var o={prefix:'ztp-door-v1-',code:c,
-  onStatus:function(s){$('rstat').textContent=s==='online'?'Connected · you are the remote':s==='noroom'?'Screen not found yet, retrying…':'Connecting to the screen…';if(s==='online'){rsend({t:'hi',id:me});moveOffer();if(qs.get('launch')&&!launched){launched=1;rsend({t:'launch',game:qs.get('launch')})}}},
+var code='';function startRemote(c){code=c;show(pairHub?'hub':'remote');if(pairHub&&$('pairbar'))$('pairbar').hidden=false;var o={prefix:'ztp-door-v1-',code:c,
+  onStatus:function(s){pairOnline=s==='online';$('rstat').textContent=s==='online'?'Connected · you are the remote':s==='noroom'?'Screen not found yet, retrying…':'Connecting to the screen…';if($('pairstat'))$('pairstat').textContent=s==='online'?'Connected to the TV · Play Now starts the game on the TV':s==='noroom'?'Screen not found yet, retrying…':'Connecting to the TV…';if(s==='online'){rsend({t:'hi',id:me});moveOffer();if(qs.get('launch')&&!launched){launched=1;rsend({t:'launch',game:qs.get('launch')})}else if(pendingLaunch){var pg=pendingLaunch;pendingLaunch=null;launchOnTV(pg)}}},
   onMessage:function(d){if(!d)return;if(d.t==='hello')$('rtitle').textContent=d.screen;
    var playing=d.t==='playing';if(playing||d.t==='menu'||d.t==='idle'){$('rplay').hidden=!playing;$('rpad').hidden=!!(playing&&d.owner&&d.owner!==me)}
    if(d.t==='menu'){$('rtitle').textContent=d.title;$('rstat').textContent='Connected · you are the remote';$('rlist').innerHTML=d.items.map(function(l,i){return '<a href="#" data-i="'+i+'"'+(i===d.sel?' class="sel"':'')+'><span style="color:inherit;font-size:inherit">'+l.replace(/\s+·\s+(TV|phone)$/,'')+(d.meta&&d.meta[i]&&d.meta[i].d?'<span class="gdesc">'+d.meta[i].d+'</span>':'')+(d.meta&&d.meta[i]?gbadge(d.meta[i].k):'')+'</span><span>'+(i===d.sel?'&#9664;':'')+'</span></a>'}).join('')}
@@ -377,12 +383,26 @@ var code='';function startRemote(c){code=c;show('remote');var o={prefix:'ztp-doo
      $('rtitle').textContent='You stepped out';$('rstat').textContent='Your seat in '+(d.name||'the game')+' is kept. Scan the code on the TV to get back in.';$('rlist').innerHTML='';$('rplay').hidden=true;$('rpad').hidden=true}
    if(d.t==='playing'&&!d.member)busyView(d);
    if(d.t==='ended'){if(R){var r2=R;R=null;try{r2.destroy()}catch(e){}}$('rtitle').textContent='Thanks for playing';$('rstat').textContent=(d.name||'The game')+' has ended and the screen is free again.';$('rlist').innerHTML='';$('rplay').hidden=true;$('rpad').hidden=true}
-   if(d.t==='busy'){$('rtitle').textContent='This screen is busy';$('rstat').textContent='Someone else is using it right now. Scan another screen, or try again in a bit.';$('rlist').innerHTML=''}}};
+   if(d.t==='busy'){$('rtitle').textContent='This screen is busy';$('rstat').textContent='Someone else is using it right now. Scan another screen, or try again in a bit.';$('rlist').innerHTML='';if(pairHub)dbg('This screen is busy right now.',1)}
+   if(pairHub&&d.t==='playing'&&!d.member)show('remote');
+   if(pairHub&&(d.t==='ended'||d.t==='steppedout'))show('remote');
+   if(pairHub&&!remoteChosen&&(d.t==='menu'||d.t==='idle')&&$('p1').hidden&&location.hash.slice(1)==='remote')show('hub')}};
  R=qs.get('local')==='1'?new LRNet.LocalClient(o):new LRNet.Client(o)}
 document.addEventListener('click',function(e){var b=e.target.closest('.pb');if(b){rsend({t:'nav',d:b.dataset.n});return}
  var a=e.target.closest('#rlist a');if(a){e.preventDefault();rsend({t:'pick',i:+a.dataset.i})}});
 addEventListener('pagehide',function(){if(R)try{R.destroy()}catch(e){}});
-$('rleave').onclick=function(){if(R)R.destroy();R=null;history.replaceState(null,'',location.pathname);show('hub')};
+
+// Paired featured hub: Play Now on a TV game starts it on the paired TV. Solo phone, details, and phone-only games stay on the phone.
+var TVG={'bubble-hockey':1,'red-deer-rich':1,'orbit-brawl':1,'zombie-tiles':1,'space':1,'mech':1,'laser-range':1,'walker':1,'swish-flick':1,'splash-clown':1,'stack-attack':1,'balloon-buddy':1,'hop-top':1,'marble-rush':1,'stunt-smash':1,'glide-puck':1,'foosball':1};
+function tvGameId(href){if(!href||/solo\.html/.test(href))return '';var m=/(?:^|\/)games\/([a-z0-9-]+)\//.exec(href);if(!m)return '';return TVG[m[1]]?m[1]:''}
+function launchOnTV(id){if(!R)return false;if(pairOnline&&R.send({t:'launch',game:id})){dbg('Starting on the TV…');return true}pendingLaunch=id;dbg('Connecting to the TV…',1);return false}
+document.addEventListener('click',function(e){if(!pairHub||!R)return;var a=e.target.closest('a[href]');if(!a)return;var href=a.getAttribute('href')||'';if(/solo\.html/.test(href))return;
+ if(!a.classList.contains('fplay')&&!a.classList.contains('ft')&&!a.closest('#lib'))return;
+ var id=tvGameId(href);if(!id)return;e.preventDefault();launchOnTV(id)},true);
+if($('pairremote'))$('pairremote').onclick=function(){remoteChosen=true;show('remote')};
+if($('pairdisc'))$('pairdisc').onclick=function(){$('rleave').click()};
+if($('rhub')){$('rhub').onclick=function(){remoteChosen=false;show('hub')};if(pairHub){$('rhub').hidden=false;if($('rhubplain'))$('rhubplain').hidden=true}}
+$('rleave').onclick=function(){if(R)R.destroy();R=null;pairOnline=false;pendingLaunch=null;if($('pairbar'))$('pairbar').hidden=true;history.replaceState(null,'',location.pathname);show('hub')};
 var h=location.hash.slice(1);if(qs.get('pair'))startRemote(qs.get('pair').toUpperCase());else show(['login','create','biz','hub','me','games'].indexOf(h)>=0?h:(prof()&&!qs.get('biz')?'me':'hub'));
 })();
 </script>
