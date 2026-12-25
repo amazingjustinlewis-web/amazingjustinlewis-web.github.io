@@ -10,11 +10,10 @@
 <meta property="og:image" content="https://amazingjustinlewis-web.github.io/assets/img/og-site.jpg"><meta property="og:url" content="https://amazingjustinlewis-web.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<script>/* phones see the zero page with a breathing gold glow instead of the QR (tap = hub); ?from=qr jumps to the hub; ?tv=1 forces the TV page */
+<script>/* TEMP 2026-12-25: every device sees the fading QR (and starts the pairing room). The old phone glow is kept behind ?phone=1. ?from=qr jumps to the hub; ?tv=1 forces the TV page */
 (function(){var q=new URLSearchParams(location.search);if(q.get('tv')==='1')return;
- var coarse=matchMedia('(pointer: coarse)').matches,small=Math.min(screen.width,screen.height)<760;
  if(q.get('from')==='qr')return location.replace('go/'+location.hash);
- window.ZTP_PHONE=q.get('phone')==='1'||(coarse&&small)||innerWidth<600})();</script>
+ window.ZTP_PHONE=q.get('phone')==='1'})();</script>
 <link rel="icon" href="assets/img/favicon.svg">
 <style>html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:pointer}svg{position:fixed;inset:0;width:100vw;height:100vh;display:block}</style>
 </head><body>
