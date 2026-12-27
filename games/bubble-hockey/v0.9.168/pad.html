@@ -1,21 +1,21 @@
 <!DOCTYPE html><html lang="en"><head><script>/* v0.9.141 b7 on-screen load error (only if the game failed to start; never over a running game) */(function(){window.__BH_ERRS=window.__BH_ERRS||[];function running(){return !!(window.__BH_RUNNING||(window.Bubble&&(window.BHT||window.BHP||window.PRAC)));}function hide(){var d=document.getElementById('bhErr');if(d)d.remove();}function show(m){window.__BH_ERRS.push(String(m));if(running()){try{console.warn('[bhErr suppressed while running]',m);}catch(x){}hide();return;}var d=document.getElementById('bhErr');if(!d){d=document.createElement('div');d.id='bhErr';d.style.cssText='position:fixed;left:5%;right:5%;top:30%;z-index:99999;background:#3a0d0d;color:#fff;border:2px solid #ff7a7a;border-radius:12px;padding:16px;font:16px sans-serif;text-align:center';(document.body||document.documentElement).appendChild(d);}d.innerHTML='Bubble Hockey could not start.<br><small>'+String(m).replace(/</g,'&lt;')+'</small><br><small>Try reloading. If it keeps happening, send this via Feedback.</small><br><button type="button" onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 14px;border-radius:8px;border:1px solid #fff6;background:#0006;color:#fff;cursor:pointer">Dismiss</button>';}window.addEventListener('error',function(e){if(e.target&&e.target.src&&e.target.tagName==='SCRIPT'){show('Script failed to load: '+e.target.src.split('/').pop());return;}if(e.message)show(e.message+(e.lineno?' (line '+e.lineno+')':''));},true);window.addEventListener('load',function(){if(running())hide();setTimeout(function(){if(running()){hide();return;}try{var c=document.createElement('canvas');if(!(c.getContext('webgl')||c.getContext('experimental-webgl')))show('WebGL is not available on this browser/graphics driver.');}catch(x){}},500);});var iv=setInterval(function(){if(running()){hide();clearInterval(iv);}},300);})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="robots" content="noindex, nofollow">
-<title>Bubble Hockey</title><script>if(/[?&]practice=1/.test(location.search))location.replace('practice.html'+location.search.replace(/[?&]practice=1/,'').replace(/^&/,'?'));</script><link rel="stylesheet" href="../../minikit/kit.css">
+<title>Bubble Hockey</title><script>window.BHFALLBACK_PAGES = { screen: 'index.html', phone: 'pad.html', defaultScreen: false };</script><script>if(/[?&]practice=1/.test(location.search))location.replace('practice.html'+location.search.replace(/[?&]practice=1/,'').replace(/^&/,'?'));</script><link rel="stylesheet" href="../../minikit/kit.css">
 <style>.ht-q{display:none!important}html,body,canvas,#stage,#wrap,#pad,#fx{touch-action:none;-ms-touch-action:none;overscroll-behavior:none}html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}body{background:#0c1226}#score{position:fixed;left:0;right:0;top:6px;text-align:center;z-index:5;font-size:20px;font-weight:700}#score span.t{font-weight:400;opacity:.7;font-size:15px;margin:0 10px}
 #hostq{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:210px;background:#000c;border-radius:16px;padding:12px;text-align:center;z-index:7;display:none}#hostq .kcode{font-size:24px}#kjoin .btn{width:100%;margin-top:8px}
 #tip{position:fixed;left:0;right:0;bottom:8px;text-align:center;font-size:13px;opacity:.85;text-shadow:0 1px 3px #000;z-index:4;pointer-events:none}</style></head><body>
 <canvas id="cv" class="full"></canvas><div id="score"></div><div class="big" id="big" style="opacity:0"></div><div id="tip">drag a player along his slot \u00b7 with the puck, your finger steers it \u00b7 flick toward a teammate to pass \u00b7 tap to shoot \u00b7 pass to centre = auto one-timer</div>
 <div id="hostq"><div id="hq"></div><p style="margin:6px 0 0;font-size:14px">Friend scans to join.<br>The computer plays until they do.</p></div><div class="st" id="st"></div><div id="mycol" style="position:fixed;left:8px;top:8px;width:16px;height:16px;border-radius:50%;border:2px solid #fff;z-index:7;display:none;box-shadow:0 0 8px #0008"></div><div id="gstrip" style="position:fixed;z-index:4;pointer-events:none;border-radius:10px;background:linear-gradient(180deg,#ffd24a10,#ffd24a40);border:1px dashed #ffd24a99;display:none"><div style="position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:2px;opacity:.9;color:#ffd24a;font-weight:700">GOALIE ⟷</div><div style="position:absolute;left:50%;bottom:100%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;opacity:.75"><div style="width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:9px solid #3fe0b0"></div><div style="width:3px;height:26px;background:linear-gradient(#3fe0b0,#3fa0ff00)"></div></div><div style="position:absolute;left:50%;top:100%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;opacity:.45"><div style="width:2px;height:10px;background:linear-gradient(#ff505000,#ff5050)"></div><div style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #ff5050"></div></div></div><div id="otr" style="position:fixed;left:0;right:0;top:34px;text-align:center;z-index:6;font-weight:800;color:#ffb300;font-size:16px;opacity:0;transition:opacity .15s;pointer-events:none">ONE-TIMER READY</div>
-<script>window.MINI = 'bubble'; (function () { var q = new URLSearchParams(location.search), t = q.get('table'); if (t && !q.get('room')) { q.set('room', t.toUpperCase()); q.delete('table'); window.ZTP_TABLE = 1; history.replaceState(null, '', location.pathname + '?' + q); } })();</script><script src="js/ztp_net_v01.js?b=914113"></script><script src="../../minikit/peerjs.min.js"></script><script src="../../minikit/qrcode.js"></script><script src="../../minikit/kit.js"></script><script src="../../minikit/invite_v01.js?b=972"></script><script src="../../minikit/lobby_v02.js?b=972"></script><script src="../../minikit/perf.js"></script><script src="../../minikit/quality.js"></script><script src="../../minikit/net.js"></script>  <script src="v09168/config.js?v=9168"></script>
+<script>window.MINI = 'bubble'; (function () { var q = new URLSearchParams(location.search), t = q.get('table'); var ch = false; if (t && !q.get('room')) { q.set('room', t.toUpperCase()); q.delete('table'); window.ZTP_TABLE = 1; ch = true; } if (q.get('host') === '1' && !q.get('menu')) { q.set('menu', '0'); ch = true; } if (ch) history.replaceState(null, '', location.pathname + '?' + q); })();</script><script src="js/ztp_net_v01.js?b=914113"></script><script src="../../minikit/peerjs.min.js"></script><script src="../../minikit/qrcode.js"></script><script src="../../minikit/kit.js"></script><script src="../../minikit/invite_v01.js?b=972"></script><script src="../../minikit/lobby_v02.js?b=972"></script><script src="../../minikit/perf.js"></script><script src="../../minikit/quality.js"></script><script src="../../minikit/net.js"></script><script src="../../../cafe/js/net.js"></script>  <script src="v09168/config_fallback_v01.js?v=9168fb2"></script>
   <script src="v09150/net.js?v=9150"></script>
 <script src="../../minikit/howto.js"></script><script src="tracks_v03.js?b=972"></script>  <script src="v09168/sim.js?v=9168"></script>
   <script src="v09168/ai.js?v=9168"></script>
 <script>window.BHMUSIC_CORE_ONLY = 1; window.BHMUSIC_BTN = "position:fixed;left:8px;top:34px;width:32px;height:32px;border-radius:16px;font-size:17px";</script><script src="v09168/music_engine_v02.js?v=9168"></script><script src="v09168/music_game_v01.js?v=9168"></script><script defer src="movelog.js"></script><script defer src="feedback.js"></script><script defer src="howtopanel.js"></script><script src="three.min.js"></script><script src="GLTFLoader.js"></script>  <script src="v09168/goal_net.js?v=9168"></script>
   <script src="v09168/lighting.js?v=9168"></script>
-  <script src="v09168/view3d.js?v=9168"></script>
+  <script src="v09168/view3d_fallback_v02.js?v=9168fb2"></script>
   <script src="v09168/net_rig.js?v=9168"></script>
   <script src="v09168/board_led.js?v=9168"></script>
   <script src="v09168/board_ads.js?v=9168"></script>
-  <script src="v09168/ui.js?v=9168"></script>
+  <script src="v09168/ui_fallback_v02.js?v=9168fb2"></script>
   <script>/* v0.9.160: sim.js loads before view3d.js so re-hook BH_GK_UNSTICK on phone & screen too */try{if(window.BH_GK_UNSTICK&&BH_GK_UNSTICK.hook)BH_GK_UNSTICK.hook();}catch(e){}</script>
 <script src="js/ztp-sponsors_v01.js?b=983"></script><script src="../../minikit/ztp-mode_v01.js?b=959"></script><script src="../../minikit/ztp-account_v04.js?b=993"></script>
 <script>
@@ -44,12 +44,320 @@
           names[t] = hs.length ? hs.map(function (q) { return q.local ? names0 : q.name; }).join(' + ') : 'Computer'; });
         host.peer = HP.length > 1 ? 1 : 0; };
       function cnt(t) { return HP.filter(function (q) { return q.tm === t; }).length; }
-      host = Kit.host({ max: 3, onJoin: function (p) { if (LOB) LOB.joined(); if (HP.indexOf(p) < 0) { p.tm = cnt(1) < cnt(0) ? 1 : (cnt(0) < 2 ? 0 : 1); p.col = freeCol(); HP.push(p); } host.zm = null; sim.reset(); $('hostq').style.display = 'none'; assign(); },
-        onLeave: function (p) { HP = HP.filter(function (q) { return q !== p; }); if (p.hand != null) sim.input(p.tm, { t: 'rel' }, p.hand); assign(); },
+      host = Kit.host({ max: 3, onJoin: function (p) { if (LOB) LOB.joined(); if (HP.indexOf(p) < 0) { p.tm = cnt(1) < cnt(0) ? 1 : (cnt(0) < 2 ? 0 : 1); p.col = freeCol(); HP.push(p); } host.zm = null; sim.reset(); $('hostq').style.display = 'none'; assign(); FB.updatePill(); },
+        onLeave: function (p) { HP = HP.filter(function (q) { return q !== p; }); if (p.hand != null) sim.input(p.tm, { t: 'rel' }, p.hand); assign(); FB.updatePill(); },
         onMsg: function (p, m) { if (LOB && LOB.msg(p, m)) return; if (m.t === 'zmode') { host.zm = { mode: m.mode, yes: m.yes }; return; } if (window.BHI && BHI.on() && (m.t === 'tap' || m.t === 'skip')) { BHI.skip(); return; } if (p.hand == null) return; sim.input(p.tm, m, p.hand, p.allow); } });
       var names0 = names[0] !== 'You' ? names[0] : (localStorage.getItem('ztp-mini-name') || 'Host');
       function swTeam(q) { q = q || me; var o = 1 - q.tm; if (cnt(o) >= 2) return; if (q.hand != null) sim.input(q.tm, { t: 'rel' }, q.hand); q.tm = o; assign(); }
-      if (Kit.Q.get('inv') === '1') { var iw = setInterval(function () { if (host.status === 'online') { clearInterval(iw); INV.open(); } }, 300); } host.qr($('hq')); LOB = Lobby.host({ host: host, title: 'Bubble Hockey (up to 4 phones)', me: names0, teams: [{ name: 'Blue', col: BubbleCOL[0] }, { name: 'Red', col: BubbleCOL[1] }], teamOf: function (q) { return (q || me).tm; }, onTeam: swTeam, invite: function () { INV.open(); }, onStart: function () { sim.reset(); } }); if (0) $('hostq').style.display = 'block'; $('hostq').onclick = function () { this.style.display = 'none'; }; } }
+      if (Kit.Q.get('inv') === '1') { var iw = setInterval(function () { if (host.status === 'online') { clearInterval(iw); INV.open(); } }, 300); } host.qr($('hq')); LOB = Lobby.host({ host: host, title: 'Bubble Hockey (up to 4 phones)', me: names0, teams: [{ name: 'Blue', col: BubbleCOL[0] }, { name: 'Red', col: BubbleCOL[1] }], teamOf: function (q) { return (q || me).tm; }, onTeam: swTeam, invite: function () { INV.open(); }, onStart: function () { sim.reset(); } }); if (0) $('hostq').style.display = 'block'; $('hostq').onclick = function () { this.style.display = 'none'; }; FB.hookHost(host); } }
+  
+  /* -------- Phone Host Fallback v01 (phone runs sim; TV joins later as display-only) -------- */
+  var FB = (function () {
+    var pairCode = (Kit.Q.get('pair') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+    var state = {
+      role: Kit.Q.get('host') === '1' ? 'host' : (Kit.Q.get('room') ? 'guest' : 'solo'),
+      pairCode: pairCode,
+      doorStatus: pairCode ? 'connecting' : 'none',
+      doorAdoptSent: false,
+      doorAdoptAck: false,
+      tvDisplays: [],        // { conn, tok, open, name, attachedAt }
+      tvState: 'none',       // 'none' | 'waiting_game_end' | 'attached'
+      tvAttachedWhy: '',
+      sentMirrorFrames: 0,
+      lastWaitSend: 0,
+      lastMirrorSend: 0,
+      manualAttach: false
+    };
+    var doorClient = null, pill = null;
+
+    function ensurePill() {
+      if (pill) return pill;
+      var s = document.createElement('style');
+      s.textContent = '#bhFbPill{position:fixed;left:8px;bottom:calc(env(safe-area-inset-bottom) + 6px);z-index:995;max-width:min(86vw,330px);padding:4px 9px;border-radius:12px;background:rgba(12,16,30,.9);border:1px solid rgba(226,184,74,.55);color:#f3dc95;font:600 12px/1.3 system-ui,-apple-system,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.45);display:flex;align-items:center;gap:8px;flex-wrap:wrap}' +
+        '#bhFbPill button{border:1px solid rgba(226,184,74,.65);background:#2a200c;color:#fff3cc;border-radius:8px;padding:4px 8px;font:700 11px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}' +
+        '#bhFbPill .dot{width:8px;height:8px;border-radius:50%;background:#e2b84a;flex:none}#bhFbPill .dot.ok{background:#4ade80}#bhFbPill .dot.wait{background:#fbbf24}';
+      document.head.appendChild(s);
+      pill = document.createElement('div');
+      pill.id = 'bhFbPill';
+      document.body.appendChild(pill);
+      return pill;
+    }
+
+    function isMatchInProgress() {
+      if (!sim) return false;
+      if (LOB && !LOB.started) return false;
+      return sim.over < 0;
+    }
+
+    function tvOpenCount() {
+      state.tvDisplays = state.tvDisplays.filter(function (d) { return d && d.open && d.conn && d.conn.open !== false; });
+      return state.tvDisplays.length;
+    }
+
+    function sendAllTV(m) {
+      var n = 0;
+      state.tvDisplays = state.tvDisplays.filter(function (d) { return d && d.open && d.conn && d.conn.open !== false; });
+      state.tvDisplays.forEach(function (d) {
+        try { d.conn.send(m); n++; } catch (e) {}
+      });
+      return n;
+    }
+
+    function updatePill() {
+      if (!host) return;
+      var el = ensurePill();
+      var tvN = tvOpenCount();
+      var pN = HP ? HP.length : 1;
+      var dotCls = tvN > 0 ? (state.tvState === 'attached' ? 'dot ok' : 'dot wait') : 'dot';
+      var roomTxt = host.code ? ('Room ' + host.code) : 'Starting…';
+      var txt = 'Host · ' + roomTxt + ' · ' + pN + 'P';
+      if (tvN > 0) {
+        if (state.tvState === 'attached') txt += ' · TV display live';
+        else txt += ' · TV waiting (game ends)';
+      } else if (pairCode) {
+        if (state.doorStatus === 'online') txt += ' · TV linked (opening display…)';
+        else txt += ' · watching for TV ' + pairCode;
+      } else {
+        txt += ' · no TV yet';
+      }
+      el.innerHTML = '<span class="' + dotCls + '"></span><span id="bhFbTxt"></span>' +
+        (tvN > 0 && state.tvState === 'waiting_game_end' ? '<button type="button" id="bhFbShowNow">Show TV now</button>' : '');
+      el.querySelector('#bhFbTxt').textContent = txt;
+      var bn = el.querySelector('#bhFbShowNow');
+      if (bn) bn.onclick = function () { state.manualAttach = true; attachTV('manual'); };
+    }
+
+    function attachTV(why) {
+      if (!tvOpenCount()) { state.tvState = 'none'; updatePill(); return; }
+      if (state.tvState === 'attached') return;
+      state.tvState = 'attached';
+      state.tvAttachedWhy = why || 'no_match';
+      var attachMsg = {
+        t: 'tv_display_attach',
+        room: host ? host.code : '',
+        why: state.tvAttachedWhy,
+        names: [names[0], names[1]],
+        players: HP ? HP.length : 1
+      };
+      sendAllTV(attachMsg);
+      if (st) {
+        var snapCopy = Object.assign({}, st, { names: [names[0], names[1]] });
+        sendAllTV({ t: 'tv_mirror', s: snapCopy, hostCode: host ? host.code : '', players: HP ? HP.length : 1, why: state.tvAttachedWhy });
+        state.sentMirrorFrames++;
+      }
+      updatePill();
+    }
+
+    function evaluateTVState() {
+      var tvN = tvOpenCount();
+      if (!tvN) {
+        if (state.tvState !== 'none') { state.tvState = 'none'; state.tvAttachedWhy = ''; state.manualAttach = false; }
+        updatePill();
+        return;
+      }
+      if (state.tvState === 'attached') { updatePill(); return; }
+      if (state.manualAttach) { attachTV('manual'); return; }
+      if (!isMatchInProgress()) {
+        // Either in pre-game lobby or game just finished (sim.over >= 0)
+        attachTV(sim && sim.over >= 0 ? 'game_over' : 'no_match');
+      } else {
+        state.tvState = 'waiting_game_end';
+        updatePill();
+      }
+    }
+
+    function sendAdoptIfReady() {
+      if (!doorClient || state.doorStatus !== 'online' || state.doorAdoptSent) return;
+      if (!host || !host.code || host.status !== 'online') return;
+      var hostName = (names && names[0] && names[0] !== 'You') ? names[0] : (localStorage.getItem('ztp-mini-name') || 'Host');
+      var ok = doorClient.send({
+        t: 'adopt',
+        url: 'games/bubble-hockey/v0.9.168/index.html',
+        from: host.code,
+        name: 'Bubble Hockey',
+        by: hostName
+      });
+      if (ok) { state.doorAdoptSent = true; updatePill(); }
+    }
+
+    function startDoorWatcher() {
+      if (!pairCode || doorClient || typeof window.LRNet === 'undefined') return;
+      var o = {
+        prefix: 'ztp-door-v1-',
+        code: pairCode,
+        onStatus: function (s) {
+          state.doorStatus = s;
+          if (s === 'online') sendAdoptIfReady();
+          updatePill();
+        },
+        onMessage: function (d) {
+          if (!d) return;
+          if (d.t === 'adoptOk') { state.doorAdoptAck = true; updatePill(); }
+          else if (d.t === 'busy') { state.doorStatus = 'busy'; updatePill(); }
+        }
+      };
+      try {
+        doorClient = Kit.LOCAL ? new window.LRNet.LocalClient(o) : new window.LRNet.Client(o);
+      } catch (e) {
+        state.doorStatus = 'error';
+      }
+    }
+
+    function hookHost(h) {
+      if (!h || !h.net || !h.net.o || h._fbHooked) return;
+      h._fbHooked = true;
+      var origMsg = h.net.o.onMessage;
+      var origClose = h.net.o.onClose;
+      var origStatus = h.net.o.onStatus;
+
+      h.net.o.onStatus = function (s, code) {
+        if (origStatus) origStatus(s, code);
+        if (s === 'online') sendAdoptIfReady();
+        updatePill();
+      };
+
+      h.net.o.onMessage = function (conn, d) {
+        if (d && (d.t === 'tv_display_hi' || d.t === 'tv_display_ping' || d.t === 'tv_display_ready')) {
+          if (d.t === 'tv_display_hi') {
+            var existing = state.tvDisplays.filter(function (x) { return x.conn === conn || (d.tok && x.tok === d.tok); })[0];
+            if (existing) { existing.conn = conn; existing.open = true; existing.name = d.name || 'TV Display'; }
+            else { state.tvDisplays.push({ conn: conn, tok: d.tok || '', open: true, name: d.name || 'TV Display', joinedAt: Date.now() }); }
+            var inProg = isMatchInProgress();
+            // If a TV connects while waiting for game end, keep it waiting; otherwise attach immediately
+            var willAttach = state.tvState === 'attached' || !inProg || state.manualAttach;
+            if (willAttach && state.tvState !== 'attached') {
+              state.tvState = 'attached';
+              state.tvAttachedWhy = (sim && sim.over >= 0) ? 'game_over' : (state.manualAttach ? 'manual' : 'no_match');
+            } else if (!willAttach) {
+              state.tvState = 'waiting_game_end';
+            }
+            try {
+              conn.send({
+                t: 'tv_display_ack',
+                room: h.code,
+                matchActive: inProg,
+                attached: state.tvState === 'attached',
+                why: state.tvAttachedWhy || (inProg ? 'waiting_game_end' : 'no_match'),
+                names: [names[0], names[1]],
+                players: HP ? HP.length : 1
+              });
+            } catch (e) {}
+            if (state.tvState === 'attached' && st) {
+              try {
+                conn.send({ t: 'tv_mirror', s: Object.assign({}, st, { names: [names[0], names[1]] }), hostCode: h.code, players: HP ? HP.length : 1, why: state.tvAttachedWhy });
+                state.sentMirrorFrames++;
+              } catch (e) {}
+            } else if (state.tvState === 'waiting_game_end') {
+              try {
+                conn.send({
+                  t: 'tv_display_wait',
+                  room: h.code,
+                  sc: st ? st.sc : [0, 0],
+                  tm: st ? st.tm : 0,
+                  per: st ? st.per : 1,
+                  pon: st ? st.pon : 0,
+                  names: [names[0], names[1]],
+                  players: HP ? HP.length : 1,
+                  msg: 'Match in progress on phone — waiting for final whistle'
+                });
+              } catch (e) {}
+            }
+            updatePill();
+            return;
+          }
+          if (d.t === 'tv_display_ping') {
+            try { conn.send({ t: 'tv_display_pong', ts: d.ts || Date.now(), room: h.code, attached: state.tvState === 'attached', matchActive: isMatchInProgress() }); } catch (e) {}
+            return;
+          }
+          if (d.t === 'tv_display_ready') {
+            evaluateTVState();
+            return;
+          }
+        }
+        if (origMsg) return origMsg(conn, d);
+      };
+
+      h.net.o.onClose = function (conn) {
+        var wasTv = false;
+        state.tvDisplays = state.tvDisplays.filter(function (x) {
+          if (x.conn === conn) { wasTv = true; return false; }
+          return true;
+        });
+        if (wasTv) {
+          evaluateTVState();
+          return;
+        }
+        if (origClose) return origClose(conn);
+      };
+
+      // Also retry sending adopt periodically if Door came online before host.code was online
+      setInterval(function () {
+        if (pairCode && !state.doorAdoptSent && state.doorStatus === 'online') sendAdoptIfReady();
+        updatePill();
+      }, 1500);
+
+      startDoorWatcher();
+      updatePill();
+    }
+
+    function tick(dt) {
+      if (!host) return;
+      var tvN = tvOpenCount();
+      if (!tvN) return;
+
+      // Transition automatically when game ends (or if not in progress)
+      if (state.tvState !== 'attached') {
+        evaluateTVState();
+      }
+
+      if (state.tvState === 'waiting_game_end') {
+        state.lastWaitSend += dt;
+        if (state.lastWaitSend >= 0.75) {
+          state.lastWaitSend = 0;
+          sendAllTV({
+            t: 'tv_display_wait',
+            room: host.code,
+            sc: st ? st.sc : [0, 0],
+            tm: st ? st.tm : 0,
+            per: st ? st.per : 1,
+            pon: st ? st.pon : 0,
+            names: [names[0], names[1]],
+            players: HP ? HP.length : 1,
+            msg: 'Match in progress on phone — waiting for final whistle'
+          });
+        }
+      } else if (state.tvState === 'attached' && st) {
+        state.lastMirrorSend += dt;
+        if (state.lastMirrorSend >= 1 / 20) {
+          state.lastMirrorSend = 0;
+          var snapCopy = Object.assign({}, st, { names: [names[0], names[1]] });
+          var sent = sendAllTV({ t: 'tv_mirror', s: snapCopy, hostCode: host.code, players: HP ? HP.length : 1, why: state.tvAttachedWhy, matchOver: st.ov >= 0 });
+          if (sent > 0) state.sentMirrorFrames++;
+        }
+      }
+    }
+
+    window.BHFALLBACK = {
+      get role() { return state.role; },
+      get hostCode() { return host ? host.code : ''; },
+      get pairCode() { return state.pairCode; },
+      get doorStatus() { return state.doorStatus; },
+      get doorAdoptSent() { return state.doorAdoptSent; },
+      get doorAdoptAck() { return state.doorAdoptAck; },
+      get tvCount() { return tvOpenCount(); },
+      get tvState() { return state.tvState; },
+      get tvAttachedWhy() { return state.tvAttachedWhy; },
+      get matchActive() { return isMatchInProgress(); },
+      get matchOver() { return !!(sim && sim.over >= 0); },
+      get sentMirrorFrames() { return state.sentMirrorFrames; },
+      get playerCount() { return HP ? HP.length : 1; },
+      showTVNow: function () { state.manualAttach = true; attachTV('manual'); return state.tvState; },
+      // Expose start helper for clear automated verification without bypassing game flow
+      get lobby() { return LOB; }
+    };
+
+    return { hookHost: hookHost, tick: tick, updatePill: updatePill, evaluateTVState: evaluateTVState };
+  })();
   var mirror = false, mirT = 0;
   // v0.9.8: puck-pointer arrows: small, semi-transparent chevrons on the left/right/top edges of the phone rink. They drift a little along their edge,
   // each rotates to point exactly at the puck, and tint to the team holding it (white when loose). Uses st.p + st.c (already in every update). Inside #rot, so they follow the v0.9.4 orientation lock.
@@ -117,7 +425,7 @@
       post: function (nm) { return Acct.submit('bubble', { buildUrl: 'build_v09168.json', name: nm, score: sc[w] - sc[1 - w], label: sc[w] + '\u2013' + sc[1 - w] })
         .then(function (e) { c.send({ t: 'acctok', ok: !e.local, e: { id: e.id, name: e.name, t: e.t } }); return e; }); } }); }; if (window.ZTP992 && ZTP992.showEnd) ZTP992.showEnd(st || { ov: w, sc: sc, zs: st && st.zs }, _bhGo); else _bhGo(); }
   var LOB = null, HP = [], myHand = null, myAllow = null, assign = function () {}, LP = Lobby.pad({ c: { send: function (m) { c.send(m); } }, title: 'Bubble Hockey', ignore: function () { return !!sim; } });
-  var INV = Invite.mount({ title: 'Bubble Hockey', corner: 'tr', offX: '8px', offY: 'calc(env(safe-area-inset-top) + 56px)', code: function () { return c && c.room ? c.room : (host && host.status === 'online' ? host.code : ''); }, url: function (c) { return location.href.replace(/[^/]*([?#].*)?$/, '') + 'pad.html?table=' + c + '&g=hockey'; }, noCode: function () { location.href = 'pad.html?host=1&inv=1'; } });
+  var INV = Invite.mount({ title: 'Bubble Hockey', corner: 'tr', offX: '8px', offY: 'calc(env(safe-area-inset-top) + 56px)', code: function () { return c && c.room ? c.room : (host && host.status === 'online' ? host.code : ''); }, url: function (c) { return location.href.replace(/[^/]*([?#].*)?$/, '') + 'pad.html?room=' + c + (Kit.LOCAL ? '&local=1' : '') + '&g=hockey'; }, noCode: function () { location.href = 'pad.html?host=1&menu=0&inv=1' + (Kit.LOCAL ? '&local=1' : ''); } });
   var lastQ = -1; c = Kit.pad({ fast: true, onMsg: function (m) { if (m && m.t === 'b5lob') { if (window.Bubble && Bubble.MENU141 && Bubble.MENU141.updateLobby) { var tr = (c.cl && c.cl.transport) || 'firebase-relay'; var rtt = (c.cl && c.cl.rttMs != null) ? (' · ' + c.cl.rttMs + 'ms') : ''; Bubble.MENU141.updateLobby(m.players || [], { badge: 'TV ' + (m.code || c.room || '') + ' (' + tr + rtt + ')', ok: true }); } if (m.started && window.Bubble && Bubble.MENU141 && Bubble.MENU141.remoteStart) Bubble.MENU141.remoteStart(false); return; } if (m && m.t === 'b5start') { try { window.dispatchEvent(new Event('bh168start')); } catch (eS) {} if (window.Bubble && Bubble.MENU141 && Bubble.MENU141.remoteStart) Bubble.MENU141.remoteStart(true); return; } /* v0.9.168 */ if (LP.msg(m)) return; if (m.t === 'bhfinal') { padFinal(m); return; } if (sim) return; if (m.t === 'team') { if (m.col) setCol(m.col); team = m.team; V.team = team; V.allow = m.allow || null; hand = m.hand == null ? team : m.hand; if (m.role) $('tip').textContent = 'you play ' + m.role + ' \u00b7 flick to pass \u00b7 tap to shoot \u00b7 pass to centre = auto one-timer'; } else if (m.t === 's') { st = m; if (m.names) names = m.names; } else if (m.t === 'd') { if (!m.k && (!st || m.q <= lastQ && lastQ - m.q < 5000)) return; if (m.q <= lastQ && lastQ - m.q < 5000 && !m.k) return; lastQ = m.q; var ns = m.k ? {} : Object.assign({}, st); ns.ev = ''; for (var kk in m) if (kk !== 't' && kk !== 'q' && kk !== 'k') ns[kk] = m[kk]; st = ns; if (m.names) names = m.names; } }, onStatus: function (s, d) { $('st').textContent = s === 'online' ? '' : s; if (s === 'online' && c.room) { var M = window.Bubble && Bubble.MENU141; var nm = (M && M.myName) ? M.myName() : (c.name || 'Player'); var fnd = (M && M.myFounder) ? M.myFounder() : ''; var tm = (M && M.sel != null) ? M.sel : 0; c.send({ t: 'b5team', team: tm, name: nm, founder: fnd, cid: (c.cl && c.cl.cid) || '' }); if (M && M.updateLobby) M.updateLobby(M.players || [], { badge: 'Connected (' + (d || (c.cl && c.cl.transport) || 'relay') + ')', ok: true }); } } });
   if (window.Acct) Acct.phoneChip({ top: 52, onName: function (n) { if (c && c.setName) c.setName(n); } });   // v0.9.45 name/initials/sign-in live on the phone
   var jc = Kit.joinCard('BUBBLE HOCKEY', c, (c.room ? '<label style="display:flex;gap:10px;align-items:center;justify-content:center;margin:10px 0 0;font-size:16px"><input type="checkbox" id="mir" checked style="width:22px;height:22px"> Also show on screen</label>' : '') + '<button class="btn" id="vsai">\uD83E\uDD16 Play the computer</button><button class="btn" id="aivai">\uD83E\uDD16\uD83E\uDD16 Watch AI vs AI (beta)</button><button class="btn" id="gprac">\uD83E\uDD45 Goalie Practice</button><button class="btn" id="host2">\uD83D\uDCF1\uD83D\uDCF1 Host a match for 2 phones</button><p style="font-size:13px">First to 5 or 3 minutes. Your goal is at the bottom.</p>');
@@ -140,7 +448,7 @@
   var last = 0, sendT = 0;
   (function loop(t) { var dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
     try {   /* v0.9.159 fight-lockup guard: a frame error is logged, never stops the loop */
-    if (window.BHZ) BHZ(sim, st, c, host); if (sim && R3 && R3.pl && window.BHI && !BHI.done() && !BHI.on() && !(LOB && !LOB.started) && !/[?&]intro=0/.test(location.search)) BHI.start(R3, window.ZTP ? ZTP.mode() : 'family'); if (sim) { if (!(window.BHI && BHI.hold()) && !(LOB && !LOB.started)) sim.step(dt); if (window.BHMUSIC) BHMUSIC.tick(sim, !!(R3 && R3.replaying()), false, false); st = sim.snap(); st.gc = st.u.map(function () { return null; }); if (sim.grab[0] >= 0) st.gc[sim.grab[0]] = myCol; if (sim.grab[1] >= 0) st.gc[sim.grab[1]] = '#00e5ff'; if (window.BH_HAPTIC) BH_HAPTIC.tick(st); else if (st.ev.indexOf('goal') === 0 && typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(120); if (mirror) { mirT += dt; if (mirT > 1 / 20) { mirT = 0; st.names = [names[0], names[1]]; c.send({ t: 'mirror', s: st }); } } if (host && host.players.length) { sendT += dt; if (sendT > 1 / 30) { sendT = 0; st.names = [names[0], names[1]]; host.players.forEach(function (pp) { if (pp.on !== false) host.send(pp, st); }); } } }
+    if (window.BHZ) BHZ(sim, st, c, host); if (sim && R3 && R3.pl && window.BHI && !BHI.done() && !BHI.on() && !(LOB && !LOB.started) && !/[?&]intro=0/.test(location.search)) BHI.start(R3, window.ZTP ? ZTP.mode() : 'family'); if (sim) { if (!(window.BHI && BHI.hold()) && !(LOB && !LOB.started)) sim.step(dt); if (window.BHMUSIC) BHMUSIC.tick(sim, !!(R3 && R3.replaying()), false, false); st = sim.snap(); st.gc = st.u.map(function () { return null; }); if (sim.grab[0] >= 0) st.gc[sim.grab[0]] = myCol; if (sim.grab[1] >= 0) st.gc[sim.grab[1]] = '#00e5ff'; if (window.BH_HAPTIC) BH_HAPTIC.tick(st); else if (st.ev.indexOf('goal') === 0 && typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(120); if (mirror) { mirT += dt; if (mirT > 1 / 20) { mirT = 0; st.names = [names[0], names[1]]; c.send({ t: 'mirror', s: st }); } } if (host && host.players.length) { sendT += dt; if (sendT > 1 / 30) { sendT = 0; st.names = [names[0], names[1]]; host.players.forEach(function (pp) { if (pp.on !== false) host.send(pp, st); }); } } if (host) FB.tick(dt); }
         if (st) { if (!R3 && !window.BH_GLFAIL) { try { R3 = new Bubble3D(cv, V, { phone: true }); } catch (e) { window.BH_GLFAIL = 1; console.error('[pad] 3D failed', e); var ge = document.createElement('div'); ge.style.cssText = 'position:fixed;left:6vw;right:6vw;top:30vh;z-index:50;background:#2a0f1c;border:2px solid #ff6b8a;border-radius:14px;padding:16px;color:#fff;font:16px system-ui,sans-serif;text-align:center'; ge.innerHTML = '<b>This phone\'s browser couldn\'t start 3D graphics (WebGL).</b><br><br>Close some tabs and reload, or fully restart the browser. If it keeps happening, check that hardware acceleration / WebGL isn\'t turned off in the browser settings.<br><br><small style="opacity:.6">' + String(e && e.message || e).replace(/</g, '') + '</small>'; document.body.appendChild(ge); } } if (R3) R3.render(st, dt, { held: st.g ? st.g[sim ? (myHand == null ? team : myHand) : hand] : -1 }); puckArrows(st);
       var o = 1 - team, C = BubbleCOL; $('score').innerHTML = '<span style="color:' + C[team] + '">' + names[team === 0 ? 0 : 1].replace(/</g, '') + ' ' + st.sc[team] + '</span><span class="t">' + (st.pon ? (st.per > 3 ? 'OT ' : 'P' + st.per + ' ') : '') + (st.pon && st.per > 3 ? '' : Math.floor(st.tm / 60) + ':' + ('0' + st.tm % 60).slice(-2)) + '</span><span style="color:' + C[o] + '">' + st.sc[o] + ' ' + names[o].replace(/</g, '') + '</span>';
       var gs = $('gstrip'), Bq = Bubble, gl = team ? Bq.GY + .015 : Bq.L - Bq.GY - .015, ge = team ? -.04 : Bq.L + .04, g1 = V.w2s(.5 - 2 * Bq.GW, gl), g2 = V.w2s(.5 + 2 * Bq.GW, ge); if (V.allow && V.allow.indexOf(team * 6) < 0) gs.style.display = 'none'; else { gs.style.display = 'block'; gs.style.left = Math.min(g1[0], g2[0]) + 'px'; gs.style.width = Math.abs(g2[0] - g1[0]) + 'px'; gs.style.top = Math.min(g1[1], g2[1]) + 'px'; gs.style.height = Math.abs(g2[1] - g1[1]) + 'px'; }

@@ -1,4 +1,4 @@
-/* ZERO TO PHI CAFE - phone <-> TV networking over WebRTC (PeerJS + the free PeerJS cloud broker).
+/* ZERO TO PHI CAFE - phone <-> TV networking over WebRTC (PeerJS + the free PeerJS cloud broker); awaits ZTPNet.getIceServers() before creating Peer instances so TURN is ready from the first handshake.
    No server of our own: the TV registers peer id <prefix><ROOM>, phones connect to it.
    The TV is the authority; phones send intents and get their private state back. */
 (function (root) {
@@ -6,9 +6,30 @@
   var C = root.LR_CONFIG;
   var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
   function makeCode() { var s = ''; for (var i = 0; i < 4; i++) s += ALPHA[Math.floor(Math.random() * ALPHA.length)]; return s; }
-  function peerOpts() {
+  function fallbackIce() {
+    return (C && Array.isArray(C.iceServers) && C.iceServers.length)
+      ? C.iceServers
+      : [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }];
+  }
+  function withIce(cb) {
+    var zn = root.ZTPNet;
+    if (zn && typeof zn.getIceServers === 'function') {
+      try {
+        zn.getIceServers().then(function (list) {
+          cb((Array.isArray(list) && list.length) ? list : fallbackIce());
+        }, function () {
+          cb(zn.iceServersSync ? zn.iceServersSync() : fallbackIce());
+        });
+        return;
+      } catch (e) {}
+    }
+    cb(fallbackIce());
+  }
+  function peerOpts(ice) {
     var dbg = typeof location !== 'undefined' && /[?&]debug=(\d)/.exec(location.search);
-    return { debug: dbg ? +dbg[1] : 1, config: { iceServers: C.iceServers } };
+    var cfg = { iceServers: ice || fallbackIce() };
+    if (root.ZTPNet && root.ZTPNet.icePolicy && root.ZTPNet.icePolicy() === 'relay') cfg.iceTransportPolicy = 'relay';
+    return { debug: dbg ? +dbg[1] : 1, config: cfg };
   }
 
   // ---------------------------------------------------------------- TV / host
@@ -20,8 +41,11 @@
   Host.prototype.setStatus = function (s, detail) { this.status = s; this.detail = detail || ''; if (this.o.onStatus) this.o.onStatus(s, this.code, detail); };
   Host.prototype.open = function () {
     var self = this;
+    var gen = this._openGen = (this._openGen || 0) + 1;
     if (this.peer) try { this.peer.destroy(); } catch (e) {}
-    var peer = this.peer = new root.Peer((this.o.prefix || C.peerPrefix) + this.code, peerOpts());
+    withIce(function (ice) {
+    if (self.destroyed || gen !== self._openGen) return;
+    var peer = self.peer = new root.Peer((self.o.prefix || C.peerPrefix) + self.code, peerOpts(ice));
     peer.on('open', function () { self.tries = 0; self.setStatus('online'); });
     peer.on('connection', function (conn) {
       conn.on('open', function () { self.conns[conn.connectionId] = conn; if (self.o.onJoin) try { self.o.onJoin(conn); } catch (e) {} });
@@ -43,6 +67,7 @@
       if (e.type === 'network' || e.type === 'server-error' || e.type === 'socket-error' || e.type === 'socket-closed') {
         setTimeout(function () { if (peer === self.peer) { if (peer.destroyed) self.open(); else if (peer.disconnected) try { peer.reconnect(); } catch (x) { self.open(); } } }, Math.min(15000, 2000 * self.tries));
       }
+    });
     });
   };
   Host.prototype.send = function (conn, msg) { try { if (conn && conn.open) conn.send(msg); } catch (e) {} };
@@ -71,15 +96,20 @@
     if (this.destroyed) return;
     if (typeof root.Peer !== 'function') { this.setStatus('offline', 'PeerJS did not load'); return; }
     this.setStatus('connecting');
+    var gen = this._startGen = (this._startGen || 0) + 1;
     if (!this.peer || this.peer.destroyed) {
-      this.peer = new root.Peer(peerOpts());
-      var peer = this.peer;
+      withIce(function (ice) {
+      if (self.destroyed || gen !== self._startGen) return;
+      if (self.peer && !self.peer.destroyed) { if (self.peer.open) self.dial(); return; }
+      self.peer = new root.Peer(peerOpts(ice));
+      var peer = self.peer;
       peer.on('open', function () { if (peer === self.peer) self.dial(); });
       peer.on('disconnected', function () { if (peer === self.peer && !peer.destroyed) setTimeout(function () { try { peer.reconnect(); } catch (e) {} }, 1000); });
       peer.on('error', function (e) {
         if (peer !== self.peer) return;
         if (e.type === 'peer-unavailable') { self.setStatus('noroom'); self.retry(3000); return; }
         self.setStatus('reconnecting', e.type); self.retry(2500);
+      });
       });
     } else if (this.peer.open) this.dial();
     else if (this.peer.disconnected) try { this.peer.reconnect(); } catch (e) { this.peer.destroy(); this.peer = null; this.retry(500); }

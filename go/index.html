@@ -68,6 +68,13 @@ input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px soli
   <span id="pairstat">Connecting to the TV…</span>
   <span style="display:inline-block;margin-left:8px"><button class="link" type="button" id="pairremote">TV remote</button> · <button class="link" type="button" id="pairdisc">Disconnect</button></span>
  </div>
+ <div class="card" id="pairwait" hidden role="status" aria-live="polite" style="margin:0 0 16px;border-color:var(--gold)">
+  <p id="pairwaitmsg" style="margin:0;color:var(--gold2)"></p>
+  <div class="feat-act" id="pairwaitacts" hidden style="margin-top:12px">
+   <button class="fplay" type="button" id="pairwaitphone" style="border:0;cursor:pointer;font-family:system-ui,-apple-system,sans-serif">Open on this phone</button>
+   <button class="fsub" type="button" id="pairwaitkeep" style="cursor:pointer;font-family:system-ui,-apple-system,sans-serif">Keep waiting for the TV</button>
+  </div>
+ </div>
  <p class="feat-kicker">Featured &middot; Play Now &middot; In development</p>
  <div class="feat-grid" id="feat-hub">
   <article class="feat-card">
@@ -211,6 +218,7 @@ input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px soli
  <div id="p1msg" style="color:#e9dcc0;font:13px Georgia,serif;text-align:center;padding:2px 8px" hidden></div>
  <iframe id="p1f" style="flex:1;border:0;width:100%;background:#000" allow="accelerometer; gyroscope; vibrate"></iframe></div>
 <script src="../cafe/js/cafe.js"></script>
+<script src="../games/bubble-hockey/v0.9.168/js/ztp_net_v01.js?b=914113"></script>
 <script src="../cafe/js/vendor/peerjs.min.js"></script>
 <script>if(typeof Peer!=='function')document.write('<script src="../cafe/js/vendor/peerjs.legacy.min.js"><\/script>')</script>
 <script src="../cafe/js/net.js"></script>
@@ -219,6 +227,23 @@ input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px soli
 var $=function(i){return document.getElementById(i)},qs=new URLSearchParams(location.search),PK='ztp-profile';
 // A TV-logo QR scan (?pair=, not a cafe screen, not a mid-game rejoin) lands on the featured hub and stays paired.
 var pairHub=!!qs.get('pair')&&!qs.get('biz')&&qs.get('rejoin')!=='1',pairOnline=false,pendingLaunch=null,remoteChosen=false;
+// pairwait preview: a tap while the TV link is not up is shown on the hub, and after a wait the phone is offered instead.
+var pendingHref=null,waitTimer=null,waitOffer=false,WAIT_OFFER_MS=Math.max(200,parseInt(qs.get('waitms')||'8000',10)||8000);
+var GNAMES={'bubble-hockey':'Bubble Hockey','red-deer-rich':'Red Deer Rich','orbit-brawl':'Orbit Brawl'};
+function gname(id){return GNAMES[id]||'Your game'}
+function showWait(id,offer){var box=$('pairwait');if(!box)return;waitOffer=!!offer;box.hidden=false;
+ if(offer){
+  if(id==='bubble-hockey'){
+   $('pairwaitmsg').textContent='The TV still hasn\u2019t connected. You can host Bubble Hockey on this phone right now so other phones can join. If the TV connects later, it joins as a screen only (after any game in progress finishes).';
+   $('pairwaitphone').textContent='Host Bubble Hockey on this phone';
+  }else{
+   $('pairwaitmsg').textContent='The TV still hasn\u2019t connected. '+gname(id)+' will start on the TV if it connects, or you can open it on this phone.';
+   $('pairwaitphone').textContent='Open '+gname(id)+' on this phone';
+  }
+  $('pairwaitacts').hidden=false}
+ else{$('pairwaitmsg').textContent='Still connecting to the TV. '+gname(id)+' will start on the TV as soon as it connects.';$('pairwaitacts').hidden=true}
+ try{box.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
+function hideWait(){clearTimeout(waitTimer);waitTimer=null;waitOffer=false;if($('pairwait'))$('pairwait').hidden=true}
 var LIB=[
  ['games/bubble-hockey/v0.9.168/index.html','Bubble Hockey','Featured · v0.9.168 · In development'],
  ['games/red-deer-rich/v0.14/index.html','Red Deer Rich','Featured · v0.14 (TV v0.7.18) · In development'],
@@ -361,7 +386,7 @@ function moveOffer(){var ph=null;try{ph=JSON.parse(localStorage.getItem('rdr_pho
  b.innerHTML='<b>&#128250; Move your game to this TV?</b><p class="muted">This phone is hosting Red Deer Rich (room '+ph.room+'). Everyone keeps their seat, cash and deeds. The players vote first.</p><p><a class="btn" id="rmoveGo" href="#">Move it to this TV</a></p>';b.hidden=false;
  $('rmoveGo').onclick=function(e){e.preventDefault();rsend({t:'adopt',url:path,from:ph.room,by:localStorage.getItem('rdr_client')||''});b.innerHTML='<b>Asking your game\u2026</b><p class="muted"><b>Switch back to your game tab</b> to vote. When it passes, the game moves to the TV and every phone follows.</p>'}}
 var code='';function startRemote(c){code=c;show(pairHub?'hub':'remote');if(pairHub&&$('pairbar'))$('pairbar').hidden=false;var o={prefix:'ztp-door-v1-',code:c,
-  onStatus:function(s){pairOnline=s==='online';$('rstat').textContent=s==='online'?'Connected · you are the remote':s==='noroom'?'Screen not found yet, retrying…':'Connecting to the screen…';if($('pairstat'))$('pairstat').textContent=s==='online'?'Connected to the TV · Play Now starts the game on the TV':s==='noroom'?'Screen not found yet, retrying…':'Connecting to the TV…';if(s==='online'){rsend({t:'hi',id:me});moveOffer();if(qs.get('launch')&&!launched){launched=1;rsend({t:'launch',game:qs.get('launch')})}else if(pendingLaunch){var pg=pendingLaunch;pendingLaunch=null;launchOnTV(pg)}}},
+  onStatus:function(s){pairOnline=s==='online';$('rstat').textContent=s==='online'?'Connected · you are the remote':s==='noroom'?'Screen not found yet, retrying…':'Connecting to the screen…';if($('pairstat'))$('pairstat').textContent=s==='online'?'Connected to the TV · Play Now starts the game on the TV':s==='noroom'?'Screen not found yet, retrying…':'Connecting to the TV…';if(s==='online')hideWait();if(s==='online'){rsend({t:'hi',id:me});moveOffer();if(qs.get('launch')&&!launched){launched=1;rsend({t:'launch',game:qs.get('launch')})}else if(pendingLaunch){var pg=pendingLaunch;pendingLaunch=null;launchOnTV(pg)}}},
   onMessage:function(d){if(!d)return;if(d.t==='hello')$('rtitle').textContent=d.screen;
    var playing=d.t==='playing';if(playing||d.t==='menu'||d.t==='idle'){$('rplay').hidden=!playing;$('rpad').hidden=!!(playing&&d.owner&&d.owner!==me)}
    if(d.t==='menu'){$('rtitle').textContent=d.title;$('rstat').textContent='Connected · you are the remote';$('rlist').innerHTML=d.items.map(function(l,i){return '<a href="#" data-i="'+i+'"'+(i===d.sel?' class="sel"':'')+'><span style="color:inherit;font-size:inherit">'+l.replace(/\s+·\s+(TV|phone)$/,'')+(d.meta&&d.meta[i]&&d.meta[i].d?'<span class="gdesc">'+d.meta[i].d+'</span>':'')+(d.meta&&d.meta[i]?gbadge(d.meta[i].k):'')+'</span><span>'+(i===d.sel?'&#9664;':'')+'</span></a>'}).join('')}
@@ -395,14 +420,22 @@ addEventListener('pagehide',function(){if(R)try{R.destroy()}catch(e){}});
 // Paired featured hub: Play Now on a TV game starts it on the paired TV. Solo phone, details, and phone-only games stay on the phone.
 var TVG={'bubble-hockey':1,'red-deer-rich':1,'orbit-brawl':1,'zombie-tiles':1,'space':1,'mech':1,'laser-range':1,'walker':1,'swish-flick':1,'splash-clown':1,'stack-attack':1,'balloon-buddy':1,'hop-top':1,'marble-rush':1,'stunt-smash':1,'glide-puck':1,'foosball':1};
 function tvGameId(href){if(!href||/solo\.html/.test(href))return '';var m=/(?:^|\/)games\/([a-z0-9-]+)\//.exec(href);if(!m)return '';return TVG[m[1]]?m[1]:''}
-function launchOnTV(id){if(!R)return false;if(pairOnline&&R.send({t:'launch',game:id})){dbg('Starting on the TV…');return true}pendingLaunch=id;dbg('Connecting to the TV…',1);return false}
+function launchOnTV(id){if(!R)return false;if(pairOnline&&R.send({t:'launch',game:id})){pendingLaunch=null;pendingHref=null;hideWait();dbg('Starting on the TV…');return true}
+ pendingLaunch=id;showWait(id,false);
+ // The connection keeps retrying on its own; only nudge it if it has stopped retrying, so a handshake that is about to land is not cut off.
+ try{if(R.reconnect&&(R.status==='offline'||R.status==='closed'||R.status==='idle'))R.reconnect()}catch(e){}
+ clearTimeout(waitTimer);waitTimer=setTimeout(function(){if(pendingLaunch&&!pairOnline&&R)showWait(pendingLaunch,true)},WAIT_OFFER_MS);
+ dbg('Connecting to the TV…',1);return false}
+function bhHostUrl(){var p=new URLSearchParams();p.set('host','1');p.set('menu','0');if(code)p.set('pair',code);if(qs.get('local')==='1')p.set('local','1');return '../games/bubble-hockey/v0.9.168/pad.html?'+p.toString()}
+if($('pairwaitphone'))$('pairwaitphone').onclick=function(){var id=pendingLaunch,href=pendingHref;pendingLaunch=null;pendingHref=null;hideWait();if(id==='bubble-hockey'){location.href=bhHostUrl();return}if(href)location.href=href};
+if($('pairwaitkeep'))$('pairwaitkeep').onclick=function(){if(pendingLaunch)showWait(pendingLaunch,false);clearTimeout(waitTimer);waitTimer=setTimeout(function(){if(pendingLaunch&&!pairOnline&&R)showWait(pendingLaunch,true)},WAIT_OFFER_MS)};
 document.addEventListener('click',function(e){if(!pairHub||!R)return;var a=e.target.closest('a[href]');if(!a)return;var href=a.getAttribute('href')||'';if(/solo\.html/.test(href))return;
  if(!a.classList.contains('fplay')&&!a.classList.contains('ft')&&!a.closest('#lib'))return;
- var id=tvGameId(href);if(!id)return;e.preventDefault();launchOnTV(id)},true);
+ var id=tvGameId(href);if(!id)return;e.preventDefault();pendingHref=a.href;launchOnTV(id)},true);
 if($('pairremote'))$('pairremote').onclick=function(){remoteChosen=true;show('remote')};
 if($('pairdisc'))$('pairdisc').onclick=function(){$('rleave').click()};
 if($('rhub')){$('rhub').onclick=function(){remoteChosen=false;show('hub')};if(pairHub){$('rhub').hidden=false;if($('rhubplain'))$('rhubplain').hidden=true}}
-$('rleave').onclick=function(){if(R)R.destroy();R=null;pairOnline=false;pendingLaunch=null;if($('pairbar'))$('pairbar').hidden=true;history.replaceState(null,'',location.pathname);show('hub')};
+$('rleave').onclick=function(){if(R)R.destroy();R=null;pairOnline=false;pendingLaunch=null;pendingHref=null;hideWait();if($('pairbar'))$('pairbar').hidden=true;history.replaceState(null,'',location.pathname);show('hub')};
 var h=location.hash.slice(1);if(qs.get('pair'))startRemote(qs.get('pair').toUpperCase());else show(['login','create','biz','hub','me','games'].indexOf(h)>=0?h:(prof()&&!qs.get('biz')?'me':'hub'));
 })();
 </script>

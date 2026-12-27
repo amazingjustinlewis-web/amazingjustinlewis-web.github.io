@@ -1,20 +1,30 @@
 <!DOCTYPE html><html lang="en"><head><script>/* v0.9.141 b7 on-screen load error (only if the game failed to start; never over a running game) */(function(){window.__BH_ERRS=window.__BH_ERRS||[];function running(){return !!(window.__BH_RUNNING||(window.Bubble&&(window.BHT||window.BHP||window.PRAC)));}function hide(){var d=document.getElementById('bhErr');if(d)d.remove();}function show(m){window.__BH_ERRS.push(String(m));if(running()){try{console.warn('[bhErr suppressed while running]',m);}catch(x){}hide();return;}var d=document.getElementById('bhErr');if(!d){d=document.createElement('div');d.id='bhErr';d.style.cssText='position:fixed;left:5%;right:5%;top:30%;z-index:99999;background:#3a0d0d;color:#fff;border:2px solid #ff7a7a;border-radius:12px;padding:16px;font:16px sans-serif;text-align:center';(document.body||document.documentElement).appendChild(d);}d.innerHTML='Bubble Hockey could not start.<br><small>'+String(m).replace(/</g,'&lt;')+'</small><br><small>Try reloading. If it keeps happening, send this via Feedback.</small><br><button type="button" onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 14px;border-radius:8px;border:1px solid #fff6;background:#0006;color:#fff;cursor:pointer">Dismiss</button>';}window.addEventListener('error',function(e){if(e.target&&e.target.src&&e.target.tagName==='SCRIPT'){show('Script failed to load: '+e.target.src.split('/').pop());return;}if(e.message)show(e.message+(e.lineno?' (line '+e.lineno+')':''));},true);window.addEventListener('load',function(){if(running())hide();setTimeout(function(){if(running()){hide();return;}try{var c=document.createElement('canvas');if(!(c.getContext('webgl')||c.getContext('experimental-webgl')))show('WebGL is not available on this browser/graphics driver.');}catch(x){}},500);});var iv=setInterval(function(){if(running()){hide();clearInterval(iv);}},300);})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>Bubble Hockey v0.9.168</title><link rel="stylesheet" href="../../minikit/kit.css">
 <style>body{background:#0c1226}#sc,#sc2{position:fixed;left:0;right:0;text-align:center;z-index:4;font-size:4.2vh;font-weight:700}#sc{top:1.6vh}#sc2{bottom:2.5vh;font-size:2.6vh;font-weight:400;opacity:.8}#sc .t{margin:0 4vw;opacity:.75}#join{position:fixed;right:1.5vw;top:1.5vh}#join{width:140px}</style></head><body>
-<canvas id="cv" class="full"></canvas><div id="sc"></div><div id="sc2"></div><div id="join"></div><a id="gprac" href="practice.html" style="position:fixed;left:1.5vw;top:calc(1.5vh + 38px);z-index:7;font:700 2.2vh sans-serif;padding:1vh 1.4vw;border-radius:1.6vh;border:2px solid #7dffb0;background:rgba(8,20,16,.8);color:#7dffb0;text-decoration:none">🥅 Goalie Practice</a><div class="big" id="big"></div><button id="watchBtn" style="position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);z-index:6;font:700 2.6vh sans-serif;padding:1.2vh 2.6vw;border-radius:2vh;border:2px solid #ffd27a;background:rgba(20,14,8,.75);color:#ffd27a;cursor:pointer">&#9654; Watch AI vs AI</button>
+<canvas id="cv" class="full"></canvas><div id="sc"></div><div id="sc2"></div>
+<div id="tvbadge" style="display:none;position:fixed;left:14px;top:14px;z-index:995;padding:6px 12px;border-radius:999px;background:rgba(10,14,26,.88);border:1px solid rgba(226,184,74,.65);color:#f3dc95;font:700 12px/1 system-ui,-apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;pointer-events:none"></div>
+<div id="tvwait" style="display:none;position:fixed;inset:0;z-index:990;background:radial-gradient(circle at 50% 38%,#1a160b,#06070c 72%);align-items:center;justify-content:center;padding:24px;text-align:center;font-family:Georgia,serif;color:#e9dcc0">
+  <div style="max-width:560px;border:1px solid rgba(226,184,74,.45);border-radius:22px;padding:34px 32px;background:rgba(10,9,6,.9);box-shadow:0 24px 70px rgba(0,0,0,.65)">
+    <div style="font:700 12px/1 system-ui,-apple-system,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e2b84a;margin-bottom:12px">Display Only · Phone Hosts Match</div>
+    <h1 id="tvwaitTitle" style="margin:0 0 12px;font-weight:400;font-size:clamp(24px,3.6vw,38px);letter-spacing:.06em;color:#f3dc95">Connecting to Phone Match…</h1>
+    <p id="tvwaitMsg" style="margin:0 0 18px;font:16px/1.5 system-ui,-apple-system,sans-serif;color:#c9b991">The phone keeps running the game. This TV will show the rink without taking over.</p>
+    <div id="tvwaitScore" style="display:none;padding:12px 16px;border-radius:14px;border:1px solid rgba(226,184,74,.35);background:#120f08;font:700 20px/1.2 system-ui,-apple-system,sans-serif;color:#fff3cc;margin-bottom:10px"></div>
+    <div id="tvwaitSub" style="font:13px/1.4 system-ui,-apple-system,sans-serif;color:#8f7a4a"></div>
+  </div>
+</div><div id="join"></div><a id="gprac" href="practice.html" style="position:fixed;left:1.5vw;top:calc(1.5vh + 38px);z-index:7;font:700 2.2vh sans-serif;padding:1vh 1.4vw;border-radius:1.6vh;border:2px solid #7dffb0;background:rgba(8,20,16,.8);color:#7dffb0;text-decoration:none">🥅 Goalie Practice</a><div class="big" id="big"></div><button id="watchBtn" style="position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);z-index:6;font:700 2.6vh sans-serif;padding:1.2vh 2.6vw;border-radius:2vh;border:2px solid #ffd27a;background:rgba(20,14,8,.75);color:#ffd27a;cursor:pointer">&#9654; Watch AI vs AI</button>
 <script>if(/[?&]practice=1/.test(location.search))location.replace('practice.html'+location.search.replace(/[?&]practice=1/,'').replace(/^&/,'?'));</script>
-<script>try { if (new URLSearchParams(location.search).get('tv') !== '1' && (Math.min(screen.width, screen.height) < 600 || (navigator.maxTouchPoints > 0 && window.matchMedia && matchMedia('(pointer:coarse)').matches && Math.min(innerWidth, innerHeight) < 820))) location.replace('pad.html' + location.search); } catch (e) { }</script>
-<script>window.MINI = 'bubble';</script><script src="js/ztp_net_v01.js?b=914113"></script><script src="../../minikit/peerjs.min.js"></script><script src="../../minikit/qrcode.js"></script><script src="../../minikit/kit.js"></script><script src="../../minikit/invite_v01.js?b=972"></script><script src="../../minikit/lobby_v01.js?b=972"></script><script src="../../minikit/perf.js"></script><script src="../../minikit/net.js"></script>  <script src="v09168/config.js?v=9168"></script>
+<script>/* Fallback v05: default to screen/display (no auto-redirect to phone page even if TV browser reports touch). ?tv=1 still accepted. */ window.BHFALLBACK_PAGES = { screen: 'index.html', phone: 'pad.html', defaultScreen: true };</script>
+<script>window.MINI = 'bubble'; (function(){ var q = new URLSearchParams(location.search); if (q.get('adopt')) { var _ch = false; if (!q.get('menu')) { q.set('menu', '0'); _ch = true; } if (!q.get('tutcards')) { q.set('tutcards', '0'); _ch = true; } if (!q.get('intro')) { q.set('intro', '0'); _ch = true; } if (_ch) history.replaceState(null, '', location.pathname + '?' + q); } })();</script><script src="js/ztp_net_v01.js?b=914113"></script><script src="../../minikit/peerjs.min.js"></script><script src="../../minikit/qrcode.js"></script><script src="../../minikit/kit.js"></script><script src="../../minikit/invite_v01.js?b=972"></script><script src="../../minikit/lobby_v01.js?b=972"></script><script src="../../minikit/perf.js"></script><script src="../../minikit/net.js"></script>  <script src="v09168/config_fallback_v01.js?v=9168fb2"></script>
   <script src="v09150/net.js?v=9150"></script>
 <script src="../../../assets/js/ztp-end.js"></script><script src="tracks_v03.js?b=972"></script>  <script src="v09168/sim.js?v=9168"></script>
   <script src="v09168/ai.js?v=9168"></script>
 <script>window.BHMUSIC_CORE_ONLY = 1;</script><script src="v09168/music_engine_v02.js?v=9168"></script><script src="v09168/music_game_v01.js?v=9168"></script><script src="sfx_v01.js?b=973"></script><script defer src="feedback.js"></script><script src="three.min.js"></script><script src="GLTFLoader.js"></script>  <script src="v09168/goal_net.js?v=9168"></script>
   <script src="v09168/lighting.js?v=9168"></script>
-  <script src="v09168/view3d.js?v=9168"></script>
+  <script src="v09168/view3d_fallback_v02.js?v=9168fb2"></script>
   <script src="v09168/net_rig.js?v=9168"></script>
   <script src="v09168/board_led.js?v=9168"></script>
   <script src="v09168/board_ads.js?v=9168"></script>
-  <script src="v09168/ui.js?v=9168"></script>
+  <script src="v09168/ui_fallback_v02.js?v=9168fb2"></script>
   <script>/* v0.9.160: sim.js loads before view3d.js so re-hook BH_GK_UNSTICK on phone & screen too */try{if(window.BH_GK_UNSTICK&&BH_GK_UNSTICK.hook)BH_GK_UNSTICK.hook();}catch(e){}</script>
 <script src="js/ztp-sponsors_v01.js?b=983"></script><script src="../../minikit/ztp-mode_v01.js?b=959"></script><script>
 (function () {
@@ -26,7 +36,7 @@
     PAL = ['#ffb300', '#00e5ff', '#76ff03', '#ff4081', '#b388ff', '#ff6d00', '#1de9b6', '#ffee58', '#f06292', '#8c9eff'], usedCol = {};
   function assign() { [0, 1].forEach(function (t) { var hs = plist.filter(function (p) { return p.tm === t; }); sim.ai[t] = hs.length === 0;
       hs.forEach(function (p, k) { var R = ROLE[hs.length][k]; p.hand = t + 2 * k; p.allow = R[1].map(function (j) { return j + t * 6; }); p.role = R[0]; sim.input(t, { t: 'rel' }, p.hand); host.send(p, { t: 'team', team: t, hand: p.hand, allow: hs.length > 1 ? p.allow : null, role: hs.length > 1 ? NICE[R[0]] : null, col: p.col }); }); }); }
-  function nm(i, roles) { if (mirroring()) return mir.names[i]; if (attract) return 'Computer'; var hs = plist.filter(function (p) { return p.tm === i; }); if (!hs.length) return 'Computer'; return hs.map(function (p) { return (roles ? '<span style="display:inline-block;width:.55em;height:.55em;border-radius:50%;margin-right:.2em;vertical-align:middle;background:' + p.col + '"></span>' : '') + String(p.name).replace(/</g, '') + (roles && hs.length > 1 ? ' <small style="opacity:.7">(' + p.role + ')</small>' : ''); }).join(' \u00b7 '); }
+  function nm(i, roles) { if (mirroring() && mir && mir.names) return mir.names[i] || (i ? 'Red' : 'Blue'); if (attract) return 'Computer'; var hs = plist.filter(function (p) { return p.tm === i; }); if (!hs.length) return 'Computer'; return hs.map(function (p) { return (roles ? '<span style="display:inline-block;width:.55em;height:.55em;border-radius:50%;margin-right:.2em;vertical-align:middle;background:' + p.col + '"></span>' : '') + String(p.name).replace(/</g, '') + (roles && hs.length > 1 ? ' <small style="opacity:.7">(' + p.role + ')</small>' : ''); }).join(' \u00b7 '); }
 
   function b5Players() {
     return plist.filter(function (q) { return q && !q.mir; }).map(function (q) {
@@ -42,7 +52,7 @@
     });
   }
   var _lastLobSig = '';
-  function b5SyncLobby(force) {
+  function b5SyncLobby(force) { if (displayOnly) return;
     var list = b5Players();
     var started = !!(window.Bubble && Bubble.MENU141 && Bubble.MENU141.state !== 'menu');
     if (window.Bubble && Bubble.MENU141 && Bubble.MENU141.updateLobby) {
@@ -57,7 +67,52 @@
     }
   }
   setInterval(function () { b5SyncLobby(false); }, 2500);
-  var host = Kit.host({ max: 10, onJoin: function (p) { setTimeout(zSess, 0); var key = p.tok || p.id; var ex = key ? plist.filter(function (q) { return (q.tok || q.id) === key; })[0] : null; if (ex && ex !== p) { p.tm = ex.tm; p.col = ex.col; p.founder = p.founder || ex.founder; plist = plist.map(function (q) { return q === ex ? p : q; }); } else if (plist.indexOf(p) < 0) { var n0 = plist.filter(function (q) { return q.tm === 0; }).length, n1 = plist.length - n0; p.tm = n0 <= n1 ? (n0 < 5 ? 0 : 1) : (n1 < 5 ? 1 : 0); if (!p.col) { p.col = PAL.filter(function (c) { return !usedCol[c]; })[0] || '#ffffff'; usedCol[p.col] = 1; } plist.push(p); } endWatch(); assign(); netForce = true; if (demo) { demo = false; endAttract(); sim.reset(); Kit.phase('play'); } b5SyncLobby(); },
+    var ADOPT = (Kit.Q.get('adopt') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+  var displayOnly = ADOPT.length === 4;
+  var tvClient = null, tvState = displayOnly ? 'connecting' : 'off', tvWhy = '', tvFrames = 0, tvLastAt = 0, tvWaitInfo = null, tvSimSteps = 0;
+  var tvTok = 'TVDISP_' + (Kit.Q.get('cid') || Math.random().toString(36).slice(2, 8));
+  function tvShowWait(title, msg, scoreTxt, subTxt) {
+    var w = $('tvwait'); if (!w) return;
+    w.style.display = 'flex';
+    $('tvwaitTitle').textContent = title;
+    $('tvwaitMsg').textContent = msg;
+    var scEl = $('tvwaitScore');
+    if (scoreTxt) { scEl.style.display = 'block'; scEl.textContent = scoreTxt; } else scEl.style.display = 'none';
+    $('tvwaitSub').textContent = subTxt || '';
+  }
+  function tvHideWait() { var w = $('tvwait'); if (w) w.style.display = 'none'; }
+  function tvBadge(txt) {
+    var b = $('tvbadge'); if (!b) return;
+    if (!txt) { b.style.display = 'none'; return; }
+    b.style.display = 'block'; b.textContent = txt;
+  }
+  function tvFmtWaitScore(info) {
+    if (!info || !info.sc) return '';
+    var n0 = (info.names && info.names[0]) || 'Blue', n1 = (info.names && info.names[1]) || 'Red';
+    var clk = info.pon && info.per > 3 ? 'OT' : (Math.floor((info.tm || 0) / 60) + ':' + ('0' + ((info.tm || 0) % 60)).slice(-2));
+    var per = info.pon ? (' · P' + info.per) : '';
+    return n1 + ' ' + info.sc[1] + '  –  ' + info.sc[0] + ' ' + n0 + '   (' + clk + per + ')';
+  }
+  if (displayOnly) {
+    window.ZTP_DISPLAY_ONLY = true;
+    tvBadge('Display only · Host ' + ADOPT);
+    tvShowWait('Connecting to Room ' + ADOPT + '…', 'Display only — the phone keeps running the simulation.', '', 'Waiting for phone host response…');
+  }
+  window.BHDISPLAY = {
+    get mode() { return displayOnly ? 'display-only' : 'normal'; },
+    get adopt() { return ADOPT; },
+    get state() { return tvState; },
+    get why() { return tvWhy; },
+    get frames() { return tvFrames; },
+    get lastAt() { return tvLastAt; },
+    get simSteps() { return tvSimSteps; },
+    get waitInfo() { return tvWaitInfo; },
+    get score() { return mir ? mir.sc : null; },
+    get over() { return mir ? mir.ov : null; }
+  };
+  var host = displayOnly
+    ? { players: [], code: '', status: 'display-only', net: { transport: 'display-only' }, qr: function () {}, send: function () {}, all: function () {}, sendFast: function () {}, allFast: function () {} }
+    : Kit.host({ max: 10, onJoin: function (p) { setTimeout(zSess, 0); var key = p.tok || p.id; var ex = key ? plist.filter(function (q) { return (q.tok || q.id) === key; })[0] : null; if (ex && ex !== p) { p.tm = ex.tm; p.col = ex.col; p.founder = p.founder || ex.founder; plist = plist.map(function (q) { return q === ex ? p : q; }); } else if (plist.indexOf(p) < 0) { var n0 = plist.filter(function (q) { return q.tm === 0; }).length, n1 = plist.length - n0; p.tm = n0 <= n1 ? (n0 < 5 ? 0 : 1) : (n1 < 5 ? 1 : 0); if (!p.col) { p.col = PAL.filter(function (c) { return !usedCol[c]; })[0] || '#ffffff'; usedCol[p.col] = 1; } plist.push(p); } endWatch(); assign(); netForce = true; if (demo) { demo = false; endAttract(); sim.reset(); Kit.phase('play'); } b5SyncLobby(); },
     onLeave: function (p) { setTimeout(zSess, 0); if (p.col) delete usedCol[p.col]; plist = plist.filter(function (q) { return q !== p; }); if (p.hand != null) sim.input(p.tm, { t: 'rel' }, p.hand); assign(); b5SyncLobby(); }, onMsg: function (p, m) { if (m && m.t === 'b5team') { if (m.team === 0 || m.team === 1) p.tm = m.team; if (m.name) p.name = String(m.name).slice(0, 14); if (m.founder != null) p.founder = String(m.founder).slice(0, 18); assign(); b5SyncLobby(); return; } if (m && m.t === 'b5start') { if (m.mode === 'cpu') { if (m.team === 0 || m.team === 1) p.tm = m.team; assign(); if (demo || attract) { demo = false; endAttract(); } endWatch(); sim.reset(); Kit.phase('play'); } if (window.Bubble && Bubble.MENU141 && Bubble.MENU141.remoteStart) Bubble.MENU141.remoteStart(); /* v0.9.168: a phone that went back to its lobby after a game presses Play; if the TV is in the end reel, game-over hold or attract game, start a fresh game for it */ if (m.mode !== 'cpu' && (attract || reelSt || sim.over >= 0)) { if (attract) { attract = false; demo = false; endAttract(); } reelSt = 0; reelHold = 0; try { if (R3 && R3.reelOn && R3.skipReel) R3.skipReel(); } catch (eR) {} /* v0.9.168 */ try { if (window.Acct && Acct.hide) Acct.hide(); } catch (eH) {} endWatch(); sim.reset(); assign(); Kit.phase('play'); } try { host.all({ t: 'b5start', mode: m.mode || 'play' }); } catch (e) {} b5SyncLobby(true); return; } if (window.LOB && LOB.msg(p, m)) return; if (m.t === 'zmode') { p.zm = { mode: m.mode, yes: m.yes }; zSess(); return; } if (window.BHI && BHI.on() && (m.t === 'tap' || m.t === 'skip' || m.t === 'grab')) { BHI.skip(); return; } if (m.t === 'acctwait') { p.acctwait = 1; return; } if (m.t === 'acctok') { p.acctok = m; if (window.BHBoard) BHBoard(); return; } if (m.t === 'mirror') { if (!p.mir) { p.mir = 1; plist = plist.filter(function (q) { return q !== p; }); assign(); } mir = m.s; mirAt = performance.now(); if (demo) { demo = false; Kit.phase('play'); } return; } if (p.mir || p.hand == null) return; if (m.t === 'skip' && SET && SET.ph === 1 && R3 && R3.replaying()) { SET.skip = true; return; } if (m.t === 'hl' || m.t === 'hlnext' || m.t === 'hlprev') { if (R3 && R3.playLedger) { var book = R3._hlBook || R3.hl || [], i = R3._hlIdx || 0; if (m.t === 'hl' && m.i != null) i = m.i; else if (m.t === 'hlnext') i = Math.min(book.length - 1, i + 1); else if (m.t === 'hlprev') i = Math.max(0, i - 1); if (R3.playLedger(i)) { if (reelSt === 1 || reelSt === 2 || reelSt === 0) reelSt = 4; reelHold = 28; } } return; } if (reelSt === 2 || reelSt === 1 || reelSt === 4) { if (m.t === 'tap' || m.t === 'skip' || m.t === 'grab') skipReel(); return; } if ((m.t === 'tap' || m.t === 'skip') && R3 && R3.wrBusy && (R3.wrBusy() || R3.im) && sim.pause > 1.05) { R3.skipCinema(); sim.pause = 1.05; return; }   /* v0.9.48 skip whistle replays / intermission */ if (attract && demo) { demo = false; endAttract(); sim.reset(); assign(); Kit.phase('play'); return; } sim.input(p.tm, m, p.hand, p.allow); } });
   // post-game: short wait -> highlight reel (any tap skips) -> attract mode (quiet computer-vs-computer, slow dome orbits) until a phone starts a game
   var REEL = { delay: 3, dur: 180, on: !/[?&]reel=0(?:&|$)/.test(location.search) }, reelSt = 0, reelT = 0, attract = false, reelHold = 0; window.BHREEL = REEL;
@@ -68,8 +123,56 @@
   function startWatch() { watch = true; if (attract) endAttract(); attract = false; demo = false; window.BH_MUTE = false; reelSt = 0; sim.reset(); sim.ai = [true, true]; sim.cpuChk = true; $('watchBtn').style.display = 'none'; $('join').style.transform = 'scale(.55)'; $('join').style.transformOrigin = 'top right'; $('join').style.opacity = .7; try { Kit.phase('play'); } catch (e) {} }
   function endWatch() { if (!watch) return; watch = false; sim.cpuChk = false; $('join').style.transform = ''; $('join').style.opacity = ''; }
   function endAttract() { attract = false; if (R3) { R3.hl = []; R3.hlP = []; } window.BH_MUTE = false; reelSt = 0; if (R3) { R3.orbitOn = false; R3.skipReel(); } }
-  var mir = null, mirAt = 0; function mirroring() { return mir && performance.now() - mirAt < 3000; }
-  host.qr($('join')); window.LOB = null; var INVT = Invite.mount({ title: 'Bubble Hockey', corner: 'bl', offY: '10vh', code: function () { return host.status === 'online' ? host.code : ''; }, url: function (c) { return location.href.replace(/[^/]*([?#].*)?$/, '') + 'pad.html?table=' + c + '&g=hockey'; } }); $('watchBtn').onclick = function () { startWatch(); }; if (/[?&]watch=1/.test(location.search)) setTimeout(startWatch, 50); $('big').innerHTML = 'BUBBLE HOCKEY<div style="font-size:.4em;color:#fff">scan to play \u00b7 1-10 phones \u00b7 teams by join order, up to 5 a side \u00b7 computer fills an empty side</div>';
+  var mir = null, mirAt = 0; function mirroring() { return displayOnly ? (tvState === 'attached' && !!mir) : (mir && performance.now() - mirAt < 3000); }
+  if (displayOnly) {
+    (function startDisplayClient() {
+      var mk = Kit.LOCAL ? window.LSNet.LocalClient : window.LSNet.Client;
+      var pingIv = null;
+      tvClient = new mk({
+        code: ADOPT,
+        onStatus: function (s) {
+          if (s === 'reconnecting' || s === 'offline') {
+            tvBadge('Reconnecting · Host ' + ADOPT);
+            if (tvState !== 'attached') tvShowWait('Reconnecting to Room ' + ADOPT + '…', 'Display only — waiting for the phone host.', tvFmtWaitScore(tvWaitInfo), 'TV will never take over the simulation.');
+          }
+        },
+        onOpen: function () {
+          tvClient.send({ t: 'tv_display_hi', tv: 1, tok: tvTok, name: 'TV Display' });
+          if (pingIv) clearInterval(pingIv);
+          pingIv = setInterval(function () { if (tvClient) tvClient.send({ t: 'tv_display_ping', ts: Date.now() }); }, 3500);
+        },
+        onMessage: function (m) {
+          if (!m) return;
+          if (m.t === 'tv_display_ack') {
+            if (m.attached) {
+              tvState = 'attached'; tvWhy = m.why || 'no_match'; tvHideWait();
+              tvBadge('Display only · Host ' + ADOPT + ' (' + tvWhy.replace(/_/g, ' ') + ')');
+            } else {
+              tvState = 'waiting'; tvWhy = 'waiting_game_end';
+              tvWaitInfo = m;
+              tvBadge('Standby · Host ' + ADOPT);
+              tvShowWait('Match in progress on phone', 'Display only — the phone keeps running the game. This TV will attach automatically when the current game finishes.', tvFmtWaitScore(m), 'Room ' + ADOPT + ' · ' + (m.players || 1) + ' player' + ((m.players || 1) === 1 ? '' : 's') + ' on phone host');
+            }
+          } else if (m.t === 'tv_display_wait') {
+            if (tvState !== 'attached') {
+              tvState = 'waiting'; tvWhy = 'waiting_game_end'; tvWaitInfo = m;
+              tvBadge('Standby · Host ' + ADOPT);
+              tvShowWait('Match in progress on phone', 'Display only — the phone keeps running the game. This TV will attach automatically when the current game finishes.', tvFmtWaitScore(m), 'Room ' + ADOPT + ' · ' + (m.players || 1) + ' player' + ((m.players || 1) === 1 ? '' : 's') + ' on phone host');
+            }
+          } else if (m.t === 'tv_display_attach') {
+            tvState = 'attached'; tvWhy = m.why || 'game_over'; tvHideWait();
+            tvBadge('Display only · Host ' + ADOPT + ' (' + tvWhy.replace(/_/g, ' ') + ')');
+          } else if (m.t === 'tv_mirror' && m.s) {
+            if (!m.s.names || m.s.names.length < 2) m.s.names = ['Host', 'Computer'];
+            mir = m.s; mirAt = performance.now(); tvFrames++; tvLastAt = mirAt;
+            if (tvState !== 'attached') { tvState = 'attached'; tvWhy = m.why || tvWhy || 'mirror'; tvHideWait(); }
+            if (demo) { demo = false; Kit.phase('play'); }
+          }
+        }
+      });
+    })();
+  }
+  try { if (!displayOnly && host) { host.padUrl = function () { return location.href.replace(/[^/]*([?#].*)?$/, '') + 'pad.html?table=' + host.code + '&g=hockey' + (Kit.LOCAL ? '&local=1' : ''); }; } } catch (e) {} host.qr($('join')); window.LOB = null; var INVT = Invite.mount({ title: 'Bubble Hockey', corner: 'bl', offY: '10vh', code: function () { return displayOnly ? ADOPT : (host.status === 'online' ? host.code : ''); }, url: function (c) { return location.href.replace(/[^/]*([?#].*)?$/, '') + (displayOnly ? ('pad.html?room=' + c + (Kit.LOCAL ? '&local=1' : '') + '&g=hockey') : ('pad.html?table=' + c + '&g=hockey' + (Kit.LOCAL ? '&local=1' : ''))); } }); $('watchBtn').onclick = function () { startWatch(); }; if (!displayOnly && /[?&]watch=1/.test(location.search)) setTimeout(startWatch, 50); $('big').innerHTML = 'BUBBLE HOCKEY<div style="font-size:.4em;color:#fff">scan to play \u00b7 1-10 phones \u00b7 teams by join order, up to 5 a side \u00b7 computer fills an empty side</div>';
   function size() { dpr = devicePixelRatio || 1;  V.fit(innerWidth, innerHeight, innerHeight * .1, true, innerHeight * .08); } addEventListener('resize', size); size();
   // live 'crazy moment' slow-mo (TV-driven: the TV runs the sim, so every phone slows together)
   var CMK = { look: .22, margin: .03, minSp: 1.4, inT: .22, hold: .55, outT: .6, slow: .15, cool: 4 };
@@ -107,14 +210,14 @@
   var FIXDT = /[?&]fixdt=1/.test(location.search);   // dev/headless: fixed 1/60 s steps (slow machines play in slow motion, same physics as 60 fps)
   (function loop(t) { if (window.BHHOLD) { if (!(window.BHSTEPN > 0)) { requestAnimationFrame(loop); return; } BHSTEPN--; }   // dev capture: frame-by-frame stepping
     try {   /* v0.9.159 fight-lockup guard: a frame error is logged, never stops the loop */
-    var dt = FIXDT ? 1 / 60 : Math.min(.05, (t - last) / 1000 || 0); last = t; CM.update(dt); sim.mo = CM.c > .15; if (window.BHI && !BHI.done() && !BHI.on() && R3 && R3.pl && ((!demo && !attract && plist.length) || /[?&]intro=1/.test(location.search))) BHI.start(R3, window.ZTP ? ZTP.mode() : 'family'); if (!(window.BHI && BHI.hold())) sim.step(dt * CM.ts); if (window.BHMUSIC) BHMUSIC.tick(sim, !!(R3 && R3.replaying()), demo, attract); if (window.BHSFX) BHSFX.tick(sim, !!(R3 && R3.replaying()), demo, attract); if (sim.ev === 'bigcheck' && sim.hit) CM.trigger(sim.pp(sim.hit.j), 'check'); if (demo && sim.over >= 0) { sim.reset(); if (attract) sim.ai = [true, true]; }
-    if (!demo && sim.over >= 0 && reelSt === 0 && R3 && !R3.replaying()) { reelSt = 1; reelT = REEL.delay; } if (reelSt === 1 && (reelT -= dt) <= 0) reelSt = (REEL.on && R3.startReel(REEL.dur)) ? 2 : 3; if (reelSt === 2 && !R3.reelOn) { reelSt = (REEL.on && R3._hlBook && R3._hlBook.length) ? 4 : 3; reelHold = 28; } if (reelSt === 4) { reelHold -= dt; if (reelHold <= 0 && !(R3 && R3.replaying())) reelSt = 3; } if (reelSt === 3) { reelSt = 0; if (watch) startWatch(); else startAttract(); }
+    var dt = FIXDT ? 1 / 60 : Math.min(.05, (t - last) / 1000 || 0); last = t; CM.update(dt); sim.mo = CM.c > .15; if (window.BHI && !BHI.done() && !BHI.on() && R3 && R3.pl && ((!demo && !attract && plist.length) || /[?&]intro=1/.test(location.search))) BHI.start(R3, window.ZTP ? ZTP.mode() : 'family'); if (!displayOnly && !(window.BHI && BHI.hold())) { sim.step(dt * CM.ts); tvSimSteps++; } if (window.BHMUSIC) BHMUSIC.tick(sim, !!(R3 && R3.replaying()), demo, attract); if (window.BHSFX) BHSFX.tick(sim, !!(R3 && R3.replaying()), demo, attract); if (sim.ev === 'bigcheck' && sim.hit) CM.trigger(sim.pp(sim.hit.j), 'check'); if (demo && sim.over >= 0) { sim.reset(); if (attract) sim.ai = [true, true]; }
+    if (!displayOnly && !demo && sim.over >= 0 && reelSt === 0 && R3 && !R3.replaying()) { reelSt = 1; reelT = REEL.delay; } if (reelSt === 1 && (reelT -= dt) <= 0) reelSt = (REEL.on && R3.startReel(REEL.dur)) ? 2 : 3; if (reelSt === 2 && !R3.reelOn) { reelSt = (REEL.on && R3._hlBook && R3._hlBook.length) ? 4 : 3; reelHold = 28; } if (reelSt === 4) { reelHold -= dt; if (reelHold <= 0 && !(R3 && R3.replaying())) reelSt = 3; } if (reelSt === 3) { reelSt = 0; if (watch) startWatch(); else startAttract(); }
     var st = mirroring() ? mir : sim.snap(); if (!mirroring()) st.mo = CM.c > .01 ? { pt: [Math.round(CM.pt[0] * 1000) / 1000, Math.round(CM.pt[1] * 1000) / 1000], c: Math.round(CM.c * 100) / 100 } : null; if (!mirroring()) { st.gc = []; for (var gi = 0; gi < 12; gi++) st.gc.push(null); plist.forEach(function (p) { var gi2 = p.hand != null ? sim.grab[p.hand] : -1; if (gi2 >= 0) st.gc[gi2] = p.col; }); } $('join').style.display = mirroring() ? 'none' : ''; st.rp = R3 && R3.rep && R3.rep.cine ? 1 : 0; if (SET && SET.ph === 1 && R3 && R3.replaying() && !mirroring()) { st.rp = 1; st.rpt = Math.max(0, Math.ceil(SET.cap - SET.t)); } if ((reelSt === 2 || reelSt === 4) && R3) { st.rp = 1; var book = R3._hlBook || [], n = book.length, idx = (R3._hlIdx != null ? R3._hlIdx : 0); st.rpt = reelSt === 2 ? ((R3._hlAutoI || 1) + '/' + (R3._hlAutoN || Math.min(10, n || 10))) : ((idx + 1) + '/' + Math.max(1, n)); st.hlN = n; st.hln = idx; st.hlmode = reelSt === 4 ? 'browse' : 'auto'; } rpUI(st); if (R3 && R3.cineEnd) { R3.cineEnd = false; if (SET && SET.on && !mirroring() && sim.msg === 'GOAL!' && sim.pause > 1.1) SET.toOrbit(); else sim.input(0, { t: 'skip' }); } if (R3 && R3.rep && R3.rep.cine && !mirroring() && sim.pause > 1.5 && sim.pause < 2.5) sim.pause = 2.5; if (R3 && R3.wrBusy && R3.wrBusy() && !mirroring() && sim.pause > 1.1 && sim.pause < 1.5) sim.pause = 1.5;   // v0.9.48 hold the whistle for its slow-mo replays   // v0.9.23: the cinematic runs longer than the goal pause; a skip (pause -> 1.05) is never topped up
     if (CT) { CT.step(dt); if (CT.t >= 0) CT.pinStep(); } pushState(st, dt);
-    R3 = R3 || new Bubble3D(cv, V); R3.render(st, dt, { dome: !mirroring() && !!SET && SET.dome(dt), cine: SET && SET.on && !mirroring() ? (SET.ph === 2 || (sim.pg && sim.pause > 1.1 && /^END OF|OVERTIME/.test(sim.msg || '')) ? 1 : watch && !demo ? (sim.pause > 1.3 && sim.pg ? 1 : 2) : 0) : undefined, action: true, moment: CM.c > .01 && !mirroring() ? { pt: CM.pt, c: CM.c, dir: CM.dir } : null });
+    if (displayOnly && (!mir || tvState !== 'attached')) { $('join').style.display = 'none'; $('watchBtn').style.display = 'none'; requestAnimationFrame(loop); return; } R3 = R3 || new Bubble3D(cv, V); R3.render(st, dt, { dome: !mirroring() && !!SET && SET.dome(dt), cine: SET && SET.on && !mirroring() ? (SET.ph === 2 || (sim.pg && sim.pause > 1.1 && /^END OF|OVERTIME/.test(sim.msg || '')) ? 1 : watch && !demo ? (sim.pause > 1.3 && sim.pg ? 1 : 2) : 0) : undefined, action: true, moment: CM.c > .01 && !mirroring() ? { pt: CM.pt, c: CM.c, dir: CM.dir } : null });
     $('sc').style.fontSize = plist.length > 6 ? '2.3vh' : plist.length > 3 ? '3vh' : ''; $('sc').style.padding = '0 170px 0 10px';
     $('sc').innerHTML = '<span style="color:' + BubbleCOL[1] + '">' + nm(1, 1) + ' ' + st.sc[1] + '</span><span class="t">' + (st.pon ? (st.per > 3 ? 'OT ' : 'P' + st.per + ' ') : '') + (st.pon && st.per > 3 ? '' : Math.floor(st.tm / 60) + ':' + ('0' + st.tm % 60).slice(-2)) + '</span><span style="color:' + BubbleCOL[0] + '">' + st.sc[0] + ' ' + nm(0, 1) + '</span>'; $('sc2').textContent = '\u25C0 ' + nm(1) + ' defends left \u00b7 ' + (st.pon ? '3 periods \u00d7 3:00' : 'first to 5 or 3:00') + ' \u00b7 ' + nm(0) + ' defends right \u25B6';
-    $('watchBtn').style.display = demo && !watch && !mirroring() ? '' : 'none'; var b = $('big'); if (demo && !(R3 && R3.replaying())) b.style.opacity = 1; else if (demo) b.style.opacity = 0; else if (st.ov >= 0 && reelSt !== 2 && reelSt !== 4) { b.innerHTML = nm(st.ov) + ' wins!<div style="font-size:.4em;color:#fff">' + (watch ? 'next game soon' : 'tap a phone to play again') + '</div>'; b.style.opacity = 1; } else if (st.msg && st.msg !== 'GOAL!' && !(R3 && R3.replaying())) { b.textContent = st.msg; b.style.opacity = 1; } else b.style.opacity = 0;
+    $('watchBtn').style.display = !displayOnly && demo && !watch && !mirroring() ? '' : 'none'; var b = $('big'); if (demo && !(R3 && R3.replaying())) b.style.opacity = 1; else if (demo) b.style.opacity = 0; else if (st.ov >= 0 && reelSt !== 2 && reelSt !== 4) { b.innerHTML = nm(st.ov) + ' wins!<div style="font-size:.4em;color:#fff">' + (watch ? 'next game soon' : (displayOnly ? 'phone host starts next game' : 'tap a phone to play again')) + '</div>'; b.style.opacity = 1; } else if (st.msg && st.msg !== 'GOAL!' && !(R3 && R3.replaying())) { b.textContent = st.msg; b.style.opacity = 1; } else b.style.opacity = 0;
     } catch (e159) { try { if (window.BH159) BH159.err(e159, "loop"); else console.error("[bh159 loop]", e159); } catch (x159) {} }
     requestAnimationFrame(loop); })(0);
   cv.addEventListener('pointerdown', function () { if (mirroring()) return; if (reelSt === 1 || reelSt === 2 || reelSt === 4) { skipReel(); return; } if (R3 && R3.wrBusy && (R3.wrBusy() || R3.im) && sim.pause > 1.05) { R3.skipCinema(); sim.pause = 1.05; return; } sim.input(0, { t: 'skip' }); });

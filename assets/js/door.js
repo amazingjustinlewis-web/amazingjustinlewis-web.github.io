@@ -1,4 +1,4 @@
-/* Zero to Phi front door (TV side).
+/* Zero to Phi front door (TV side). Pairs to o.hub (default go/).
    Every screen opens a PeerJS room; its QR is <site>/go/?pair=<room>. A phone that scans becomes this screen's remote:
    the QR sinks into the black, and the TV shows the options menu, driven from the phone (or locally by mouse/keyboard).
    Picking a big-screen game fades the TV into it (in-page frame, no new tab); the game shows its own join QR,
@@ -26,7 +26,8 @@
     // stack = menu state (shared with the phone); shown = whether the menu is painted on the TV.
     // A paired phone drives the menu on its own screen; the TV stays the logo page until something is launched.
     var stack = [], sel = 0, shown = false, playing = null, net = null, remotes = {}, code = null, lost = null;
-    function pairURL(c) { var u = SITE + 'go/?pair=' + c + (local ? '&local=1' : ''); return o.extra ? u + '&' + o.extra : u; }
+    var HUB = o.hub || 'go/';
+    function pairURL(c) { var u = SITE + HUB + '?pair=' + c + (local ? '&local=1' : ''); return o.extra ? u + '&' + o.extra : u; }
     function cur() { return stack[stack.length - 1]; }
     function items() { var m = cur(); return m ? m.items : []; }
     function broadcast(m) { for (var k in remotes) try { net.send(remotes[k], m); } catch (e) {} }
