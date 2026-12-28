@@ -1,0 +1,8 @@
+{
+  "game": "bubble-hockey",
+  "version": "v0.9.175",
+  "frozenFrom": "games/bubble-hockey/v0.9.174 + public view also hides the settings gear and its panel (#m141set, #m141panel), the bottom-left profile figure (#m141prof, \"TV Host\"/\"Player\"), the gear toggles (depth of field, view, wild puck, slow-mo moments) and the \"View: Locked\" camera chip (#bhCam), unless ?dev=1",
+  "frozenAt": "2026-12-28",
+  "status": "In development",
+  "unpublished": true
+}
