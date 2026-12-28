@@ -58,8 +58,14 @@ input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px soli
 .gplay-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .quick.quick--sm{padding:18px 10px;font-size:20px;letter-spacing:.26em;margin-bottom:16px;border-radius:16px}
 @media(min-width:680px){body{max-width:780px}.feat-grid{grid-template-columns:repeat(3,1fr)}.feat-card{flex-direction:column;gap:10px}.feat-card .ft{width:100%;aspect-ratio:16/9}}
-</style></head><body>
-<header><a href="../?tv=1" aria-label="Zero to Phi"><img src="../assets/img/logo.svg" alt="Zero to Phi"></a><div class="who" id="who"></div></header>
+</style><style>/* v03: signed-in profile inside the Account button */
+#acctBtn.acct-in{display:flex;flex-direction:column;justify-content:center;gap:3px;padding-top:11px;padding-bottom:11px}
+#acctBtn .acct-name{font-size:18px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#acctBtn .acct-sub{font-size:13px;line-height:1.2;letter-spacing:.08em;color:var(--dim)}
+#acctBtn .acct-sub b{color:var(--gold);font-weight:400}
+</style>
+</head><body>
+<header><a href="./" aria-label="Zero to Phi"><img src="../assets/img/logo.svg" alt="Zero to Phi"></a><div class="who" id="who"></div></header>
 
 <!-- HUB -->
 <section class="view" id="v-hub">
@@ -78,15 +84,15 @@ input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px soli
  <p class="feat-kicker">Featured &middot; Play Now &middot; In development</p>
  <div class="feat-grid" id="feat-hub">
   <article class="feat-card">
-   <a class="ft" href="../games/bubble-hockey/v0.9.170/index.html"><img src="../assets/img/bubble-hockey/cover-card.webp" alt="Bubble Hockey"></a>
+   <a class="ft" href="../games/bubble-hockey/v0.9.176/index.html"><img src="../assets/img/bubble-hockey/cover-card.webp" alt="Bubble Hockey"></a>
    <div class="fb">
     <div>
      <h3>Bubble Hockey</h3>
-     <div class="feat-meta"><span class="indev">In development</span>v0.9.170</div>
+     <div class="feat-meta"><span class="indev">In development</span>v0.9.176</div>
      <p class="feat-desc">Table-top rod hockey. Still adding polish &amp; animations; stable and fun.</p>
     </div>
     <div class="feat-act">
-     <a class="fplay" href="../games/bubble-hockey/v0.9.170/index.html">&#9654; Play Now</a>
+     <a class="fplay" href="../games/bubble-hockey/v0.9.176/index.html">&#9654; Play Now</a>
      <a class="fsub" href="../games/bubble-hockey.html">Details</a>
     </div>
    </div>
@@ -122,17 +128,11 @@ input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px soli
   </article>
  </div>
  <a class="quick quick--sm" href="../family.html" id="quick">ALL GAMES</a>
- <div class="row"><button class="btn" data-go="games">Games</button><button class="q" data-ex="ex-games" aria-label="What is this?">?</button></div>
-<div class="ex" id="ex-games">See every game, and which ones play right on your phone versus on a TV.</div>
-<div class="row"><button class="btn" data-go="login">Log in</button><button class="q" data-ex="ex-login" aria-label="What is this?">?</button></div>
- <div class="ex" id="ex-login">Already have a profile? Sign in and your scores, Founder number and settings follow you to any screen.</div>
- <div class="row"><button class="btn" data-go="create">Create account</button><button class="q" data-ex="ex-create" aria-label="What is this?">?</button></div>
- <div class="ex" id="ex-create">Optional, secure and yours forever. Every profile gets a Founder number in signup order, honoured for the life of the studio. Show three arcade letters, a name, or more: you choose.</div>
+<div class="row"><a class="btn" id="acctBtn" href="../account/index.html">Account</a><button class="q" data-ex="ex-account" aria-label="What is this?">?</button></div>
+ <div class="ex" id="ex-account">Sign in or create an account. Already signed in? It opens your profile, with your Founder number and settings.</div>
  <div class="row"><button class="btn" data-go="biz">I'm a business</button><button class="q" data-ex="ex-biz" aria-label="What is this?">?</button></div>
- <div class="ex" id="ex-biz">Turn your café TV into an arcade: add your logo, pick the games, and launch a screen your customers can scan and play from their phones.</div>
- <div class="row"><button class="btn" id="cast">Cast to a TV</button><button class="q" data-ex="ex-cast" aria-label="What is this?">?</button></div>
- <div class="ex" id="ex-cast">Shows the Zero to Phi screen on a TV. Then scan the TV's code with this phone to use it as the remote.<span id="castHow"></span></div>
- <div class="row"><a class="btn" href="../classic.html">Explore 0-Phi</a><button class="q" data-ex="ex-explore" aria-label="What is this?">?</button></div>
+ <div class="ex" id="ex-biz">Turn your café TV into a game your customers join with a QR code. No app, nothing to install. In development.</div>
+ <div class="row"><a class="btn" href="../about.html">Explore 0-Phi</a><button class="q" data-ex="ex-explore" aria-label="What is this?">?</button></div>
  <div class="ex" id="ex-explore">The studio, the founder, and every game we're building.</div>
 </section>
 
@@ -140,7 +140,7 @@ input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px soli
 <section class="view" id="v-me">
  <h1 id="hello">Welcome back</h1>
  <p class="muted" id="meline"></p>
- <div class="feat-act" style="margin:0 0 18px"><a class="fplay" href="../games/bubble-hockey/v0.9.170/index.html">&#9654; Bubble Hockey</a><a class="fplay" href="../games/red-deer-rich/v0.14/index.html">&#9654; Red Deer Rich</a><a class="fplay" href="../games/orbit-brawl/v0.24/index.html">&#9654; Orbit Brawl</a></div>
+ <div class="feat-act" style="margin:0 0 18px"><a class="fplay" href="../games/bubble-hockey/v0.9.176/index.html">&#9654; Bubble Hockey</a><a class="fplay" href="../games/red-deer-rich/v0.14/index.html">&#9654; Red Deer Rich</a><a class="fplay" href="../games/orbit-brawl/v0.24/index.html">&#9654; Orbit Brawl</a></div>
  <a class="quick quick--sm" href="../family.html">ALL GAMES</a>
  <h2>Games library</h2><div class="list" id="lib"></div>
  <h2>My scores</h2><div class="card muted">Your high scores and achievements will appear here once accounts go live.</div>
@@ -176,19 +176,12 @@ input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px soli
 <!-- BUSINESS -->
 <section class="view" id="v-biz">
  <button class="link back" data-go="hub">&larr; Back</button>
- <h1>Your café screen <span class="demo">DEMO</span></h1>
- <p class="muted">Set it up here, then open the screen on your TV. This demo keeps everything on this device.</p>
- <label for="bn">Business name</label><input type="text" id="bn" maxlength="40" placeholder="The Daily Grind">
- <label for="bl">Logo</label><input type="file" id="bl" accept="image/*"><img id="logoPrev" alt="" hidden>
- <label>Games</label><div class="chips" id="bgames"></div>
- <label>Logos</label><div class="chips" id="blogos"><span class="chip on" data-v="cl">&#10003; Show my café logo</span><span class="chip on" data-v="pl">&#10003; Show 0-Phi logo</span></div>
- <label>Screen mode</label><div class="chips" id="blayout"><span class="chip on" data-v="zero">Main page (breathing QR)</span><span class="chip" data-v="grid">Café games grid</span><span class="chip" data-v="always">Always-on QR</span></div>
- <p class="muted" style="font-size:13px">Always-on QR: the screen is just your logo and the code, which never sinks. Customers get your games menu on their own phones.</p>
- <div class="row" style="margin-top:14px"><button class="btn" id="bqr">Show a QR page on the TV</button></div>
- <div class="row"><a class="btn" href="../cafe/screen.html?demo=1" target="_blank">Preview café games</a></div>
- <div class="row"><a class="btn" href="../cafe/setup.html">Full café setup (menu, specials, promos)</a></div>
- <p style="margin-top:22px"><button class="btn" id="launch" style="background:linear-gradient(180deg,#f6dc8e,#d4a63e);color:#120d03">Launch screen &rarr;</button></p>
- <p class="muted" id="bizurl"></p>
+ <h1>Shop or unique space setup <span class="demo">IN DEVELOPMENT</span></h1>
+ <div class="card">
+  <p style="margin-top:0">Turn your café TV into a game your customers join with a QR code. No app, nothing to install. Your logo on the screen. Customers play from their phones.</p>
+  <p style="margin-bottom:0">Free games for your café TV. Your menu becomes a living board game around the screen, customers scan a QR code and play Battleship and Connect Four on their phones, and winners can unlock your promos.</p>
+ </div>
+ <p class="muted">This shop or unique space setup is in development.</p>
 </section>
 
 
@@ -218,7 +211,7 @@ input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px soli
  <div id="p1msg" style="color:#e9dcc0;font:13px Georgia,serif;text-align:center;padding:2px 8px" hidden></div>
  <iframe id="p1f" style="flex:1;border:0;width:100%;background:#000" allow="accelerometer; gyroscope; vibrate"></iframe></div>
 <script src="../cafe/js/cafe.js"></script>
-<script src="../games/bubble-hockey/v0.9.170/js/ztp_net_v01.js?b=914113"></script>
+<script src="../games/bubble-hockey/v0.9.176/js/ztp_net_v01.js?b=914113"></script>
 <script src="../cafe/js/vendor/peerjs.min.js"></script>
 <script>if(typeof Peer!=='function')document.write('<script src="../cafe/js/vendor/peerjs.legacy.min.js"><\/script>')</script>
 <script src="../cafe/js/net.js"></script>
@@ -245,7 +238,7 @@ function showWait(id,offer){var box=$('pairwait');if(!box)return;waitOffer=!!off
  try{box.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
 function hideWait(){clearTimeout(waitTimer);waitTimer=null;waitOffer=false;if($('pairwait'))$('pairwait').hidden=true}
 var LIB=[
- ['games/bubble-hockey/v0.9.170/index.html','Bubble Hockey','Featured · v0.9.170 · In development'],
+ ['games/bubble-hockey/v0.9.176/index.html','Bubble Hockey','Featured · v0.9.176 · In development'],
  ['games/red-deer-rich/v0.14/index.html','Red Deer Rich','Featured · v0.14 (TV v0.7.18) · In development'],
  ['games/red-deer-rich/v0.14/solo.html','Red Deer Rich (solo phone)','Featured · solo v0.13 · In development'],
  ['games/orbit-brawl/v0.24/index.html','Orbit Brawl','Featured · v0.24 · In development'],
@@ -272,7 +265,7 @@ function save(p){localStorage.setItem(PK,JSON.stringify(p))}
 function show(v){if(v==='hub'&&typeof R!=='undefined'&&R&&!pairHub)v='remote';[].forEach.call(document.querySelectorAll('.view'),function(s){s.classList.toggle('on',s.id==='v-'+v)});if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);scrollTo(0,0);render()}
 
 var HUBG=[
- ['Bubble Hockey','tv','Table-top rod hockey. Still adding polish & animations; stable and fun. · v0.9.170 · In development','../games/bubble-hockey/v0.9.170/index.html','featured','../games/bubble-hockey.html'],
+ ['Bubble Hockey','tv','Table-top rod hockey. Still adding polish & animations; stable and fun. · v0.9.176 · In development','../games/bubble-hockey/v0.9.176/index.html','featured','../games/bubble-hockey.html'],
  ['Red Deer Rich','tv','Buy Red Deer streets, build shops, make deals. · v0.14 (TV v0.7.18) · In development','../games/red-deer-rich/v0.14/index.html','featured','../games/red-deer-rich.html','../games/red-deer-rich/v0.14/solo.html'],
  ['Orbit Brawl','tv','Phone-cockpit space dogfight with a live TV camera. · v0.24 · In development','../games/orbit-brawl/v0.24/index.html','featured','../games/orbit-brawl.html'],
  ['Charge Hop','phone','One-button jumper. Tap to charge, release to leap.','../games/charge-hop/index.html','soft','../games/charge-hop.html'],
@@ -316,7 +309,7 @@ function render(){var p=prof();$('who').textContent=p?(p.initials||p.name)+(p.de
  if(p){$('hello').textContent='Welcome back, '+p.name;$('meline').textContent='Founder #'+p.founder+' (demo number) · '+p.initials;
   [].forEach.call(document.querySelectorAll('#showAs .chip'),function(c){c.classList.toggle('on',c.dataset.v===(p.showAs||'initials'))})}}
 $('lib').innerHTML=LIB.map(function(g){return '<a href="../'+g[0]+'">'+g[1]+'<span>'+g[2]+'</span></a>'}).join('');
-document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t){show(t.dataset.go);return}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(t){if(t.dataset.go==='login'||t.dataset.go==='create'){location.href='../account/index.html';return}show(t.dataset.go);return}
  var x=e.target.closest('[data-ex]');if(x)$(x.dataset.ex).classList.toggle('on');
  var c=e.target.closest('#showAs .chip');if(c){var p=prof();p.showAs=c.dataset.v;save(p);render()}});
 function initials(n){return (n.replace(/[^A-Za-z ]/g,'').split(/\s+/).map(function(w){return w[0]||''}).join('')+'XXX').slice(0,3).toUpperCase()}
@@ -325,34 +318,18 @@ $('doLogin').onclick=function(){var n=$('ln').value.trim();if(!n)return $('ln').
 $('doCreate').onclick=function(){var n=$('cn').value.trim();if(!n)return $('cn').focus();var i=($('ci').value.trim()||initials(n)).toUpperCase().slice(0,3);
  var c=+(localStorage.getItem('ztp-demo-founder')||0)+1;localStorage.setItem('ztp-demo-founder',c);save({name:n,initials:i,founder:c,demo:true,showAs:'initials'});show('me')};
 $('signout').onclick=function(){localStorage.removeItem(PK);show('hub')};
-// ---- business setup (demo) ----
-var games=(window.Cafe&&Cafe.GAMES)||[],sel={},layout='zero',logo=null;
-games.forEach(function(g){if(g.ready)sel[g.id]=1});
-$('bgames').innerHTML=games.map(function(g){return '<span class="chip'+(sel[g.id]?' on':'')+(g.ready?'':' off')+'" data-g="'+g.id+'">'+g.icon+' '+g.name+(g.ready?'':' (soon)')+'</span>'}).join('');
-$('bgames').onclick=function(e){var c=e.target.closest('.chip');if(!c)return;sel[c.dataset.g]=sel[c.dataset.g]?0:1;c.classList.toggle('on',!!sel[c.dataset.g])};
-$('blayout').onclick=function(e){var c=e.target.closest('.chip');if(!c)return;layout=c.dataset.v;[].forEach.call(this.children,function(k){k.classList.toggle('on',k===c)})};
-var logos={cl:1,pl:1};$('blogos').onclick=function(e){var c=e.target.closest('.chip');if(!c)return;logos[c.dataset.v]=logos[c.dataset.v]?0:1;c.classList.toggle('on',!!logos[c.dataset.v]);c.innerHTML=(logos[c.dataset.v]?'&#10003; ':'&#9633; ')+c.textContent.replace(/^\W+/,'')};
-$('bl').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){ // shrink so it fits in localStorage
-  var k=Math.min(1,600/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
-  logo=cv.toDataURL('image/png');$('logoPrev').src=logo;$('logoPrev').hidden=false};im.src=r.result};r.readAsDataURL(f)};
-$('launch').onclick=function(){var name=$('bn').value.trim()||'Your Café',id=(name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,20)||'cafe')+'-'+Math.random().toString(36).slice(2,6);
- var g=Object.keys(sel).filter(function(k){return sel[k]});if(logo)try{localStorage.setItem('ztp-biz-logo-'+id,logo)}catch(e){}
- var rel='screen/?biz='+encodeURIComponent(id)+'&n='+encodeURIComponent(name)+'&g='+g.join(',')+'&layout='+layout+'&cl='+logos.cl+'&pl='+logos.pl;
- // paired to a TV: fly that TV into the branded screen (the logo travels with the message); otherwise open it here
- if(R&&R.send({t:'screen',url:rel,id:id,name:name,logo:logo||''})){$('bizurl').textContent='Launched on the paired screen.';return}
- $('bizurl').textContent='Screen: '+location.origin+location.pathname.replace(/go\/.*$/,'')+rel;window.open('../'+rel,'_blank')};
-$('bqr').onclick=function(){if(!(R&&R.send({t:'qrpage'})))$('bizurl').textContent='Pair with a screen first (scan its code) to show a QR page on it.'};
-var paired0=function(){$('launch').innerHTML=R?'Launch on this screen &rarr;':'Launch screen &rarr;'};setInterval(paired0,1000);
+// ---- business setup (demo) removed in v05: I'm a business shows the in-development explanation ----
+var games=(window.Cafe&&Cafe.GAMES)||[];
 // ---- arriving from a business screen: branded hub ----
 if(qs.get('biz')){var bn=qs.get('n')||'this café',lg=localStorage.getItem('ztp-biz-logo-'+qs.get('biz'));
  $('brand').hidden=false;$('brand').innerHTML=(lg?'<img src="'+lg+'" alt="">':'')+'<div><div class="muted">Welcome to</div><h1 style="margin:0">'+bn.replace(/[<>&"]/g,'')+'</h1></div>';
  $('quick').href='../cafe/play.html';$('quick').textContent='PLAY HERE';
  var bg=(qs.get('g')||'').split(',').map(function(i){return games.filter(function(g){return g.id===i})[0]}).filter(Boolean);
  if(bg.length){var d=document.createElement('div');d.className='list';d.style.marginBottom='22px';d.innerHTML='<h2 style="margin-top:0">Games here</h2>'+bg.map(function(g){return '<a href="../cafe/play.html">'+g.icon+' '+g.name+'<span>'+(g.ready?'play':'soon')+'</span></a>'}).join('');$('quick').after(d)}}
-addEventListener('hashchange',function(){var k=location.hash.slice(1);if(k!=='remote'&&document.getElementById('v-'+k))show(k)});
+addEventListener('hashchange',function(){var k=location.hash.slice(1);if(k==='create'||k==='login'){location.replace('../account/index.html');return}if(k!=='remote'&&document.getElementById('v-'+k))show(k)});
 
 // ---- cast: Presentation API where supported, else instructions ----
-$('cast').onclick=function(){var u=location.origin+location.pathname.replace(/go\/.*$/,'')+'?tv=1';
+if($('cast'))$('cast').onclick=function(){var u=location.origin+location.pathname.replace(/go\/.*$/,'')+'?tv=1';
  if(window.PresentationRequest){try{new PresentationRequest([u]).start().catch(function(){howCast()});return}catch(e){}}howCast()};
 function howCast(){$('ex-cast').classList.add('on');$('castHow').innerHTML='<br><br><b>How to cast:</b> in Chrome open the menu (⋮) → <i>Cast…</i> and pick your TV, or open <b>amazingjustinlewis-web.github.io</b> in the TV\'s browser. A laptop plugged into a TV works too.'}
 // ---- remote for a paired screen ----
@@ -426,7 +403,7 @@ function launchOnTV(id){if(!R)return false;if(pairOnline&&R.send({t:'launch',gam
  try{if(R.reconnect&&(R.status==='offline'||R.status==='closed'||R.status==='idle'))R.reconnect()}catch(e){}
  clearTimeout(waitTimer);waitTimer=setTimeout(function(){if(pendingLaunch&&!pairOnline&&R)showWait(pendingLaunch,true)},WAIT_OFFER_MS);
  dbg('Connecting to the TV…',1);return false}
-function bhHostUrl(){var p=new URLSearchParams();p.set('host','1');p.set('menu','0');if(code)p.set('pair',code);if(qs.get('local')==='1')p.set('local','1');return '../games/bubble-hockey/v0.9.170/pad.html?'+p.toString()}
+function bhHostUrl(){var p=new URLSearchParams();p.set('host','1');p.set('menu','0');if(code)p.set('pair',code);if(qs.get('local')==='1')p.set('local','1');return '../games/bubble-hockey/v0.9.176/pad.html?'+p.toString()}
 if($('pairwaitphone'))$('pairwaitphone').onclick=function(){var id=pendingLaunch,href=pendingHref;pendingLaunch=null;pendingHref=null;hideWait();if(id==='bubble-hockey'){location.href=bhHostUrl();return}if(href)location.href=href};
 if($('pairwaitkeep'))$('pairwaitkeep').onclick=function(){if(pendingLaunch)showWait(pendingLaunch,false);clearTimeout(waitTimer);waitTimer=setTimeout(function(){if(pendingLaunch&&!pairOnline&&R)showWait(pendingLaunch,true)},WAIT_OFFER_MS)};
 document.addEventListener('click',function(e){if(!pairHub||!R)return;var a=e.target.closest('a[href]');if(!a)return;var href=a.getAttribute('href')||'';if(/solo\.html/.test(href))return;
@@ -436,10 +413,46 @@ if($('pairremote'))$('pairremote').onclick=function(){remoteChosen=true;show('re
 if($('pairdisc'))$('pairdisc').onclick=function(){$('rleave').click()};
 if($('rhub')){$('rhub').onclick=function(){remoteChosen=false;show('hub')};if(pairHub){$('rhub').hidden=false;if($('rhubplain'))$('rhubplain').hidden=true}}
 $('rleave').onclick=function(){if(R)R.destroy();R=null;pairOnline=false;pendingLaunch=null;pendingHref=null;hideWait();if($('pairbar'))$('pairbar').hidden=true;history.replaceState(null,'',location.pathname);show('hub')};
-var h=location.hash.slice(1);if(qs.get('pair'))startRemote(qs.get('pair').toUpperCase());else show(['login','create','biz','hub','me','games'].indexOf(h)>=0?h:(prof()&&!qs.get('biz')?'me':'hub'));
+var h=location.hash.slice(1);if(qs.get('pair'))startRemote(qs.get('pair').toUpperCase());else if(h==='create'||h==='login')location.replace('../account/index.html');else show(['login','create','biz','hub','me','games'].indexOf(h)>=0?h:(prof()&&!qs.get('biz')?'me':'hub'));
 })();
 </script>
 
 <script src="../games/minikit/feedback_v01.js?b=2"></script>
 <script>if(window.ZTPFeedback)ZTPFeedback.mount({"game": "Phone hub", "version": "go", "corner": "tr", "offX": "12px", "offY": "12px"});</script>
+<script>
+// v03: if this browser holds a real Google sign-in (Firebase auth record, not anonymous), show the profile inside the Account button.
+// Reads only isAnonymous from the auth record; never reads or shows email. The old hub demo profile (ztp-profile) is ignored.
+(function(){
+ var btn=document.getElementById('acctBtn');if(!btn||!window.indexedDB)return;
+ function jget(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+ function paint(){
+  var p=jget('ztp:profile')||{};if(typeof p!=='object')p={};
+  var name=String(p.name||jget('ztp:dname')||'').trim();
+  var ini=String(p.initials||jget('ztp:initials')||'').trim().toUpperCase();
+  var fd=Math.round(Number(p.founder)||0);
+  var sub=[];if(ini&&ini!==name.toUpperCase())sub.push(esc(ini));if(fd>0)sub.push('<b>Founder #'+fd+'</b>');
+  btn.innerHTML='<span class="acct-name">'+esc(name||ini||'Your profile')+'</span>'+(sub.length?'<span class="acct-sub">'+sub.join(' &middot; ')+'</span>':'');
+  btn.classList.add('acct-in');
+  btn.setAttribute('aria-label',(name||ini||'Your profile')+(ini?' ('+ini+')':'')+(fd>0?', Founder #'+fd:'')+'. Open your account');
+ }
+ function check(){
+  if(!indexedDB.databases)return; // can't check safely without possibly creating the database
+  indexedDB.databases().then(function(list){if(!(list||[]).some(function(d){return d.name==='firebaseLocalStorageDb'}))return;open_()}).catch(function(){});
+ }
+ function open_(){
+  try{var req=indexedDB.open('firebaseLocalStorageDb');
+   req.onerror=function(){};
+   req.onsuccess=function(){var db=req.result;
+    if(!db.objectStoreNames.contains('firebaseLocalStorage')){db.close();return}
+    try{var g=db.transaction('firebaseLocalStorage','readonly').objectStore('firebaseLocalStorage').getAll();
+     g.onsuccess=function(){var signed=(g.result||[]).some(function(v){return v&&String(v.fbase_key||'').indexOf('firebase:authUser:')===0&&v.value&&v.value.isAnonymous===false});
+      db.close();if(signed)paint();else{btn.textContent='Account';btn.classList.remove('acct-in');btn.removeAttribute('aria-label')}};}
+    catch(e){db.close()}};
+  }catch(e){}
+ }
+ check();
+ addEventListener('pageshow',function(e){if(e.persisted)check()});
+})();
+</script>
 </body></html>
