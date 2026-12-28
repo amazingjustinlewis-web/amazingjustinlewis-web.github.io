@@ -1,0 +1,8 @@
+{
+  "game": "bubble-hockey",
+  "version": "v0.9.173",
+  "frozenFrom": "games/bubble-hockey/v0.9.171 + public tidy: dev chips (Replay, Thumb, Test buzz) and spring-gauge circle hidden unless ?dev=1; phone Invite moved down",
+  "frozenAt": "2026-12-27",
+  "status": "In development",
+  "unpublished": true
+}
