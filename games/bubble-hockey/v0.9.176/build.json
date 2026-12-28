@@ -1,0 +1,8 @@
+{
+  "game": "bubble-hockey",
+  "version": "v0.9.176",
+  "frozenFrom": "games/bubble-hockey/v0.9.175 + public view also hides the settings gear and its panel (#m141set, #m141panel), the bottom-left profile figure (#m141prof, \"TV Host\"/\"Player\"), the gear toggles (depth of field, view, wild puck, slow-mo moments) and the \"View: Locked\" camera chip (#bhCam), unless ?dev=1. v0.9.176: the bigger portrait Display/Controller switch (and the Display callout) also applies when the portrait layout viewport is wider than 600px, scaled with the layout width",
+  "frozenAt": "2026-12-28",
+  "status": "In development",
+  "unpublished": true
+}
