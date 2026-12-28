@@ -1,0 +1,8 @@
+{
+  "game": "bubble-hockey",
+  "version": "v0.9.171",
+  "frozenFrom": "games/bubble-hockey/v0.9.170 + keep old QR join card hidden after lobby Play (menu overlap fix)",
+  "frozenAt": "2026-12-27",
+  "status": "In development",
+  "unpublished": true
+}
