@@ -1,0 +1,8 @@
+{
+  "game": "bubble-hockey",
+  "version": "v0.9.172",
+  "frozenFrom": "games/bubble-hockey/v0.9.171 + Display-to-Controller switch opens solo phone game (pad.html) instead of pad.html?room=CODE for the abandoned screen room",
+  "frozenAt": "2026-12-27",
+  "status": "In development",
+  "unpublished": true
+}
