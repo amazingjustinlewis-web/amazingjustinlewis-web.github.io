@@ -449,10 +449,10 @@ window.GAMES = [
     ],
     versions: [
       {
-        id: "v0.9.178",
+        id: "v0.9.182",
         name: "Latest playable",
         current: true,
-        play: 'games/bubble-hockey/v0.9.178/index.html',
+        play: 'games/bubble-hockey/v0.9.182/index.html',
         notes: "In development: still adding polish and animations, stable and fun. Skaters keep the stick locked in the right hand through idle, skating, carrying and shots. Joined-phone Play Again follows into the new game, center launch light lies along the slot and red line, phone stats stay up under initials, Play Again stops the end reel. Previous v0.9.168 and v0.9.90 stay playable."
       },
       {
