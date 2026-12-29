@@ -1,0 +1,8 @@
+{
+  "game": "bubble-hockey",
+  "version": "v0.9.180",
+  "frozenFrom": "games/bubble-hockey/v0.9.179 + v0.9.180 fight legs fix",
+  "frozenAt": "2026-12-29",
+  "status": "In development",
+  "unpublished": true
+}
