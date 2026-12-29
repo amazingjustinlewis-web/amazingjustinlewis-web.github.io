@@ -84,15 +84,15 @@ input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px soli
  <p class="feat-kicker">Featured &middot; Play Now &middot; In development</p>
  <div class="feat-grid" id="feat-hub">
   <article class="feat-card">
-   <a class="ft" href="../games/bubble-hockey/v0.9.176/index.html"><img src="../assets/img/bubble-hockey/cover-card.webp" alt="Bubble Hockey"></a>
+   <a class="ft" href="../games/bubble-hockey/v0.9.178/index.html"><img src="../assets/img/bubble-hockey/cover-card.webp" alt="Bubble Hockey"></a>
    <div class="fb">
     <div>
      <h3>Bubble Hockey</h3>
-     <div class="feat-meta"><span class="indev">In development</span>v0.9.176</div>
+     <div class="feat-meta"><span class="indev">In development</span>v0.9.178</div>
      <p class="feat-desc">Table-top rod hockey. Still adding polish &amp; animations; stable and fun.</p>
     </div>
     <div class="feat-act">
-     <a class="fplay" href="../games/bubble-hockey/v0.9.176/index.html">&#9654; Play Now</a>
+     <a class="fplay" href="../games/bubble-hockey/v0.9.178/index.html">&#9654; Play Now</a>
      <a class="fsub" href="../games/bubble-hockey.html">Details</a>
     </div>
    </div>
@@ -140,7 +140,7 @@ input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px soli
 <section class="view" id="v-me">
  <h1 id="hello">Welcome back</h1>
  <p class="muted" id="meline"></p>
- <div class="feat-act" style="margin:0 0 18px"><a class="fplay" href="../games/bubble-hockey/v0.9.176/index.html">&#9654; Bubble Hockey</a><a class="fplay" href="../games/red-deer-rich/v0.14/index.html">&#9654; Red Deer Rich</a><a class="fplay" href="../games/orbit-brawl/v0.24/index.html">&#9654; Orbit Brawl</a></div>
+ <div class="feat-act" style="margin:0 0 18px"><a class="fplay" href="../games/bubble-hockey/v0.9.178/index.html">&#9654; Bubble Hockey</a><a class="fplay" href="../games/red-deer-rich/v0.14/index.html">&#9654; Red Deer Rich</a><a class="fplay" href="../games/orbit-brawl/v0.24/index.html">&#9654; Orbit Brawl</a></div>
  <a class="quick quick--sm" href="../family.html">ALL GAMES</a>
  <h2>Games library</h2><div class="list" id="lib"></div>
  <h2>My scores</h2><div class="card muted">Your high scores and achievements will appear here once accounts go live.</div>
@@ -211,7 +211,7 @@ input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:1px soli
  <div id="p1msg" style="color:#e9dcc0;font:13px Georgia,serif;text-align:center;padding:2px 8px" hidden></div>
  <iframe id="p1f" style="flex:1;border:0;width:100%;background:#000" allow="accelerometer; gyroscope; vibrate"></iframe></div>
 <script src="../cafe/js/cafe.js"></script>
-<script src="../games/bubble-hockey/v0.9.176/js/ztp_net_v01.js?b=914113"></script>
+<script src="../games/bubble-hockey/v0.9.178/js/ztp_net_v01.js?b=914113"></script>
 <script src="../cafe/js/vendor/peerjs.min.js"></script>
 <script>if(typeof Peer!=='function')document.write('<script src="../cafe/js/vendor/peerjs.legacy.min.js"><\/script>')</script>
 <script src="../cafe/js/net.js"></script>
@@ -238,7 +238,7 @@ function showWait(id,offer){var box=$('pairwait');if(!box)return;waitOffer=!!off
  try{box.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}
 function hideWait(){clearTimeout(waitTimer);waitTimer=null;waitOffer=false;if($('pairwait'))$('pairwait').hidden=true}
 var LIB=[
- ['games/bubble-hockey/v0.9.176/index.html','Bubble Hockey','Featured · v0.9.176 · In development'],
+ ['games/bubble-hockey/v0.9.178/index.html','Bubble Hockey','Featured · v0.9.178 · In development'],
  ['games/red-deer-rich/v0.14/index.html','Red Deer Rich','Featured · v0.14 (TV v0.7.18) · In development'],
  ['games/red-deer-rich/v0.14/solo.html','Red Deer Rich (solo phone)','Featured · solo v0.13 · In development'],
  ['games/orbit-brawl/v0.24/index.html','Orbit Brawl','Featured · v0.24 · In development'],
@@ -265,7 +265,7 @@ function save(p){localStorage.setItem(PK,JSON.stringify(p))}
 function show(v){if(v==='hub'&&typeof R!=='undefined'&&R&&!pairHub)v='remote';[].forEach.call(document.querySelectorAll('.view'),function(s){s.classList.toggle('on',s.id==='v-'+v)});if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);scrollTo(0,0);render()}
 
 var HUBG=[
- ['Bubble Hockey','tv','Table-top rod hockey. Still adding polish & animations; stable and fun. · v0.9.176 · In development','../games/bubble-hockey/v0.9.176/index.html','featured','../games/bubble-hockey.html'],
+ ['Bubble Hockey','tv','Table-top rod hockey. Still adding polish & animations; stable and fun. · v0.9.178 · In development','../games/bubble-hockey/v0.9.178/index.html','featured','../games/bubble-hockey.html'],
  ['Red Deer Rich','tv','Buy Red Deer streets, build shops, make deals. · v0.14 (TV v0.7.18) · In development','../games/red-deer-rich/v0.14/index.html','featured','../games/red-deer-rich.html','../games/red-deer-rich/v0.14/solo.html'],
  ['Orbit Brawl','tv','Phone-cockpit space dogfight with a live TV camera. · v0.24 · In development','../games/orbit-brawl/v0.24/index.html','featured','../games/orbit-brawl.html'],
  ['Charge Hop','phone','One-button jumper. Tap to charge, release to leap.','../games/charge-hop/index.html','soft','../games/charge-hop.html'],
@@ -403,7 +403,7 @@ function launchOnTV(id){if(!R)return false;if(pairOnline&&R.send({t:'launch',gam
  try{if(R.reconnect&&(R.status==='offline'||R.status==='closed'||R.status==='idle'))R.reconnect()}catch(e){}
  clearTimeout(waitTimer);waitTimer=setTimeout(function(){if(pendingLaunch&&!pairOnline&&R)showWait(pendingLaunch,true)},WAIT_OFFER_MS);
  dbg('Connecting to the TV…',1);return false}
-function bhHostUrl(){var p=new URLSearchParams();p.set('host','1');p.set('menu','0');if(code)p.set('pair',code);if(qs.get('local')==='1')p.set('local','1');return '../games/bubble-hockey/v0.9.176/pad.html?'+p.toString()}
+function bhHostUrl(){var p=new URLSearchParams();p.set('host','1');p.set('menu','0');if(code)p.set('pair',code);if(qs.get('local')==='1')p.set('local','1');return '../games/bubble-hockey/v0.9.178/pad.html?'+p.toString()}
 if($('pairwaitphone'))$('pairwaitphone').onclick=function(){var id=pendingLaunch,href=pendingHref;pendingLaunch=null;pendingHref=null;hideWait();if(id==='bubble-hockey'){location.href=bhHostUrl();return}if(href)location.href=href};
 if($('pairwaitkeep'))$('pairwaitkeep').onclick=function(){if(pendingLaunch)showWait(pendingLaunch,false);clearTimeout(waitTimer);waitTimer=setTimeout(function(){if(pendingLaunch&&!pairOnline&&R)showWait(pendingLaunch,true)},WAIT_OFFER_MS)};
 document.addEventListener('click',function(e){if(!pairHub||!R)return;var a=e.target.closest('a[href]');if(!a)return;var href=a.getAttribute('href')||'';if(/solo\.html/.test(href))return;
