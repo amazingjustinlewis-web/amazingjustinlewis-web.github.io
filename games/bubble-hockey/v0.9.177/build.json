@@ -1,0 +1,8 @@
+{
+  "game": "bubble-hockey",
+  "version": "v0.9.177",
+  "frozenFrom": "games/bubble-hockey/v0.9.176 + v0.9.177: automatic phone/display default with remembered manual override; wider first-visit switch with one integrated callout and a short pulse on Display and Controller in portrait and landscape; calm after switching or playing a match",
+  "frozenAt": "2026-12-29",
+  "status": "In development",
+  "unpublished": true
+}
