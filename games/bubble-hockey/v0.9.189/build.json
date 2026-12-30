@@ -1,0 +1,8 @@
+{
+  "game": "bubble-hockey",
+  "version": "v0.9.189",
+  "frozenFrom": "games/bubble-hockey/v0.9.188 + v0.9.189: live hub back links",
+  "frozenAt": "2026-12-29",
+  "status": "In development",
+  "unpublished": true
+}
