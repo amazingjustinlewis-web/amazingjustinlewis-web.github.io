@@ -1,0 +1,8 @@
+{
+  "game": "bubble-hockey",
+  "version": "v0.9.186",
+  "frozenFrom": "games/bubble-hockey/v0.9.185 + v0.9.186: in-place KO ragdolls, locked headlock positioning, TV camera edge framing",
+  "frozenAt": "2026-12-29",
+  "status": "In development",
+  "unpublished": true
+}
