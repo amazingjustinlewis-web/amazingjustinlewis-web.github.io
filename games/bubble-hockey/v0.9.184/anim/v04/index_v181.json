@@ -1,0 +1,65 @@
+{
+  "version": "v0.9.181",
+  "clips": [
+    {
+      "out": "HP_punch_high_R_miss_v01.glb",
+      "src": "PunchHighRMiss.blend",
+      "frames": [
+        1,
+        30
+      ],
+      "fps": 24,
+      "bytes": 154260
+    },
+    {
+      "out": "HP_headlock_hold_v03.glb",
+      "src": "HeadlockHold.blend",
+      "frames": [
+        1,
+        20
+      ],
+      "fps": 24,
+      "bytes": 138660
+    },
+    {
+      "out": "HP_grabscramble_v03.glb",
+      "src": "grabscramble.blend",
+      "frames": [
+        1,
+        20
+      ],
+      "fps": 24,
+      "bytes": 138660
+    },
+    {
+      "out": "HP_grabbed_entry_v03.glb",
+      "src": "Grabbed.blend",
+      "frames": [
+        1,
+        8
+      ],
+      "fps": 24,
+      "bytes": 130608
+    },
+    {
+      "out": "HP_grabbed_loop_v03.glb",
+      "src": "Grabbed.blend",
+      "frames": [
+        8,
+        50
+      ],
+      "fps": 24,
+      "bytes": 150712
+    },
+    {
+      "out": "HP_headlock_punch_v03.glb",
+      "src": "HeadlockHoldPunch.blend",
+      "frames": [
+        1,
+        10
+      ],
+      "fps": 24,
+      "bytes": 124308
+    }
+  ]
+}

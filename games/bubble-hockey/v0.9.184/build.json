@@ -1,0 +1,8 @@
+{
+  "game": "bubble-hockey",
+  "version": "v0.9.184",
+  "frozenFrom": "games/bubble-hockey/v0.9.183 + v0.9.184: muted skating layers for fighters, fairer fight timing and AI, separated TV Feedback button",
+  "frozenAt": "2026-12-29",
+  "status": "In development",
+  "unpublished": true
+}
