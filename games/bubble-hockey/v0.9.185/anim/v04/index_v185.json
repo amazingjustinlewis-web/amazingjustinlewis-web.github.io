@@ -1,0 +1,35 @@
+{
+  "version": "v0.9.185",
+  "clips": [
+    {
+      "out": "HP_dazed_v01.glb",
+      "src": "Dazed.blend",
+      "frames": [
+        1,
+        30
+      ],
+      "fps": 24,
+      "bytes": 137028
+    },
+    {
+      "out": "HP_ready_swim_01_v01.glb",
+      "src": "ReadySwim_01.blend",
+      "frames": [
+        1,
+        20
+      ],
+      "fps": 24,
+      "bytes": 125260
+    },
+    {
+      "out": "HP_punch_high_L_miss_v01.glb",
+      "src": "PunchHighLMiss.blend",
+      "frames": [
+        1,
+        30
+      ],
+      "fps": 24,
+      "bytes": 147368
+    }
+  ]
+}
