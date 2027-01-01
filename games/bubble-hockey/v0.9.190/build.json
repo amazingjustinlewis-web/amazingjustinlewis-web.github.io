@@ -1,0 +1,8 @@
+{
+  "game": "bubble-hockey",
+  "version": "v0.9.190",
+  "frozenFrom": "games/bubble-hockey/v0.9.189 + v0.9.190 preview: KO timing, KO legs, TV facing, headlock-loss swan dive, exhaustion meter",
+  "frozenAt": "2026-12-31",
+  "status": "In development",
+  "unpublished": true
+}
