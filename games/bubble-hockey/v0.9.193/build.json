@@ -1,0 +1,8 @@
+{
+  "game": "bubble-hockey",
+  "version": "v0.9.193",
+  "frozenFrom": "games/bubble-hockey/v0.9.192 + v0.9.193 preview: slower stamina drain, stronger exhaustion slowdown, alternating exhausted stumbles, subtle fight stage life",
+  "frozenAt": "2027-01-01",
+  "status": "In development",
+  "unpublished": true
+}
