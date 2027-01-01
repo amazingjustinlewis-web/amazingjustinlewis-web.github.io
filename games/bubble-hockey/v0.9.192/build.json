@@ -1,0 +1,8 @@
+{
+  "game": "bubble-hockey",
+  "version": "v0.9.192",
+  "frozenFrom": "games/bubble-hockey/v0.9.191 + v0.9.192 preview: phone tap fix for zoom lock, lower overhead intro camera shots",
+  "frozenAt": "2026-12-31",
+  "status": "In development",
+  "unpublished": true
+}
